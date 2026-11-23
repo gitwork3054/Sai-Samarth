@@ -238,11 +238,13 @@ class Package(models.Model):
             return self.cover_image.url
         if self.cover_url:
             return self.cover_url
-        # Imported Private Van packages rarely provide a usable public image URL.
-        # Reuse the destination-specific, staff-approved photos already bundled
-        # for the itinerary PDFs instead of showing an empty gradient card.
+
         if (self.source_details or {}).get("catalogue_kind") == "domestic_private_van":
+            # Use approved, *actual itinerary stop* photos. The old fallback
+            # always chose the state first, giving every Kerala/Andaman card
+            # the same irrelevant picture regardless of its route.
             from functools import lru_cache
+            import hashlib
             import json
             from pathlib import Path
             from django.templatetags.static import static
@@ -252,7 +254,7 @@ class Package(models.Model):
                 manifest = Path(settings.BASE_DIR) / "travel/data/pdf_destination_photos.json"
                 try:
                     photos = json.loads(manifest.read_text(encoding="utf-8")).get("photos", {})
-                except (OSError, ValueError):
+                except (OSError, ValueError, TypeError):
                     return {}
                 return {
                     name.casefold(): item["file"].removeprefix("static/")
@@ -265,37 +267,77 @@ class Package(models.Model):
             photos = approved_photos()
             details = self.source_details or {}
             route = details.get("route") or []
-            places = [self.destination.name]
-            # Prefer the actual stops named in this itinerary over generic imagery.
-            places.extend(
-                stop.get("city", "") for stop in route if isinstance(stop, dict)
-            )
-            places.append(self.destination.state_or_country)
+            title = self.title.casefold()
             aliases = {
+                "new delhi": "delhi",
+                "alleppey": "kerala backwaters",
+                "alappuzha": "kerala backwaters",
+                "havelock island": "andaman islands",
+                "neil island": "andaman & nicobar",
+                "pondicherry": "mahabalipuram",
+                "corbett national park": "nainital",
                 "andaman and nicobar": "andaman & nicobar",
-                "andaman & nicobar islands": "andaman & nicobar",
-                "himachal pradesh": "shimla",
-                "uttarakhand": "nainital",
-                "odisha": "puri",
-                "rajasthan": "jaipur",
-                "kerala": "munnar",
-                "goa": "goa",
-                "gujarat": "gujarat",
-                "tamil nadu": "chennai",
-                "karnataka": "mysore",
-                "jammu & kashmir": "srinagar",
-                "west bengal": "darjeeling",
-                "uttar pradesh": "ayodhya",
-                "punjab": "amritsar",
-                "maharashtra": "mumbai",
-                "sikkim": "gangtok",
             }
-            for place in places:
-                key = str(place or "").strip().casefold()
-                if key:
-                    filename = photos.get(key) or photos.get(aliases.get(key, ""))
-                    if filename:
-                        return static(filename)
+            # A title mentioning a specific stop must win (e.g. Coorg
+            # instead of a generic Kerala hill photo).
+            candidates = []
+            for step in route:
+                city = str(step.get("city") or "").strip().casefold() if isinstance(step, dict) else ""
+                key = city if city in photos else aliases.get(city, "")
+                if key in photos and key not in candidates:
+                    candidates.append(key)
+
+            # Title themes can spotlight an actual stop without fabricating
+            # a destination outside the itinerary.
+            theme_hints = {
+                "coast": ["kovalam", "kerala backwaters"],
+                "beach": ["kovalam", "andaman islands", "diu"],
+                "lagoons": ["kumarakom", "kerala backwaters"],
+                "venice": ["kerala backwaters", "kumarakom"],
+                "backwater": ["kerala backwaters", "kumarakom"],
+                "hills": ["munnar", "coorg", "ooty", "kodaikanal"],
+                "island": ["andaman islands", "andaman & nicobar"],
+                "spiritual": ["varanasi", "ayodhya", "dwarka"],
+                "heritage": ["jaipur", "jodhpur", "jaisalmer"],
+            }
+            preferred = [key for key in candidates if key in title or
+                         any(city in title and aliases.get(city) == key for city in aliases)]
+            if not preferred:
+                for word, keys in theme_hints.items():
+                    if word in title:
+                        preferred = [key for key in keys if key in candidates]
+                        if preferred:
+                            break
+
+            # Spread broad multi-city packages across real itinerary photos,
+            # rather than repeating one image on every adjacent card.
+            eligible = preferred or candidates
+            if eligible:
+                identity = str(details.get("original_code") or self.tour_code or self.slug)
+                index = int(hashlib.sha256(identity.encode("utf-8")).hexdigest()[:8], 16) % len(eligible)
+                return static(photos[eligible[index]])
+
+            # Only use a regional picture when there is genuinely no reviewed
+            # photo for any named stop. Avoid using an unrelated state's image.
+            regional = {
+                "andaman & nicobar": "andaman & nicobar",
+                "andaman and nicobar": "andaman & nicobar",
+                "rajasthan": "rajasthan",
+                "kerala": "kerala backwaters",
+                "karnataka": "karnataka",
+                "uttarakhand": "nainital",
+                "uttar pradesh": "uttar pradesh",
+                "north east india": "guwahati",
+                "himachal pradesh": "shimla",
+                "jammu & kashmir": "jammu & kashmir",
+                "odisha": "puri",
+                "gujarat": "gujarat",
+                "west bengal & sikkim": "west bengal & sikkim",
+            }
+            state = str(self.destination.name or "").casefold()
+            region = regional.get(state, state)
+            if region in photos:
+                return static(photos[region])
         return self.destination.image.url if self.destination.image else photo_url(self.destination.name)
 
     @property
