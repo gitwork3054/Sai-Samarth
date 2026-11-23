@@ -236,7 +236,67 @@ class Package(models.Model):
     def cover(self):
         if self.cover_image:
             return self.cover_image.url
-        return self.cover_url or (self.destination.image.url if self.destination.image else photo_url(self.destination.name))
+        if self.cover_url:
+            return self.cover_url
+        # Imported Private Van packages rarely provide a usable public image URL.
+        # Reuse the destination-specific, staff-approved photos already bundled
+        # for the itinerary PDFs instead of showing an empty gradient card.
+        if (self.source_details or {}).get("catalogue_kind") == "domestic_private_van":
+            from functools import lru_cache
+            import json
+            from pathlib import Path
+            from django.templatetags.static import static
+
+            @lru_cache(maxsize=1)
+            def approved_photos():
+                manifest = Path(settings.BASE_DIR) / "travel/data/pdf_destination_photos.json"
+                try:
+                    photos = json.loads(manifest.read_text(encoding="utf-8")).get("photos", {})
+                except (OSError, ValueError):
+                    return {}
+                return {
+                    name.casefold(): item["file"].removeprefix("static/")
+                    for name, item in photos.items()
+                    if item.get("cover_review_status") == "approved"
+                    and item.get("file", "").startswith("static/img/pdf_destinations/")
+                    and (Path(settings.BASE_DIR) / item["file"]).is_file()
+                }
+
+            photos = approved_photos()
+            details = self.source_details or {}
+            route = details.get("route") or []
+            places = [self.destination.name]
+            # Prefer the actual stops named in this itinerary over generic imagery.
+            places.extend(
+                stop.get("city", "") for stop in route if isinstance(stop, dict)
+            )
+            places.append(self.destination.state_or_country)
+            aliases = {
+                "andaman and nicobar": "andaman & nicobar",
+                "andaman & nicobar islands": "andaman & nicobar",
+                "himachal pradesh": "shimla",
+                "uttarakhand": "nainital",
+                "odisha": "puri",
+                "rajasthan": "jaipur",
+                "kerala": "munnar",
+                "goa": "goa",
+                "gujarat": "gujarat",
+                "tamil nadu": "chennai",
+                "karnataka": "mysore",
+                "jammu & kashmir": "srinagar",
+                "west bengal": "darjeeling",
+                "uttar pradesh": "ayodhya",
+                "punjab": "amritsar",
+                "maharashtra": "mumbai",
+                "sikkim": "gangtok",
+            }
+            for place in places:
+                key = str(place or "").strip().casefold()
+                if key:
+                    filename = photos.get(key) or photos.get(aliases.get(key, ""))
+                    if filename:
+                        return static(filename)
+        return self.destination.image.url if self.destination.image else photo_url(self.destination.name)
 
     @property
     def youtube_id(self):
