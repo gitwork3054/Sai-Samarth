@@ -1,0 +1,113 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Corporate Travel Solutions · {{ site.brand_name }}{% endblock %}
+{% block desc %}Corporate air and rail ticketing, business travel planning, hotels and group travel solutions from Sai Samarth Holidays, serving Vadodara businesses since 1997.{% endblock %}
+{% block content %}
+<section class="corp-hero">
+  <div class="wrap corp-hero-inner">
+    <div class="corp-hero-copy">
+      <span class="corp-eyebrow"><span class="corp-dot"></span> SAI SAMARTH HOLIDAYS &nbsp;/&nbsp; CORPORATE TRAVEL</span>
+      <h1>Business travel,<br><em>beautifully handled.</em></h1>
+      <p>Comprehensive air and rail reservations, thoughtful travel arrangements and responsive support for companies across the Vadodara region — serving travellers since 1997.</p>
+      <div class="corp-actions"><a class="btn btn-sun" href="{% url 'contact' %}">Plan corporate travel ↗</a><a class="corp-text-link" href="#corporate-supporters">Meet our corporate supporters ↓</a></div>
+    </div>
+    <aside class="corp-hero-panel" aria-label="Corporate travel highlights">
+      <span class="corp-orbit corp-orbit-one"></span><span class="corp-orbit corp-orbit-two"></span>
+      <div class="corp-panel-top"><span class="corp-panel-icon">✦</span><span>WORK &amp; WONDER</span></div>
+      <div class="corp-panel-center"><span>More than a ticket.</span><strong>A seamless journey.</strong></div>
+      <div class="corp-panel-bottom"><span>Air &amp; rail</span><span>Hotels &amp; transfers</span><span>Corporate groups</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="corp-section wrap" id="corporate-services">
+  <div class="corp-section-head"><div><span class="corp-kicker">01 / WHAT WE DO</span><h2>One travel partner.<br>Every journey covered.</h2></div><p>From everyday business tickets to fully planned group movements, our team brings your travel arrangements together.</p></div>
+  <div class="corp-service-grid">
+    <article class="corp-service-card"><span class="corp-service-icon">✈</span><span class="corp-num">01</span><h3>Air, rail &amp; bus ticketing</h3><p>Flight, train and bus reservations, with visa-service guidance for international journeys.</p></article>
+    <article class="corp-service-card"><span class="corp-service-icon">▦</span><span class="corp-num">02</span><h3>Hotels &amp; resorts</h3><p>Accommodation arrangements across destinations, tailored to your travel requirements.</p></article>
+    <article class="corp-service-card"><span class="corp-service-icon">◎</span><span class="corp-num">03</span><h3>Corporate travel management</h3><p>Group travel coordination, tailored itineraries and end-to-end trip planning.</p></article>
+    <article class="corp-service-card"><span class="corp-service-icon">✳</span><span class="corp-num">04</span><h3>Domestic &amp; international tours</h3><p>Custom holiday packages, seasonal getaways, adventure, wildlife and festival-based journeys.</p></article>
+    <article class="corp-service-card"><span class="corp-service-icon">◇</span><span class="corp-num">05</span><h3>Business group experiences</h3><p>Personalised travel arrangements suited to corporate teams, interests and budgets.</p></article>
+    <article class="corp-service-card"><span class="corp-service-icon">☼</span><span class="corp-num">06</span><h3>More ways to travel</h3><p>Family vacations, spiritual tourism, luxury getaways and weekend escapes.</p></article>
+  </div>
+  {% if corporate_services %}<div class="corp-admin-services"><h3>Explore our corporate services</h3><div class="corp-service-grid">{% for service in corporate_services %}<article class="corp-service-card">{% if service.image %}<img src="{{ service.image.url }}" alt="" loading="lazy">{% endif %}<h3>{{ service.title }}</h3><p>{{ service.description|linebreaksbr }}</p></article>{% endfor %}</div></div>{% endif %}
+</section>
+
+<section class="corp-supporters-band" id="corporate-supporters">
+  <div class="wrap">
+    <div class="corp-section-head corp-supporters-head"><div><span class="corp-kicker">02 / OUR CORPORATE SUPPORTERS</span><h2>Trusted by names<br>you recognise.</h2></div><p>Organisations featured as corporate supporters in the Sai Samarth Holidays company brochure.</p></div>
+    <div class="corp-logo-grid" aria-label="Corporate supporter brands">
+      <div class="corp-logo"><img src="https://logo.clearbit.com/coromandel.biz" alt="" loading="lazy" onerror="this.style.display='none'"><strong>Coromandel</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/alembic.co.in" alt="" loading="lazy" onerror="this.style.display='none'"><strong>Alembic</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/sbi.co.in" alt="" loading="lazy" onerror="this.style.display='none'"><strong>State Bank of India</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/bankofindia.co.in" alt="" loading="lazy" onerror="this.style.display='none'"><strong>Bank of India</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/licindia.in" alt="" loading="lazy" onerror="this.style.display='none'"><strong>LIC</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/yokogawa.com" alt="" loading="lazy" onerror="this.style.display='none'"><strong>Yokogawa</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/thermaxglobal.com" alt="" loading="lazy" onerror="this.style.display='none'"><strong>Thermax</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/rubamin.com" alt="" loading="lazy" onerror="this.style.display='none'"><strong>Rubamin</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/rockwool.com" alt="" loading="lazy" onerror="this.style.display='none'"><strong>ROCKWOOL</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/rpglifesciences.com" alt="" loading="lazy" onerror="this.style.display='none'"><strong>RPG Life Sciences</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/sunpharma.com" alt="" loading="lazy" onerror="this.style.display='none'"><strong>Sun Pharma</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/ionexchangeglobal.com" alt="" loading="lazy" onerror="this.style.display='none'"><strong>Ion Exchange</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/lupin.com" alt="" loading="lazy" onerror="this.style.display='none'"><strong>Lupin</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/netafim.com" alt="" loading="lazy" onerror="this.style.display='none'"><strong>NETAFIM</strong></div>
+      <div class="corp-logo"><img src="https://logo.clearbit.com/bancoindia.com" alt="" loading="lazy" onerror="this.style.display='none'"><strong>Banco</strong></div>
+      <div class="corp-logo"><strong>Comfort Realty</strong></div>
+      <div class="corp-logo"><strong>Interplex</strong></div>
+      <div class="corp-logo"><strong>Darshal Engineering Works</strong></div>
+      <div class="corp-logo"><strong>Esquire</strong></div>
+      <div class="corp-logo"><strong>Liberty Phosphate</strong></div>
+      <div class="corp-logo"><strong>Tubeflex</strong></div>
+      <div class="corp-logo"><strong>Raybon Chemicals</strong></div>
+      <div class="corp-logo"><strong>Sunshine Polymers &amp; Industries</strong></div>
+      <div class="corp-logo"><strong>Super Salts Pvt. Ltd.</strong></div>
+      <div class="corp-logo"><strong>Cheminova</strong></div>
+    </div>
+    <p class="corp-logo-note">Corporate supporter names are reproduced from the supplied brochure. Online brand marks are illustrative; names remain visible if an external logo is unavailable.</p>
+  </div>
+</section>
+
+<section class="corp-section wrap" id="our-approach">
+  <div class="corp-section-head"><div><span class="corp-kicker">03 / HOW WE WORK</span><h2>Travel planning that<br>feels effortless.</h2></div><p>Personalised services, established travel relationships and efficient digital assistance are at the centre of our approach.</p></div>
+  <div class="corp-process">
+    <article><span>01</span><h3>Tailored planning</h3><p>Travel built around your company's budget, purpose and preferences.</p></article>
+    <article><span>02</span><h3>End-to-end packages</h3><p>Flights, stays, transport and activities coordinated through travel partners.</p></article>
+    <article><span>03</span><h3>Established partnerships</h3><p>Travel arrangements in association with Flamingo Transworld and Akhil Bharat Tours &amp; Travels.</p></article>
+    <article><span>04</span><h3>Easy communication</h3><p>Walk-ins, WhatsApp, social channels, referrals and returning travellers.</p></article>
+    <article><span>05</span><h3>Digital convenience</h3><p>Digital itineraries, CRM follow-ups and online payment options.</p></article>
+  </div>
+  <div class="corp-usps">
+    <div><span class="corp-kicker">WHY SAI SAMARTH</span><h3>Experience, support and personal care.</h3><p>Our goal is easy, stress-free travel planning, reliable support and clear, transparent pricing.</p></div>
+    <ul><li>Local destination expertise</li><li>Festival &amp; family-friendly packages</li><li>24/7 customer helpline during tours</li><li>Trusted partner network</li><li>Multi-lingual support staff</li></ul>
+  </div>
+</section>
+
+<section class="corp-partners-section">
+  <div class="wrap corp-partners-inner">
+    <div><span class="corp-kicker">04 / TRAVEL PARTNERS</span><h2>A network built on experience.</h2></div>
+    <div class="corp-partner-cards">
+      <article><span class="corp-partner-name">FLAMINGO <small>Transworld Pvt. Ltd.</small></span><p>Travel partner highlighted in our brochure for domestic and international destination support.</p></article>
+      <article><span class="corp-partner-name">AKHIL BHARAT <small>Tours &amp; Travels Pvt. Ltd.</small></span><p>An established Gujarat travel company, founded in 1950, featured among our travel partners.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="corp-section wrap" id="contact-team">
+  <div class="corp-section-head"><div><span class="corp-kicker">05 / REACH OUR TEAM</span><h2>People to plan with.<br>Offices to visit.</h2></div><p>Get in touch with our travel managers or visit one of our branches.</p></div>
+  <div class="corp-office-grid">
+    <article><span>HEAD OFFICE</span><h3>Genda Circle, Vadodara</h3><p>343, Third Floor, Tower A, Atlantis K10, Above McDonald's, Opp. Honest Family Restaurant, Sarabhai Compound, Genda Circle, Vadodara.</p></article>
+    <article><span>BRANCH</span><h3>Bhayali, Vadodara</h3><p>Shop No. 126, First Floor, Rajpath Complex, Opp. Nayara Fuel Station, Vasna–Bhayali Road, Vadodara.</p></article>
+    <article><span>BRANCH</span><h3>Ankleshwar</h3><p>31, Third Floor, Omkar–2, Near Hotel Lord's Plaza, Railway Station Road, Ankleshwar.</p></article>
+  </div>
+  <h3 class="corp-team-heading">Your points of contact</h3>
+  <div class="corp-team-grid">
+    <article><b>Shivang Upadhyay</b><small>Genda Circle Manager</small><a href="tel:+919510788805">+91 95107 88805</a></article>
+    <article><b>Vaishali Upadhyay</b><small>Bhayali Branch Manager</small><a href="tel:+919429951818">+91 94299 51818</a></article>
+    <article><b>Piyush Limbachiya</b><small>Ankleshwar Branch Manager</small><a href="tel:+919510788807">+91 95107 88807</a></article>
+    <article><b>Reshma Chauhan</b><small>Domestic Head</small><a href="tel:+919510088833">+91 95100 88833</a></article>
+    <article><b>Sagar Parte</b><small>Ticketing Head</small><a href="tel:+919510788805">+91 95107 88805</a></article>
+  </div>
+</section>
+
+<section class="corp-closing"><div class="wrap corp-closing-inner"><div><span class="corp-kicker">LET'S PLAN YOUR NEXT BUSINESS JOURNEY</span><h2>Good journeys begin<br>with a conversation.</h2><p>Corporate enquiries: <a href="tel:+919510788801">+91 95107 88801</a> · <a href="mailto:info@saisamarthholidays.in">info@saisamarthholidays.in</a></p></div><a class="btn btn-sun" href="{% url 'contact' %}">Get in touch ↗</a></div></section>
+{% if page.object_list %}<section class="corp-section wrap"><div class="corp-section-head"><div><span class="corp-kicker">CURATED FOR YOUR TEAM</span><h2>Corporate tour packages</h2></div></div><div class="grid auto-rail">{% for p in page.object_list %}{% include "travel/_card.html" %}{% endfor %}</div></section>{% endif %}
+{% endblock %}
