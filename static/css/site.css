@@ -1482,3 +1482,15 @@ body.home-static-bg .hero::before{
 .corp-partner-cards .corp-partner-link p{color:#e0e6e5;line-height:1.7;font-size:.83rem;margin:10px 0 0}
 .corp-partner-visit{display:inline-block;color:#ffc18c;font-size:.79rem;font-weight:700;margin-top:16px}
 .corp-logo-grid .corp-logo{cursor:default}.corp-logo-grid .corp-logo:hover{transform:none;box-shadow:0 4px 22px #253e3510}
+
+
+/* Approved sunset-inspired Corporate Travel hero.
+   Use the site's own hosted sunset image so the cover never expires. */
+.corp-hero-v3{background:#122f3a}
+.corp-hero-v3::before{background-image:url("/static/img/hero/sunset-v2.webp");background-position:center 49%;background-size:cover}
+.corp-hero-v3::after{background:linear-gradient(90deg,rgba(13,37,50,.96) 0%,rgba(20,42,56,.82) 38%,rgba(73,47,58,.27) 72%,rgba(102,48,42,.12) 100%)}
+.corp-hero-v3 h1 em{color:#ffd4a5}
+.corp-v3-eyebrow{color:#ffc58d}
+.corp-v3-actions .btn{background:linear-gradient(115deg,#ffc27f,#f68f60);color:#16313a}
+.corp-v3-actions .btn:hover{background:linear-gradient(115deg,#ffd59d,#fca779)}
+@media(max-width:700px){.corp-hero-v3::before{background-position:65% center}.corp-hero-v3::after{background:linear-gradient(90deg,rgba(13,37,50,.96),rgba(39,42,57,.67))}}
