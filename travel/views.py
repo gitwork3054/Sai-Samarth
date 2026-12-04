@@ -225,7 +225,7 @@ def package_list(request, preset=None):
         "durations": DURATIONS.keys(), "budgets": BUDGET_LABELS.items(), "qs_keep": keep.urlencode(),
         "active_filters": any(request.GET.get(k) for k in ("q", "destination", "theme", "audience", "duration", "budget", "region", "state", "country", "tour_type", "offers", "events")),
     }
-    return render(request, "travel/package_list.html", ctx)
+    return render(request, "travel/corporate_landing.html" if preset == "corporate" else "travel/package_list.html", ctx)
 
 
 def package_detail(request, slug):
