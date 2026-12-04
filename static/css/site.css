@@ -1494,3 +1494,19 @@ body.home-static-bg .hero::before{
 .corp-v3-actions .btn{background:linear-gradient(115deg,#ffc27f,#f68f60);color:#16313a}
 .corp-v3-actions .btn:hover{background:linear-gradient(115deg,#ffd59d,#fca779)}
 @media(max-width:700px){.corp-hero-v3::before{background-position:65% center}.corp-hero-v3::after{background:linear-gradient(90deg,rgba(13,37,50,.96),rgba(39,42,57,.67))}}
+
+
+/* Permanent approved corporate hero image — airport lounge at sunset.
+   Derived from the exact user-selected image; compressed for site delivery. */
+.corp-hero-v3::before{
+  background-image:url("/static/img/corporate-sunset-hero.webp");
+  background-size:cover;
+  background-position:center center;
+}
+.corp-hero-v3::after{
+  background:linear-gradient(90deg,rgba(4,33,43,.36) 0%,rgba(4,33,43,.20) 46%,rgba(4,33,43,.02) 78%);
+}
+@media(max-width:700px){
+  .corp-hero-v3::before{background-position:62% center}
+  .corp-hero-v3::after{background:linear-gradient(90deg,rgba(4,33,43,.56) 0%,rgba(4,33,43,.36) 75%,rgba(4,33,43,.15))}
+}
