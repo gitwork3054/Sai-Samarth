@@ -1,7 +1,32 @@
 from django.contrib import admin, messages
+from django import forms
+from django.core.exceptions import ValidationError
+from django.urls import reverse
 from django.utils.html import format_html
 
 from . import models as m
+
+
+class PackagePdfAdminForm(forms.ModelForm):
+    """Verify uploaded PDFs by file signature and size, not just extension."""
+    class Meta:
+        model = m.Package
+        fields = "__all__"
+
+    def clean_custom_itinerary_pdf(self):
+        uploaded = self.cleaned_data.get("custom_itinerary_pdf")
+        if not uploaded or not hasattr(uploaded, "read"):
+            return uploaded
+        if not uploaded.name.lower().endswith(".pdf"):
+            raise ValidationError("Upload a PDF file (.pdf).")
+        if uploaded.size > 25 * 1024 * 1024:
+            raise ValidationError("PDF files must be 25 MB or smaller.")
+        position = uploaded.tell()
+        header = uploaded.read(5)
+        uploaded.seek(position)
+        if header != b"%PDF-":
+            raise ValidationError("The uploaded file is not a valid PDF.")
+        return uploaded
 
 
 class ItineraryInline(admin.StackedInline):
@@ -26,6 +51,7 @@ class HotelInline(admin.StackedInline):
     model = m.Hotel
     extra = 1
     classes = ["collapse"]
+    fields = ("name", "city", "tier", "star_rating", "room_category", "nights", "include_in_pdf", "image", "image_url", "website", "description", "room_options")
 
 
 class ActivityInline(admin.StackedInline):
@@ -42,6 +68,7 @@ class DepartureInline(admin.TabularInline):
 
 @admin.register(m.Package)
 class PackageAdmin(admin.ModelAdmin):
+    form = PackagePdfAdminForm
     list_display = ("thumb", "tour_code", "title", "destination", "tour_type", "days", "base_price", "discount_percent", "is_event", "display_order", "is_featured", "is_active")
     list_display_links = ("thumb", "tour_code", "title")
     list_editable = ("base_price", "discount_percent", "display_order", "is_featured", "is_active")
@@ -53,15 +80,32 @@ class PackageAdmin(admin.ModelAdmin):
     save_on_top = True
     actions = ["duplicate", "activate", "deactivate"]
     inlines = [ItineraryInline, SightseeingInline, GalleryInline, HotelInline, ActivityInline, DepartureInline]
+    readonly_fields = ("pdf_manager_links",)
     fieldsets = (
         ("Basics", {"fields": ("title", "slug", "tour_code", "destination", "tour_type", "themes", "audiences", ("days", "nights"), "short_description", "overview")}),
         ("Pricing (₹ per person)", {"fields": (("base_price", "child_price", "infant_price", "price_on_request"), ("deluxe_upgrade", "premium_upgrade"), ("discount_percent", "offer_label", "offer_valid_till"))}),
         ("Events & group departures", {"classes": ["collapse"], "fields": ("is_event", "event_name", "event_date", "departure_dates")}),
         ("Media & partner source", {"fields": ("cover_image", "cover_url", "youtube_url", "source_url")}),
+        ("PDF & Hotel Manager", {"description": "Use the Hotels section below to add or edit accommodation. Saved itinerary changes automatically update generated PDFs. A custom PDF overrides the generated file until removed.", "fields": ("pdf_manager_links", "pdf_cover_image", "custom_itinerary_pdf")}),
         ("Recommended alternatives", {"classes":["collapse"], "fields":("related_packages",)}),
         ("Inclusions, exclusions & tour information", {"fields": ("inclusions", "exclusions", "tour_info")}),
         ("Visibility", {"fields": ("display_order", "is_featured", "is_active")}),
     )
+
+    @admin.display(description="Itinerary PDF")
+    def pdf_manager_links(self, obj):
+        if not obj or not obj.pk:
+            return "Save the package first to preview or download its PDF."
+        url = reverse("package_pdf", kwargs={"slug": obj.slug})
+        # This URL is the same public itinerary document used by travellers.
+        # It shows the custom upload if one is present, otherwise renders anew.
+        mode = "Custom uploaded PDF" if obj.custom_itinerary_pdf else "Automatically generated PDF"
+        return format_html(
+            '<strong>{}</strong> &nbsp; <a href="{}?preview=1" target="_blank" rel="noopener">Preview PDF</a> &nbsp; '
+            '<a href="{}">Download PDF</a><br>'
+            '<small>Hotel visibility is controlled by each hotel\'s "Include in PDF" checkbox below.</small>',
+            mode, url, url
+        )
 
     @admin.display(description="")
     def thumb(self, obj):
