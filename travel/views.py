@@ -254,7 +254,8 @@ def package_detail(request, slug):
 
 
 def package_pdf(request, slug):
-    pkg = get_object_or_404(ACTIVE, slug=slug)
+    allowed = m.Package.objects.all() if request.user.is_staff and request.user.has_perm("travel.view_package") else ACTIVE
+    pkg = get_object_or_404(allowed, slug=slug)
     record_event(request, pkg, "pdf")
     inline = request.GET.get("preview") == "1"
     filename = f"{pkg.tour_code or 'tour'}-{pkg.slug}.pdf"
