@@ -139,6 +139,19 @@ class PackageAdmin(admin.ModelAdmin):
         queryset.update(is_active=False)
 
 
+@admin.register(m.Hotel)
+class HotelAdmin(admin.ModelAdmin):
+    """Standalone hotel manager, in addition to hotels inside each package."""
+    list_display = ("name", "package", "city", "tier", "star_rating", "nights", "include_in_pdf")
+    list_editable = ("include_in_pdf",)
+    list_filter = ("tier", "include_in_pdf", "package__destination__region")
+    search_fields = ("name", "city", "package__title", "package__tour_code")
+    list_select_related = ("package",)
+    fields = ("package", "name", "city", "tier", "star_rating", "room_category", "nights",
+              "image", "image_url", "website", "description", "room_options", "include_in_pdf")
+    list_per_page = 50
+
+
 @admin.register(m.Destination)
 class DestinationAdmin(admin.ModelAdmin):
     list_display = ("name", "region", "state_or_country", "display_order", "is_popular")
