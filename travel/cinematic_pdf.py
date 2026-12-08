@@ -198,7 +198,10 @@ def packaged_destination_photo(package):
 
 
 def matched_photo(package):
-    """Only artwork approved for this exact tour or approved destination art."""
+    """Use the owner's explicitly chosen PDF cover, then approved destination art."""
+    chosen = safe_local(package.pdf_cover_image)
+    if chosen:
+        return chosen, "Cover photograph supplied by Sai Samarth Holidays."
     library_path, library_credit = packaged_destination_photo(package)
     if library_path:
         return library_path, library_credit
@@ -576,7 +579,7 @@ class Brochure:
                           stop.description or "Named sightseeing stop on the published itinerary.",
                           footnote=facts)
 
-        stays=list(p.hotels.all())
+        stays=list(p.hotels.filter(include_in_pdf=True))
         if stays:
             self.begin_page("THE ESSENTIALS / 01", "Where you'll stay",
                             "Example properties and room categories; allocations require confirmation.")
