@@ -8,7 +8,7 @@ from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Count, Q
-from django.http import Http404, HttpResponse, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse, FileResponse
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_POST
 from django.utils import timezone
@@ -256,8 +256,20 @@ def package_detail(request, slug):
 def package_pdf(request, slug):
     pkg = get_object_or_404(ACTIVE, slug=slug)
     record_event(request, pkg, "pdf")
+    inline = request.GET.get("preview") == "1"
+    filename = f"{pkg.tour_code or 'tour'}-{pkg.slug}.pdf"
+    if pkg.custom_itinerary_pdf:
+        # FileResponse streams large uploads without loading the entire file
+        # into server memory; the storage backend handles the file location.
+        return FileResponse(
+            pkg.custom_itinerary_pdf.open("rb"),
+            as_attachment=not inline,
+            filename=filename,
+            content_type="application/pdf",
+        )
     resp = HttpResponse(build_itinerary_pdf(pkg, m.SiteSettings.get()), content_type="application/pdf")
-    resp["Content-Disposition"] = f'attachment; filename="{pkg.tour_code}-{pkg.slug}.pdf"'
+    disposition = "inline" if inline else "attachment"
+    resp["Content-Disposition"] = f'{disposition}; filename="{filename}"'
     return resp
 
 
