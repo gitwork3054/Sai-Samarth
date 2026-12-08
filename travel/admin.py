@@ -1,6 +1,7 @@
 from django.contrib import admin, messages
 from django import forms
 from django.core.exceptions import ValidationError
+from django.core.files.uploadedfile import UploadedFile
 from django.urls import reverse
 from django.utils.html import format_html
 
@@ -15,7 +16,7 @@ class PackagePdfAdminForm(forms.ModelForm):
 
     def clean_custom_itinerary_pdf(self):
         uploaded = self.cleaned_data.get("custom_itinerary_pdf")
-        if not uploaded or not hasattr(uploaded, "read"):
+        if not uploaded or not isinstance(uploaded, UploadedFile):
             return uploaded
         if not uploaded.name.lower().endswith(".pdf"):
             raise ValidationError("Upload a PDF file (.pdf).")
