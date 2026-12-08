@@ -156,6 +156,14 @@ class Package(models.Model):
     # media
     cover_image = models.ImageField(upload_to="packages/", blank=True)
     cover_url = models.URLField(blank=True, help_text="Optional: link to an image instead of uploading")
+    pdf_cover_image = models.ImageField(
+        upload_to="pdf-covers/", blank=True,
+        help_text="Optional dedicated itinerary PDF cover photo. Does not change the website card image."
+    )
+    custom_itinerary_pdf = models.FileField(
+        upload_to="itinerary-pdfs/", blank=True,
+        help_text="Optional custom PDF. When uploaded, visitors download this instead of the automatically generated itinerary."
+    )
     youtube_url = models.URLField(blank=True, help_text="Any YouTube link (watch, youtu.be or shorts)")
 
     source_url = models.URLField(blank=True, help_text="Optional partner itinerary URL. Local details and your enquiry remain available.")
@@ -458,6 +466,10 @@ class Hotel(models.Model):
     website = models.URLField(blank=True)
     description = models.TextField(blank=True)
     room_options = models.TextField(blank=True, help_text="Additional room categories: one room name per line.")
+    include_in_pdf = models.BooleanField(
+        default=True,
+        help_text="Display this hotel in the automatically generated itinerary PDF."
+    )
 
     @property
     def room_list(self):
