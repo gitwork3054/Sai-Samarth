@@ -149,3 +149,39 @@ class PackagePdfManagerTests(TestCase):
         latest = pdf.call_args.args[0]
         self.assertEqual(latest.base_price, 29000)
         self.assertEqual(latest.itinerary.get().description, "Updated by admin")
+
+
+    def test_standard_pdf_never_exceeds_fifteen_pages(self):
+        """Regression: lengthy itineraries must be grouped, not extended to 40 pages."""
+        import re
+        from travel.models import ItineraryDay, SiteSettings
+        from travel.cinematic_pdf import build_cinematic_pdf
+        for number in range(1, 36):
+            ItineraryDay.objects.create(
+                package=self.package, day_number=number,
+                title="Tour day " + str(number),
+                description=("See the destination's actual highlights. " * 15),
+                meals="Breakfast", stay="Local hotel"
+            )
+        blob = build_cinematic_pdf(self.package, SiteSettings.get())
+        pages = len(re.findall(rb"/Type\s*/Page\b", blob))
+        self.assertGreater(pages, 1)
+        self.assertLessEqual(pages, 15)
+
+    def test_customized_pdf_never_exceeds_fifteen_pages(self):
+        import re
+        from travel.models import ItineraryDay, SiteSettings
+        from travel.cinematic_pdf import build_cinematic_pdf
+        from travel.services import calculate_price
+        for number in range(1, 23):
+            ItineraryDay.objects.create(
+                package=self.package, day_number=number,
+                title="Journey day " + str(number), description="Full schedule and local visits."
+            )
+        quote = calculate_price(self.package, 2, 0, "deluxe")
+        blob = build_cinematic_pdf(
+            self.package, SiteSettings.get(),
+            customization={"adults": 2, "children": 0, "tier": "deluxe",
+                           "tier_label": "Deluxe", "departure_city": "", "quote": quote}
+        )
+        self.assertLessEqual(len(re.findall(rb"/Type\s*/Page\b", blob)), 15)
