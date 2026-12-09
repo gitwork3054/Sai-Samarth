@@ -1,0 +1,314 @@
+"""Bounded, reference-inspired tour brochure: always 15 pages or fewer.
+
+Every PDF is generated from the current Package/Hotel/Itinerary database state.
+The concise printed edition explicitly refers readers to the full website when
+a very long source field cannot fit on a finite-size page.
+"""
+import html
+import math
+from reportlab.lib import colors
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import Paragraph
+from reportlab.pdfbase import pdfmetrics
+
+from .cinematic_pdf import (
+    Brochure, W, LEFT, CARD_W, CARD, ORANGE, WHITE, MUTED, INK, inr, txt,
+    HOME
+)
+
+MAX_PAGES = 15
+MAX_DAY_PAGES = 7
+CONTENT_TOP = 450
+CONTENT_BOTTOM = 148
+CONTENT_HEIGHT = CONTENT_TOP - CONTENT_BOTTOM
+
+
+def limit_text(value, style, width, height):
+    """Fit text by word boundary; never draw beyond the assigned panel."""
+    value = txt(value)
+    if not value:
+        return ""
+    parts = value.split()
+    if not parts:
+        return ""
+    escaped = lambda t: html.escape(t, quote=False).replace("\n", "<br/>")
+    def height_of(candidate):
+        return Paragraph(escaped(candidate), style).wrap(width, 10000)[1]
+    if height_of(value) <= height:
+        return value
+    low, high, best = 1, len(parts), ""
+    while low <= high:
+        mid = (low + high) // 2
+        candidate = " ".join(parts[:mid]) + " ..."
+        if height_of(candidate) <= height:
+            best = candidate
+            low = mid + 1
+        else:
+            high = mid - 1
+    return best or "See the full itinerary online."
+
+
+class CompactBrochure(Brochure):
+    """Fixed section/page budget with image footers and bounded text panels."""
+
+    def __init__(self, package, site, customization=None):
+        super().__init__(package, site, customization)
+        self.compact_body = ParagraphStyle(
+            "compact-body", fontName="TripRegular",
+            fontSize=7.9, leading=11.2, textColor=WHITE
+        )
+        self.compact_head = ParagraphStyle(
+            "compact-heading", fontName="TripBold",
+            fontSize=10.8, leading=13.5, textColor=ORANGE
+        )
+
+    def scenic_footer(self):
+        # Keep the selected destination photo crisp but compact, so content
+        # can fit in at most 15 pages without covering the text.
+        if not self.photos and not self._page_photo:
+            return
+        from PIL import Image as PILImage, ImageOps
+        from reportlab.lib.utils import ImageReader
+        photo = self._page_photo or self.photos[(self.page - 2) % len(self.photos)][0]
+        try:
+            with PILImage.open(photo) as raw:
+                image = ImageOps.fit(ImageOps.exif_transpose(raw).convert("RGB"),
+                                    (1600, 430), method=PILImage.Resampling.LANCZOS)
+                self.c.drawImage(ImageReader(image), 0, 35, width=W, height=108)
+                self.c.saveState()
+                self.c.setFillColor(INK)
+                if hasattr(self.c, "setFillAlpha"):
+                    self.c.setFillAlpha(.2)
+                self.c.rect(0, 35, W, 108, stroke=0, fill=1)
+                self.c.restoreState()
+        except (OSError, ValueError):
+            pass
+
+    def page(self, section, title, subtitle, entries, photo=None):
+        """Draw a whole page, never creating automatic continuation pages.
+
+        Entry content is condensed for the printed edition when necessary.
+        """
+        self._page_photo = photo
+        self.begin_page(section, title, subtitle)
+        self._page_photo = None
+        entries = list(entries) or [("INFORMATION", "Details", "Confirm details with our travel team.")]
+        count = len(entries)
+        gap = 5 if count > 4 else 8
+        max_rows = max(1, min(count, 12))
+        entries = entries[:max_rows]
+        count = len(entries)
+        height = (CONTENT_HEIGHT - gap * (count - 1)) / count
+        top = CONTENT_TOP
+        for eyebrow, headline, body in entries:
+            self.panel(top, height, eyebrow, headline, body)
+            top -= height + gap
+
+    def panel(self, top, height, eyebrow, headline, body):
+        c = self.c
+        left = LEFT
+        c.setFillColor(CARD)
+        c.setStrokeColor(ORANGE)
+        c.setLineWidth(.6)
+        c.roundRect(left, top - height, CARD_W, height, 9, stroke=1, fill=1)
+        pad = 12
+        width = CARD_W - 2 * pad
+        y = top - 13
+        c.setFillColor(ORANGE)
+        c.setFont("TripBold", 7)
+        c.drawString(left + pad, y, txt(eyebrow).upper()[:58])
+        y -= 5
+        heading = limit_text(headline, self.compact_head, width, max(13, height * .32))
+        p = Paragraph(html.escape(heading, quote=False), self.compact_head)
+        _, hh = p.wrap(width, 9999)
+        p.drawOn(c, left + pad, y - hh)
+        y -= hh + 4
+        space = max(0, y - (top - height + 10))
+        if space >= 10:
+            short = limit_text(body, self.compact_body, width, space)
+            if short:
+                para = Paragraph(html.escape(short, quote=False).replace("\n", "<br/>"),
+                                 self.compact_body)
+                _, bh = para.wrap(width, 9999)
+                para.drawOn(c, left + pad, y - bh)
+
+    def render(self):
+        p, site = self.p, self.site
+        self.cover()  # page 1
+
+        route = "  /  ".join(self.route())
+        overview = [
+            ("THE EXPERIENCE", p.title, p.overview or p.short_description),
+            ("TOUR DURATION", p.duration_label, "Tour code: " + txt(p.tour_code)),
+            ("YOUR ROUTE", p.destination.name, route),
+        ]
+        if p.themes.exists():
+            overview.append(("TOUR STYLE", "Travel themes", ", ".join(t.name for t in p.themes.all())))
+        self.page("01 / TOUR OVERVIEW", "Your holiday at a glance",
+                  "A journey designed around this package's actual route.", overview)
+
+        # Day-by-day pages: at most seven. Group consecutive days rather than
+        # generating a standalone page for every day and card.
+        days = list(p.itinerary.all())
+        if not days:
+            self.page("02 / ITINERARY", "Day-wise itinerary",
+                      "The tour team will confirm your schedule.",
+                      [("DAY PLAN", "To be confirmed",
+                        "A complete route and schedule will be shared before booking.")])
+        else:
+            num_day_pages = min(MAX_DAY_PAGES, max(1, math.ceil(len(days) / 4)))
+            group_size = math.ceil(len(days) / num_day_pages)
+            batches = [days[i:i + group_size] for i in range(0, len(days), group_size)]
+            for batch in batches:
+                entries = []
+                for d in batch:
+                    desc = txt(d.description)
+                    notes = "  |  ".join(x for x in (
+                        "Meals: " + d.meals if d.meals else "",
+                        "Stay: " + d.stay if d.stay else "") if x)
+                    if notes:
+                        desc += "\n" + notes
+                    entries.append((f"DAY {d.day_number:02d}",
+                                    d.title or f"Day {d.day_number}", desc))
+                self.page("02 / DAY-WISE JOURNEY", "Your days, thoughtfully planned",
+                          "Daily activities are subject to confirmed travel arrangements.", entries)
+
+        # One complete hotel-selection page with the package's actual rooms.
+        stays = list(p.hotels.filter(include_in_pdf=True))
+        if self.customization:
+            stays = [h for h in stays if h.tier == self.customization["tier"]]
+        hotel_entries = []
+        for h in stays:
+            hotel_entries.append((
+                h.get_tier_display() + " / " + txt(h.city),
+                h.name,
+                "  |  ".join(x for x in (
+                    h.room_category,
+                    f"{h.nights} night(s)",
+                    h.description,
+                    "Room options: " + ", ".join(h.room_list) if h.room_list else ""
+                ) if x)
+            ))
+        if len(hotel_entries) > 11:
+            hotel_entries = hotel_entries[:11] + [
+                ("ADDITIONAL HOTEL OPTIONS", "See the tour page",
+                 "More approved hotel options and room categories are available online.")]
+        hotel_photo = next((h.image for h in stays if h.image), None)
+        from .cinematic_pdf import safe_local
+        hotel_path = safe_local(hotel_photo)
+        self.page("03 / STAY COLLECTION", "Where you'll stay",
+                  "Suggested hotel options; final allocation requires confirmation.",
+                  hotel_entries or [("ACCOMMODATION", "Hotels to be confirmed",
+                                    "Your travel adviser will confirm room and hotel options.")],
+                  photo=hotel_path)
+
+        # One sightseeing page; only include sights supplied for this tour.
+        sights = list(p.sightseeing.all())
+        sight_entries = [
+            ("SIGHTSEEING / " + str(i), x.name,
+             x.description or "Included in the published tour itinerary.")
+            for i, x in enumerate(sights[:11], 1)
+        ]
+        if len(sights) > 11:
+            sight_entries.append(("MORE SIGHTS", "See tour details",
+                                  f"{len(sights) - 11} additional listed sights on the website."))
+        self.page("04 / SIGHTSEEING", "Sights & experiences",
+                  "Listed locations for your chosen tour.", sight_entries or [
+                      ("SIGHTSEEING", "Included attractions",
+                       "See the daily itinerary for the scheduled visits.")])
+
+        # Inclusions/exclusions and optional experience names.
+        def items_text(lines):
+            return "\n".join("- " + txt(line) for line in lines)
+        activities = list(p.activities.all())
+        scope = [
+            ("PACKAGE SCOPE", "What's included",
+             items_text(p.inclusion_list) or "Only services confirmed in writing are included."),
+            ("PACKAGE SCOPE", "Not included",
+             items_text(p.exclusion_list) or "Confirm exclusions and taxes before booking."),
+        ]
+        if activities:
+            scope.append(("OPTIONAL EXPERIENCES", "Available upgrades",
+                          items_text(a.name + " (adult " + inr(a.adult_price) +
+                                     ", child " + inr(a.child_price) + ")" for a in activities)))
+        self.page("05 / PACKAGE SCOPE", "What's included",
+                  "Exactly what the tour package includes and excludes.", scope)
+
+        # Price: the online calculator is authoritative for a customized PDF.
+        cost = []
+        if self.customization:
+            choice = self.customization
+            quote = choice["quote"]
+            selected = [
+                f"{choice['adults']} adult(s), {choice['children']} child(ren)",
+                "Hotel category: " + choice["tier_label"],
+                "Departure city: " + (choice["departure_city"] or "Not selected"),
+                "Activities: " + (", ".join(quote["activities"]) or "None"),
+            ]
+            cost.append(("YOUR CUSTOMIZED SELECTIONS", "Your holiday", "\n".join(selected)))
+            if quote["price_on_request"]:
+                cost.append(("ESTIMATED PRICE", "Price on request",
+                             "Final pricing will be prepared by your travel adviser."))
+            else:
+                cost.append(("ESTIMATED TOTAL", inr(quote["total"]), "\n".join([
+                    "Base package: " + inr(quote["base"]),
+                    "Hotel upgrade: " + inr(quote["hotel_upgrade"]),
+                    "Discount: -" + inr(quote["discount"]),
+                    "Departure surcharge: " + inr(quote["departure_surcharge"]),
+                    "Optional activities: " + inr(quote["activities_total"]),
+                ])))
+        else:
+            cost.append(("PUBLISHED STARTING PRICE", self.price(), self.price_notes()))
+            config = p.pricing_config()
+            cost.append(("HOTEL UPGRADES", "Category options",
+                         "\n".join([
+                            "Standard: included in base package",
+                            "Deluxe: +" + inr(config["tiers"]["deluxe"]) + " per person",
+                            "Premium: +" + inr(config["tiers"]["premium"]) + " per person",
+                         ])))
+        cost.append(("IMPORTANT", "Estimate, not a reservation",
+                     "Rates, dates, taxes and availability require final written confirmation."))
+        self.page("06 / PRICING", "Your travel estimate",
+                  "Current package prices and your selected options.", cost)
+
+        info = [
+            ("BOOKING & CANCELLATION", "Travel terms",
+             site.booking_terms or "Request written booking, cancellation and refund conditions before paying."),
+            ("TRAVEL INFORMATION", "Good to know",
+             "\n".join((label + ": " if label else "") + value
+                       for label, value in p.info_list) or
+             "Carry valid identification and confirm travel requirements before departure."),
+            ("PAYMENT SECURITY", "Please verify payment instructions",
+             "Use the company's verified payment channel and retain your official receipt."),
+        ]
+        self.page("07 / BOOKING ESSENTIALS", "Travel with confidence",
+                  "Please read the final written quotation and terms.", info)
+
+        credits = list(dict.fromkeys(credit for _, credit in self.photos
+                                    if credit and "Wikimedia Commons" in credit))
+        closing = [
+            ("ABOUT SAI SAMARTH", site.brand_name,
+             site.tagline or "Journeys that feel like golden hour"),
+            ("YOUR TOUR", p.title, p.duration_label),
+            ("PLAN YOUR TRIP", "Get in touch",
+             "Phone: " + site.phone + "\nEmail: " + site.email +
+             ("\nOffice: " + site.address if site.address else "")),
+            ("WEBSITE", "Discover more", HOME),
+        ]
+        if credits:
+            closing.append(("DESTINATION PHOTO CREDITS", "Licensed photography",
+                            "\n".join(credits)))
+        self.page("08 / YOUR NEXT JOURNEY", "Your journey begins here",
+                  "Let our team prepare your confirmed quotation.", closing)
+
+        # Cover + overview + <=7 day pages + hotel + sights + scope + price
+        # + booking + closing = at most 15. Never depend on pdf page clipping.
+        if self.page > MAX_PAGES:
+            raise RuntimeError("Brochure page budget exceeded")
+        self.c.showPage()
+        self.c.save()
+        return self.buf.getvalue()
+
+
+def build_compact_pdf(package, site, customization=None):
+    return CompactBrochure(package, site, customization).render()
