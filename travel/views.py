@@ -275,6 +275,59 @@ def package_pdf(request, slug):
 
 
 @require_POST
+def customized_package_pdf(request, slug):
+    """Generate a per-visitor PDF from validated calculator options.
+
+    No customer selection is written back to the package or to other users.
+    A separately uploaded standard PDF is never modified by this endpoint.
+    """
+    from django.core.exceptions import ValidationError
+    from .services import calculate_price
+    from .cinematic_pdf import build_cinematic_pdf
+
+    pkg = get_object_or_404(ACTIVE.prefetch_related("itinerary", "sightseeing", "hotels", "activities"), slug=slug)
+    try:
+        adults = int(request.POST.get("adults", 2))
+        children = int(request.POST.get("children", 0))
+    except (TypeError, ValueError):
+        return HttpResponse("Invalid traveller counts.", status=400)
+    if not 1 <= adults <= 40 or not 0 <= children <= 20:
+        return HttpResponse("Invalid traveller counts.", status=400)
+
+    tier = request.POST.get("hotel_tier", "standard")
+    if tier not in {"standard", "deluxe", "premium"}:
+        return HttpResponse("Invalid hotel category.", status=400)
+    city = request.POST.get("departure_city", "")
+    if len(city) > 80 or (city and not pkg.departure_cities.filter(city=city).exists()):
+        return HttpResponse("Invalid departure city.", status=400)
+
+    raw_ids = request.POST.get("activities", "")
+    try:
+        ids = [int(i) for i in raw_ids.split(",") if i.strip()]
+    except ValueError:
+        return HttpResponse("Invalid selected activities.", status=400)
+    if len(ids) > 30 or len(ids) != len(set(ids)) or any(
+        not pkg.activities.filter(pk=pk).exists() for pk in ids
+    ):
+        return HttpResponse("Invalid selected activities.", status=400)
+
+    quote = calculate_price(pkg, adults, children, tier, city, ids)
+    choices = {
+        "adults": adults, "children": children,
+        "tier": tier, "tier_label": tier.title(),
+        "departure_city": city, "quote": quote,
+    }
+    data = build_cinematic_pdf(pkg, m.SiteSettings.get(), customization=choices)
+    record_event(request, pkg, "pdf")
+    response = HttpResponse(data, content_type="application/pdf")
+    response["Content-Disposition"] = (
+        f'attachment; filename="{pkg.tour_code or "tour"}-{pkg.slug}-customized.pdf"'
+    )
+    response["Cache-Control"] = "private, no-store"
+    return response
+
+
+@require_POST
 def toggle_save(request, slug):
     if not request.user.is_authenticated:
         return JsonResponse({"login": True}, status=401)
