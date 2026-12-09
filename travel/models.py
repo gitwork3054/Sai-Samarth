@@ -162,7 +162,11 @@ class Package(models.Model):
     )
     custom_itinerary_pdf = models.FileField(
         upload_to="itinerary-pdfs/", blank=True,
-        help_text="Optional custom PDF. When uploaded, visitors download this instead of the automatically generated itinerary."
+        help_text="Optional fixed PDF file. Only used publicly if 'Use uploaded PDF' is enabled."
+    )
+    use_custom_pdf = models.BooleanField(
+        default=False,
+        help_text="OFF: Always generate this brochure from the latest package, hotel, itinerary and pricing data. ON: serve the uploaded static PDF instead (it will not auto-update)."
     )
     youtube_url = models.URLField(blank=True, help_text="Any YouTube link (watch, youtu.be or shorts)")
 
