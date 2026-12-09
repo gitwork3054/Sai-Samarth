@@ -259,7 +259,7 @@ def package_pdf(request, slug):
     record_event(request, pkg, "pdf")
     inline = request.GET.get("preview") == "1"
     filename = f"{pkg.tour_code or 'tour'}-{pkg.slug}.pdf"
-    if pkg.custom_itinerary_pdf:
+    if pkg.use_custom_pdf and pkg.custom_itinerary_pdf:
         # FileResponse streams large uploads without loading the entire file
         # into server memory; the storage backend handles the file location.
         return FileResponse(
