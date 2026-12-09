@@ -218,6 +218,59 @@ def matched_photo(package):
     return None, None
 
 
+
+def verified_route_photos(package):
+    """Return photos for actual itinerary stops, only when approved and checksum-verified.
+
+    Do not substitute nearby towns or plausible-looking destinations. One matching,
+    vetted image is better than a gallery of unrelated photographs.
+    """
+    photos = []
+    used = set()
+
+    def add(path, credit=""):
+        if path and str(path) not in used:
+            photos.append((path, credit))
+            used.add(str(path))
+
+    cover, credit = matched_photo(package)
+    add(cover, credit)
+    manifest = Path(settings.BASE_DIR) / "travel/data/pdf_destination_photos.json"
+    try:
+        catalog = json.loads(manifest.read_text(encoding="utf-8")).get("photos", {})
+    except (OSError, ValueError, TypeError):
+        return photos
+
+    # Include places documented in this actual tour, not regions chosen by keyword.
+    stops = []
+    for row in (package.source_details or {}).get("route", []):
+        if isinstance(row, dict) and row.get("city"):
+            stops.append(txt(row["city"]))
+    stops.extend(txt(day.stay) for day in package.itinerary.all() if day.stay)
+    stops.append(txt(package.destination.name))
+    for stop in stops:
+        item = next((value for name, value in catalog.items()
+                     if stop.casefold() == name.casefold()), None)
+        if not item or item.get("cover_review_status") != "approved":
+            continue
+        rel = item.get("file", "")
+        if not rel.startswith("static/img/pdf_destinations/"):
+            continue
+        image_path = Path(settings.BASE_DIR) / rel
+        if not image_path.is_file():
+            continue
+        try:
+            sha = item.get("sha256")
+            if not sha or hashlib.sha256(image_path.read_bytes()).hexdigest() != sha:
+                continue
+        except OSError:
+            continue
+        attribution = (txt(item.get("photographer")) + " / Wikimedia Commons, " +
+                       txt(item.get("license")) + ". " + txt(item.get("source_url")))
+        add(image_path, attribution)
+    return photos
+
+
 def photo_focal_point(photo):
     """Keep a photographed landmark visible when a landscape photo is cropped.
 
@@ -279,6 +332,7 @@ class Brochure:
         self.c.setTitle(f"{package.title} | Sai Samarth Holidays")
         self.c.setAuthor(site.brand_name)
         self.photo, self.credit = matched_photo(package)
+        self.photos = verified_route_photos(package)
         self.logo = _logo(site)
         self.page = 0
         self.section = ("YOUR JOURNEY", "Discover your journey", "")
@@ -415,6 +469,26 @@ class Brochure:
         c.drawRightString(RIGHT, 42, "SAI SAMARTH HOLIDAYS")
         c.showPage()
 
+    def scenic_footer(self):
+        """Reference-inspired destination photo strip with a transparent navy veil."""
+        if not self.photos:
+            return
+        photo, _credit = self.photos[(self.page - 2) % len(self.photos)]
+        try:
+            with PILImage.open(photo) as image:
+                rgb = ImageOps.exif_transpose(image).convert("RGB")
+                # Print resolution remains crisp but the PDF stays manageable.
+                band = ImageOps.fit(rgb, (1600, 530), method=PILImage.Resampling.LANCZOS)
+                self.c.drawImage(ImageReader(band), 0, 35, width=W, height=150)
+                self.c.saveState()
+                self.c.setFillColor(INK)
+                if hasattr(self.c, "setFillAlpha"):
+                    self.c.setFillAlpha(.23)
+                self.c.rect(0, 35, W, 150, stroke=0, fill=1)
+                self.c.restoreState()
+        except (OSError, ValueError):
+            return
+
     def begin_page(self, kicker, headline, subtitle, continuation=False):
         if self.page >= 2:
             self.c.showPage()
@@ -426,6 +500,7 @@ class Brochure:
         c.rect(0, 0, W, H, fill=1, stroke=0)
         c.setFillColor(TOP)
         c.rect(0, 465, W, 210, fill=1, stroke=0)
+        self.scenic_footer()
         self.arches()
         self.logo_box()
         c.setFillColor(ORANGE)
@@ -433,7 +508,7 @@ class Brochure:
         c.drawString(LEFT, 629, (kicker+" / CONTINUED" if continuation else kicker).upper())
         self.draw_text(headline, LEFT, 599, self.section_title, CARD_W)
         self.draw_text(subtitle, LEFT, 536, self.section_subtitle, CARD_W)
-        c.setStrokeColor(LINE)
+        c.setStrokeColor(ORANGE)
         c.line(LEFT, 35, RIGHT, 35)
         c.setFillColor(MUTED)
         c.setFont("TripRegular", 7)
