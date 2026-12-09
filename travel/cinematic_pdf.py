@@ -556,9 +556,9 @@ class Brochure:
             self.card(
                 "YOUR CUSTOMIZED TRAVEL SELECTION",
                 "Your selected holiday options",
-                f"Travellers: {choice['adults']} adult(s), {choice['children']} child(ren).\\n"
-                f"Hotel category: {choice['tier_label']}.\\n"
-                f"Departure city: {choice['departure_city'] or 'Not selected'}.\\n"
+                f"Travellers: {choice['adults']} adult(s), {choice['children']} child(ren).\n"
+                f"Hotel category: {choice['tier_label']}.\n"
+                f"Departure city: {choice['departure_city'] or 'Not selected'}.\n"
                 f"Selected activities: {', '.join(quote['activities']) or 'None selected'}.",
                 footnote="Selections are an estimate, not a confirmed hotel reservation or booking."
             )
@@ -568,10 +568,10 @@ class Brochure:
             else:
                 self.card(
                     "YOUR ESTIMATED PRICE", inr(quote["total"]) + " TOTAL",
-                    f"Base package: {inr(quote['base'])}.\\n"
-                    f"Hotel upgrade: {inr(quote['hotel_upgrade'])}.\\n"
-                    f"Discount: -{inr(quote['discount'])}.\\n"
-                    f"Departure surcharge: {inr(quote['departure_surcharge'])}.\\n"
+                    f"Base package: {inr(quote['base'])}.\n"
+                    f"Hotel upgrade: {inr(quote['hotel_upgrade'])}.\n"
+                    f"Discount: -{inr(quote['discount'])}.\n"
+                    f"Departure surcharge: {inr(quote['departure_surcharge'])}.\n"
                     f"Optional activities: {inr(quote['activities_total'])}.",
                     footnote="Prices are indicative; final availability, taxes and supplier quotes require confirmation."
                 )
