@@ -26,6 +26,7 @@ class PackagePdfManagerTests(TestCase):
         self.package.custom_itinerary_pdf = SimpleUploadedFile(
             "owner-itinerary.pdf", payload, content_type="application/pdf"
         )
+        self.package.use_custom_pdf = True
         self.package.save()
         response = self.client.get(reverse("package_pdf", args=[self.package.slug]))
         self.assertEqual(response.status_code, 200)
@@ -38,6 +39,7 @@ class PackagePdfManagerTests(TestCase):
             "owner-itinerary.pdf", b"%PDF-1.4\n%%EOF",
             content_type="application/pdf"
         )
+        self.package.use_custom_pdf = True
         self.package.save()
         response = self.client.get(reverse("package_pdf", args=[self.package.slug]) + "?preview=1")
         self.assertEqual(response.status_code, 200)
@@ -124,3 +126,26 @@ class PackagePdfManagerTests(TestCase):
             self.client.post(reverse("customized_package_pdf", args=[self.package.slug]),
                              {"adults": "2", "hotel_tier": "standard"}).status_code, 404
         )
+
+
+    def test_default_pdf_regenerates_latest_admin_data(self):
+        from travel.models import ItineraryDay
+        itinerary = ItineraryDay.objects.create(
+            package=self.package, day_number=1,
+            title="Arrival", description="Initial itinerary"
+        )
+        self.assertFalse(self.package.use_custom_pdf)
+        with patch("travel.views.build_itinerary_pdf", return_value=b"%PDF-1.4\ninitial") as pdf:
+            response = self.client.get(reverse("package_pdf", args=[self.package.slug]))
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(pdf.called)
+        itinerary.description = "Updated by admin"
+        itinerary.save()
+        self.package.base_price = 29000
+        self.package.save()
+        with patch("travel.views.build_itinerary_pdf", return_value=b"%PDF-1.4\nupdated") as pdf:
+            self.client.get(reverse("package_pdf", args=[self.package.slug]))
+        self.assertTrue(pdf.called)
+        latest = pdf.call_args.args[0]
+        self.assertEqual(latest.base_price, 29000)
+        self.assertEqual(latest.itinerary.get().description, "Updated by admin")
