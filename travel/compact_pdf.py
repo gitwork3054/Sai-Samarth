@@ -298,8 +298,10 @@ class CompactBrochure(Brochure):
         self.section_page("07 / BOOKING ESSENTIALS", "Travel with confidence",
                   "Please read the final written quotation and terms.", info)
 
-        credits = list(dict.fromkeys(credit for _, credit in self.photos
-                                    if credit and "Wikimedia Commons" in credit))
+        credits = list(dict.fromkeys(
+            [credit for _, credit in self.photos if credit and "Wikimedia Commons" in credit]
+            + self.photo_picker.credits
+        ))
         closing = [
             ("ABOUT SAI SAMARTH", site.brand_name,
              site.tagline or "Journeys that feel like golden hour"),
