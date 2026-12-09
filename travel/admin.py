@@ -87,7 +87,7 @@ class PackageAdmin(admin.ModelAdmin):
         ("Pricing (₹ per person)", {"fields": (("base_price", "child_price", "infant_price", "price_on_request"), ("deluxe_upgrade", "premium_upgrade"), ("discount_percent", "offer_label", "offer_valid_till"))}),
         ("Events & group departures", {"classes": ["collapse"], "fields": ("is_event", "event_name", "event_date", "departure_dates")}),
         ("Media & partner source", {"fields": ("cover_image", "cover_url", "youtube_url", "source_url")}),
-        ("PDF & Hotel Manager", {"description": "Use the Hotels section below to add or edit accommodation. Saved itinerary changes automatically update generated PDFs. A custom PDF overrides the generated file until removed.", "fields": ("pdf_manager_links", "pdf_cover_image", "custom_itinerary_pdf")}),
+        ("PDF & Hotel Manager", {"description": "Use the Hotels section below to add or edit accommodation. Saved itinerary changes automatically update generated PDFs. A custom PDF overrides the generated file until removed.", "fields": ("pdf_manager_links", "pdf_cover_image", "custom_itinerary_pdf", "use_custom_pdf")}),
         ("Recommended alternatives", {"classes":["collapse"], "fields":("related_packages",)}),
         ("Inclusions, exclusions & tour information", {"fields": ("inclusions", "exclusions", "tour_info")}),
         ("Visibility", {"fields": ("display_order", "is_featured", "is_active")}),
@@ -100,7 +100,7 @@ class PackageAdmin(admin.ModelAdmin):
         url = reverse("package_pdf", kwargs={"slug": obj.slug})
         # This URL is the same public itinerary document used by travellers.
         # It shows the custom upload if one is present, otherwise renders anew.
-        mode = "Custom uploaded PDF" if obj.custom_itinerary_pdf else "Automatically generated PDF"
+        mode = "Custom uploaded PDF (static)" if obj.use_custom_pdf and obj.custom_itinerary_pdf else "Automatically generated from the latest tour data"
         return format_html(
             '<strong>{}</strong> &nbsp; <a href="{}?preview=1" target="_blank" rel="noopener">Preview PDF</a> &nbsp; '
             '<a href="{}">Download PDF</a><br>'
