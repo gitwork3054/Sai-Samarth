@@ -99,6 +99,11 @@ class CompactBrochure(Brochure):
                 "sightseeing" if "SIGHTSEEING" in section else ""
             )
             photo = self.photo_picker.select(context, kind=category)
+            # The accommodation page should also have a photo when the
+            # hotel has not supplied one; use a different, verified photo
+            # of the tour destination rather than leaving a blank strip.
+            if photo is None and category == "hotel":
+                photo = self.photo_picker.select(context, kind="")
         self._page_photo = photo
         self.begin_page(section, title, subtitle)
         self._page_photo = None
