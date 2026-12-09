@@ -3,4 +3,5 @@ set -o errexit
 pip install -r requirements.txt
 python -m compileall -q travel/cinematic_pdf.py
 python manage.py check
+python manage.py test travel.test_pdf_manager --noinput
 python manage.py collectstatic --noinput
