@@ -8,6 +8,7 @@ import hashlib
 import html
 import json
 import re
+import time
 import tempfile
 import urllib.parse
 import urllib.request
@@ -107,6 +108,45 @@ class TourPhotoPicker:
                 if photo:
                     self.add(photo, spot.name, "sightseeing")
                     self.credits.append(spot.name + ": Wikimedia Commons curated image: " + SOURCES[key])
+        # Gather other curated photographs of the *same* destination,
+        # even where that attraction has no dedicated Sightseeing record.
+        # Each curated key was reviewed for its named destination.
+        destination = str(package.destination.name or "").strip()
+        route_cities = {
+            str(step.get("city", "")).strip()
+            for step in (package.source_details or {}).get("route", [])
+            if isinstance(step, dict) and step.get("city")
+        }
+        route_cities.update(str(day.stay or "").strip() for day in package.itinerary.all())
+        known_cities = {place.casefold() for place in route_cities if len(place) > 3}
+        if destination:
+            known_cities.add(destination.casefold())
+        # Avoid city guesses from broad state labels; a route stop or destination
+        # must match the curated city name *exactly*.
+        for key, photo_page in SOURCES.items():
+            city, _, landmark = key.partition("|")
+            if not landmark or city.casefold() not in known_cities:
+                continue
+            if len([c for c in self.candidates if c["kind"] != "hotel"]) >= 15:
+                break
+            # A few remote calls at most; further images can be uploaded by admin.
+            if curated_attempts >= 12:
+                break
+            curated_attempts += 1
+            item = self._commons_photo(photo_page)
+            if item:
+                self.add(item, landmark, "sightseeing")
+                self.credits.append(landmark + ": " + photo_page)
+
+        # When a destination still lacks enough photos, find strictly named
+        # location photos on Wikimedia Commons rather than repeating a picture.
+        # The search is only for a real, curated destination/city, never for
+        # an unverified title fragment or an unrelated regional substitute.
+        if known_cities and len(self.candidates) < 15:
+            query_cities = [c for c in sorted(known_cities) if any(
+                source_key.split("|")[0].casefold() == c for source_key in SOURCES
+            )]
+            self._add_commons_location_photos(query_cities, deadline_seconds=8)
         for hotel in package.hotels.filter(include_in_pdf=True):
             self.add(safe_local(hotel.image), hotel.name, "hotel")
         # The cover image is already shown once. Never repeat it on the pages.
@@ -116,6 +156,68 @@ class TourPhotoPicker:
             sig = self._fingerprint(cover)
             if sig:
                 self.used.add(sig)
+
+    def _add_commons_location_photos(self, cities, deadline_seconds=8):
+        """Use only files whose *filenames* explicitly name a real tour city.
+
+        Image license, host, format, min resolution, and uniqueness are checked.
+        A failure leaves a clean brand-color panel rather than misleading art.
+        """
+        if not cities:
+            return
+        end_at = time.monotonic() + deadline_seconds
+        for city in cities[:2]:
+            if time.monotonic() >= end_at:
+                break
+            # Commons' full-text title search (namespace File). Never use a
+            # broad state name or city name inferred from a travel theme.
+            params = urllib.parse.urlencode({
+                "action": "query", "format": "json", "generator": "search",
+                "gsrsearch": f'intitle:"{city}" filetype:bitmap',
+                "gsrnamespace": "6", "gsrlimit": "35",
+                "prop": "imageinfo", "iiprop": "url|size|extmetadata",
+                "iiurlwidth": "1600",
+            })
+            req = urllib.request.Request(
+                "https://commons.wikimedia.org/w/api.php?" + params,
+                headers={"User-Agent": "SaiSamarthHolidays-PDF/1.0 (destination-only image selection)"}
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=2) as response:
+                    items = json.load(response).get("query", {}).get("pages", {}).values()
+            except (OSError, ValueError, TimeoutError):
+                continue
+            pattern = re.compile(r"(?<![A-Za-z])" + re.escape(city) + r"(?![A-Za-z])", re.I)
+            for entry in sorted(items, key=lambda r: r.get("title", "")):
+                if time.monotonic() >= end_at or len(self.candidates) >= 18:
+                    break
+                title = entry.get("title", "")
+                if not pattern.search(title):
+                    continue
+                if not title.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+                    continue
+                info = (entry.get("imageinfo") or [{}])[0]
+                if min(info.get("width", 0), info.get("height", 0)) < 600:
+                    continue
+                license_label = re.sub(
+                    r"<[^>]*>", "",
+                    info.get("extmetadata", {}).get("LicenseShortName", {}).get("value", "")
+                ).strip().lower()
+                if not license_label.startswith(("cc by", "cc0", "public domain")):
+                    continue
+                url = info.get("thumburl") or info.get("url")
+                if not url or urllib.parse.urlparse(url).hostname != "upload.wikimedia.org":
+                    continue
+                photo = fetch_trusted_photo(url)
+                if photo:
+                    label = title.removeprefix("File:").rsplit(".", 1)[0].replace("_", " ")
+                    n_before = len(self.candidates)
+                    self.add(photo, label, "destination")
+                    if len(self.candidates) > n_before:
+                        self.credits.append(
+                            f"{label}: Wikimedia Commons ({license_label}) - "
+                            f"https://commons.wikimedia.org/wiki/{urllib.parse.quote(title.replace(' ', '_'))}"
+                        )
 
     def select(self, context="", kind=""):
         available = [c for c in self.candidates if c["sig"] not in self.used
