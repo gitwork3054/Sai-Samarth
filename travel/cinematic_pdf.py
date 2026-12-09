@@ -270,9 +270,10 @@ def text_style(name, size=9, leading=14, color=WHITE, bold=False):
 
 
 class Brochure:
-    def __init__(self, package, site):
+    def __init__(self, package, site, customization=None):
         _fonts()
         self.p, self.site = package, site
+        self.customization = customization
         self.buf = io.BytesIO()
         self.c = canvas.Canvas(self.buf, pagesize=(W, H), pageCompression=1)
         self.c.setTitle(f"{package.title} | Sai Samarth Holidays")
@@ -549,7 +550,33 @@ class Brochure:
                   footnote=(p.source_details or {}).get("original_code") or p.tour_code or "")
         self.card("THE ROUTE", "Where you'll go", "  •  ".join(self.route()),
                   footnote="Overnight locations based on the selected itinerary.")
-        self.card("PUBLISHED PACKAGE RATE", self.price(), self.price_notes())
+        if self.customization:
+            choice = self.customization
+            quote = choice["quote"]
+            self.card(
+                "YOUR CUSTOMIZED TRAVEL SELECTION",
+                "Your selected holiday options",
+                f"Travellers: {choice['adults']} adult(s), {choice['children']} child(ren).\\n"
+                f"Hotel category: {choice['tier_label']}.\\n"
+                f"Departure city: {choice['departure_city'] or 'Not selected'}.\\n"
+                f"Selected activities: {', '.join(quote['activities']) or 'None selected'}.",
+                footnote="Selections are an estimate, not a confirmed hotel reservation or booking."
+            )
+            if quote["price_on_request"]:
+                self.card("YOUR ESTIMATED PRICE", "PRICE ON REQUEST",
+                          "The selected options require a customized quotation from our team. No total price is confirmed.")
+            else:
+                self.card(
+                    "YOUR ESTIMATED PRICE", inr(quote["total"]) + " TOTAL",
+                    f"Base package: {inr(quote['base'])}.\\n"
+                    f"Hotel upgrade: {inr(quote['hotel_upgrade'])}.\\n"
+                    f"Discount: -{inr(quote['discount'])}.\\n"
+                    f"Departure surcharge: {inr(quote['departure_surcharge'])}.\\n"
+                    f"Optional activities: {inr(quote['activities_total'])}.",
+                    footnote="Prices are indicative; final availability, taxes and supplier quotes require confirmation."
+                )
+        else:
+            self.card("PUBLISHED PACKAGE RATE", self.price(), self.price_notes())
         if p.departure_list:
             self.items("FIXED DEPARTURES", p.departure_list)
 
@@ -580,6 +607,8 @@ class Brochure:
                           footnote=facts)
 
         stays=list(p.hotels.filter(include_in_pdf=True))
+        if self.customization:
+            stays=[h for h in stays if h.tier == self.customization['tier']]
         if stays:
             self.begin_page("THE ESSENTIALS / 01", "Where you'll stay",
                             "Example properties and room categories; allocations require confirmation.")
@@ -641,5 +670,5 @@ class Brochure:
         return self.buf.getvalue()
 
 
-def build_cinematic_pdf(package, site):
-    return Brochure(package, site).render()
+def build_cinematic_pdf(package, site, customization=None):
+    return Brochure(package, site, customization=customization).render()
