@@ -531,7 +531,7 @@ class Brochure:
 
     def draw_card(self, eyebrow, headline, body, subtitle="", footnote=""):
         h = self.card_height(headline, body, subtitle, footnote)
-        if self.y-h < 55:
+        if self.y-h < 145:
             self.next_page()
         x, top = LEFT, self.y
         c = self.c
@@ -556,7 +556,7 @@ class Brochure:
     def card(self, eyebrow, headline, description, subtitle="", footnote=""):
         """Break any long paragraph into continuation cards; never discard text."""
         original = txt(description)
-        if self.card_height(headline, original, subtitle, footnote) <= 342:
+        if self.card_height(headline, original, subtitle, footnote) <= 275:
             self.draw_card(eyebrow, headline, original, subtitle, footnote)
             return
         rest = original.split()
@@ -567,7 +567,7 @@ class Brochure:
                 mid = (lo+hi)//2
                 label = headline if first else headline+" (continued)"
                 if self.card_height(label, " ".join(rest[:mid]),
-                                    subtitle if first else "", footnote if mid==len(rest) else "") <= 330:
+                                    subtitle if first else "", footnote if mid==len(rest) else "") <= 265:
                     n = mid
                     lo = mid+1
                 else:
