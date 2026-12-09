@@ -53,6 +53,8 @@ class CompactBrochure(Brochure):
 
     def __init__(self, package, site, customization=None):
         super().__init__(package, site, customization)
+        from .pdf_photo_picker import TourPhotoPicker
+        self.photo_picker = TourPhotoPicker(package, self.photos)
         self.compact_body = ParagraphStyle(
             "compact-body", fontName="TripRegular",
             fontSize=7.9, leading=11.2, textColor=WHITE
@@ -65,11 +67,11 @@ class CompactBrochure(Brochure):
     def scenic_footer(self):
         # Keep the selected destination photo crisp but compact, so content
         # can fit in at most 15 pages without covering the text.
-        if not self.photos and not self._page_photo:
+        if not self._page_photo:
             return
         from PIL import Image as PILImage, ImageOps
         from reportlab.lib.utils import ImageReader
-        photo = self._page_photo or self.photos[(self.page - 2) % len(self.photos)][0]
+        photo = self._page_photo
         try:
             with PILImage.open(photo) as raw:
                 image = ImageOps.fit(ImageOps.exif_transpose(raw).convert("RGB"),
@@ -89,6 +91,14 @@ class CompactBrochure(Brochure):
 
         Entry content is condensed for the printed edition when necessary.
         """
+        if photo is None:
+            context = " ".join([section, title, subtitle] + [
+                " ".join(txt(x) for x in row) for row in entries
+            ])
+            category = "hotel" if "STAY COLLECTION" in section else (
+                "sightseeing" if "SIGHTSEEING" in section else ""
+            )
+            photo = self.photo_picker.select(context, kind=category)
         self._page_photo = photo
         self.begin_page(section, title, subtitle)
         self._page_photo = None
@@ -200,14 +210,11 @@ class CompactBrochure(Brochure):
             hotel_entries = hotel_entries[:11] + [
                 ("ADDITIONAL HOTEL OPTIONS", "See the tour page",
                  "More approved hotel options and room categories are available online.")]
-        hotel_photo = next((h.image for h in stays if h.image), None)
-        from .cinematic_pdf import safe_local
-        hotel_path = safe_local(hotel_photo)
         self.section_page("03 / STAY COLLECTION", "Where you'll stay",
                   "Suggested hotel options; final allocation requires confirmation.",
                   hotel_entries or [("ACCOMMODATION", "Hotels to be confirmed",
                                     "Your travel adviser will confirm room and hotel options.")],
-                  photo=hotel_path)
+                  photo=None)
 
         # One sightseeing page; only include sights supplied for this tour.
         sights = list(p.sightseeing.all())
