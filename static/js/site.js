@@ -227,6 +227,20 @@
   });
   calc.addEventListener("change", render);
 
+  // Generate a one-off, server-priced brochure using this visitor's live
+  // calculator choices. No package database values are modified.
+  var customPdfForm = $("#custom-pdf-form");
+  if (customPdfForm) {
+    customPdfForm.addEventListener("submit", function () {
+      var selected = compute();
+      customPdfForm.elements["adults"].value = state.adults;
+      customPdfForm.elements["children"].value = state.children;
+      customPdfForm.elements["hotel_tier"].value = selected.tier;
+      customPdfForm.elements["departure_city"].value = selected.city;
+      customPdfForm.elements["activities"].value = selected.ids.join(",");
+    });
+  }
+
   // enquiry modal
   function openEnq() {
     var c = render();
