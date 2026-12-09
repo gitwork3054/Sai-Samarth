@@ -333,6 +333,7 @@ class Brochure:
         self.c.setAuthor(site.brand_name)
         self.photo, self.credit = matched_photo(package)
         self.photos = verified_route_photos(package)
+        self._page_photo = None
         self.logo = _logo(site)
         self.page = 0
         self.section = ("YOUR JOURNEY", "Discover your journey", "")
@@ -471,9 +472,9 @@ class Brochure:
 
     def scenic_footer(self):
         """Reference-inspired destination photo strip with a transparent navy veil."""
-        if not self.photos:
+        if not self.photos and not self._page_photo:
             return
-        photo, _credit = self.photos[(self.page - 2) % len(self.photos)]
+        photo = self._page_photo or self.photos[(self.page - 2) % len(self.photos)][0]
         try:
             with PILImage.open(photo) as image:
                 rgb = ImageOps.exif_transpose(image).convert("RGB")
@@ -517,6 +518,7 @@ class Brochure:
         c.setFont("TripBold", 7)
         c.drawRightString(RIGHT, 21, f"{self.page:02d}")
         self.y = 448
+        self._page_photo = None
 
     def next_page(self):
         self.begin_page(*self.section, continuation=True)
@@ -663,6 +665,7 @@ class Brochure:
             selected = [h for h in stays if h.tier == key]
             if not selected:
                 continue
+            self._page_photo = next((safe_local(h.image) for h in selected if safe_local(h.image)), None)
             self.begin_page("03 / STAY COLLECTION",
                             label + " stays",
                             "Suggested accommodation, subject to supplier confirmation.")
