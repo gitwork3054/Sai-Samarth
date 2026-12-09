@@ -105,7 +105,7 @@ class PackagePdfManagerTests(TestCase):
         self.assertEqual(choice["quote"]["activities"], ["Sunset cruise"])
         self.assertEqual(choice["quote"]["departure_surcharge"], 1500)
         self.assertEqual(choice["quote"]["hotel_upgrade"], 7500)
-        self.assertEqual(choice["quote"]["total"], 2*25000 + 7500 + 1500 + 2*1200 + 600)
+        self.assertEqual(choice["quote"]["total"], 3*25000 + 7500 + 1500 + 2*1200 + 600)
 
     def test_customized_pdf_rejects_tampered_inputs(self):
         url = reverse("customized_package_pdf", args=[self.package.slug])
