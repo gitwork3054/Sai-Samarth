@@ -95,8 +95,15 @@ class CompactBrochure(Brochure):
         entries = list(entries) or [("INFORMATION", "Details", "Confirm details with our travel team.")]
         count = len(entries)
         gap = 5 if count > 4 else 8
-        max_rows = max(1, min(count, 12))
-        entries = entries[:max_rows]
+        # A dense page still needs readable panel heights. Keep the tour's
+        # full detailed record online when the printed brochure is condensed.
+        if count > 6:
+            hidden = count - 5
+            entries = entries[:5] + [(
+                "MORE PACKAGE DETAILS",
+                str(hidden) + " additional item(s)",
+                "Review the complete package information and descriptions on the website."
+            )]
         count = len(entries)
         height = (CONTENT_HEIGHT - gap * (count - 1)) / count
         top = CONTENT_TOP
