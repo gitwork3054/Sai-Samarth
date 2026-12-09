@@ -23,6 +23,7 @@ urlpatterns = [
     path("photo-credits/", views.photo_credits, name="photo_credits"),
     path("package/<slug:slug>/", views.package_detail, name="package_detail"),
     path("package/<slug:slug>/pdf/", views.package_pdf, name="package_pdf"),
+    path("package/<slug:slug>/customized-pdf/", views.customized_package_pdf, name="customized_package_pdf"),
     path("package/<slug:slug>/save/", views.toggle_save, name="toggle_save"),
     path("package/<slug:slug>/enquiry/", views.create_enquiry, name="create_enquiry"),
 ]
