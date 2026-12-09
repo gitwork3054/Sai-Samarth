@@ -89,6 +89,16 @@
     <dl class="break" id="breakdown"></dl>
     <div class="total"><span>Estimated total</span><strong id="total">₹0</strong></div>
     <p class="fine">Taxes as applicable. Final quote confirmed by our travel expert.</p>
+    <form id="custom-pdf-form" method="post" action="{% url 'customized_package_pdf' pkg.slug %}" style="margin:12px 0">
+      {% csrf_token %}
+      <input type="hidden" name="adults" value="2">
+      <input type="hidden" name="children" value="0">
+      <input type="hidden" name="hotel_tier" value="standard">
+      <input type="hidden" name="departure_city" value="">
+      <input type="hidden" name="activities" value="">
+      <button class="btn btn-ghost block" type="submit">↓ Download My Customized Itinerary (PDF)</button>
+      <p class="fine">Includes your selected hotel category, travellers, activities and estimated price. No login required.</p>
+    </form>
     <button class="btn btn-sun block" data-open-enq>Send inquiry</button>
     <div class="two"><a class="btn btn-ghost" id="wa-link" target="_blank" rel="noopener" href="#">WhatsApp</a><a class="btn btn-ghost" id="mail-link" href="#">Email</a></div>
   </div>
