@@ -186,3 +186,34 @@ class PackagePdfManagerTests(TestCase):
                            "tier_label": "Deluxe", "departure_city": "", "quote": quote}
         )
         self.assertLessEqual(len(re.findall(rb"/Type\s*/Page\b", blob)), 15)
+
+
+    def test_pdf_photos_rotate_without_repeating_or_using_other_packages(self):
+        import io
+        import tempfile
+        from PIL import Image
+        from django.test import override_settings
+        from travel.models import PackageImage
+        from travel.pdf_photo_picker import TourPhotoPicker
+
+        def image_bytes(rgb):
+            out = io.BytesIO()
+            Image.new("RGB", (1100, 680), rgb).save(out, "PNG")
+            return out.getvalue()
+
+        with tempfile.TemporaryDirectory() as media_dir:
+            with override_settings(MEDIA_ROOT=media_dir):
+                for name, color in (("Mehrangarh Fort", (90, 35, 60)),
+                                    ("Jaswant Thada", (85, 110, 130))):
+                    PackageImage.objects.create(
+                        package=self.package, caption=name,
+                        image=SimpleUploadedFile(name.replace(" ", "_")+".png",
+                                                 image_bytes(color), content_type="image/png")
+                    )
+                picker = TourPhotoPicker(self.package, [])
+                first = picker.select("Sightseeing Mehrangarh Fort", kind="sightseeing")
+                second = picker.select("Visit Jaswant Thada", kind="sightseeing")
+                self.assertIsNotNone(first)
+                self.assertIsNotNone(second)
+                self.assertNotEqual(str(first), str(second))
+                self.assertIsNone(picker.select("Another brochure page"))
