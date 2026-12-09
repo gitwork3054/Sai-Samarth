@@ -1,3 +1,4 @@
+from unittest.mock import patch
 """Regression tests for the owner-facing itinerary PDF and hotel manager."""
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -80,3 +81,46 @@ class PackagePdfManagerTests(TestCase):
         })
         self.assertFalse(form.is_valid())
         self.assertIn("custom_itinerary_pdf", form.errors)
+
+
+    def test_customized_pdf_uses_customer_choices_and_server_price(self):
+        from travel.models import OptionalActivity, DepartureCity
+        DepartureCity.objects.create(package=self.package, city="Vadodara", surcharge=500)
+        experience = OptionalActivity.objects.create(
+            package=self.package, name="Sunset cruise", adult_price=1200, child_price=600
+        )
+        self.package.deluxe_upgrade = 2500
+        self.package.save()
+        with patch("travel.cinematic_pdf.build_cinematic_pdf", return_value=b"%PDF-1.4\n%%EOF") as builder:
+            response = self.client.post(
+                reverse("customized_package_pdf", args=[self.package.slug]),
+                {"adults": "2", "children": "1", "hotel_tier": "deluxe",
+                 "departure_city": "Vadodara", "activities": str(experience.pk)},
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("customized.pdf", response["Content-Disposition"])
+        self.assertEqual(response["Cache-Control"], "private, no-store")
+        choice = builder.call_args.kwargs["customization"]
+        self.assertEqual(choice["tier"], "deluxe")
+        self.assertEqual(choice["quote"]["activities"], ["Sunset cruise"])
+        self.assertEqual(choice["quote"]["departure_surcharge"], 1500)
+        self.assertEqual(choice["quote"]["hotel_upgrade"], 7500)
+        self.assertEqual(choice["quote"]["total"], 2*25000 + 7500 + 1500 + 2*1200 + 600)
+
+    def test_customized_pdf_rejects_tampered_inputs(self):
+        url = reverse("customized_package_pdf", args=[self.package.slug])
+        for invalid in (
+            {"adults": "100", "hotel_tier": "standard"},
+            {"adults": "2", "hotel_tier": "luxury"},
+            {"adults": "2", "hotel_tier": "deluxe", "activities": "99999999"},
+            {"adults": "2", "hotel_tier": "deluxe", "departure_city": "Not offered"},
+        ):
+            self.assertEqual(self.client.post(url, invalid).status_code, 400)
+
+    def test_customized_pdf_is_not_available_for_inactive_package(self):
+        self.package.is_active = False
+        self.package.save()
+        self.assertEqual(
+            self.client.post(reverse("customized_package_pdf", args=[self.package.slug]),
+                             {"adults": "2", "hotel_tier": "standard"}).status_code, 404
+        )
