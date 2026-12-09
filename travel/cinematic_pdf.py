@@ -616,130 +616,222 @@ class Brochure:
         return [f"{day.stay} - Day {day.day_number}" for day in self.p.itinerary.all() if day.stay] or [self.p.destination.name]
 
     def render(self):
+        """Reference-style brochure. Every field is read from this package at request time."""
         p, site = self.p, self.site
         self.cover()
-        self.begin_page("YOUR JOURNEY / 01", "Your holiday at a glance",
-                        "Your chosen tour, overnight route and indicative package details.")
-        self.card("YOUR SELECTED TOUR", p.title, p.overview or p.short_description,
-                  subtitle=f"{p.duration_label}  /  {p.get_tour_type_display()}",
-                  footnote=(p.source_details or {}).get("original_code") or p.tour_code or "")
-        self.card("THE ROUTE", "Where you'll go", "  •  ".join(self.route()),
-                  footnote="Overnight locations based on the selected itinerary.")
+
+        # 01 / Overview. Never reuse the Jaipur demo's invented highlights.
+        self.begin_page("01 / TOUR OVERVIEW", "Your holiday, beautifully planned",
+                        f"{p.destination.name} / {p.duration_label}")
+        self.card("THE EXPERIENCE", p.title, p.overview or p.short_description,
+                  footnote=p.tour_code or "")
+        self.card("JOURNEY AT A GLANCE", "The route", "  |  ".join(self.route()),
+                  footnote="Overnight destinations as listed in the tour itinerary.")
+        if p.themes.exists():
+            self.card("TOUR THEME", "Your travel style",
+                      ", ".join(theme.name for theme in p.themes.all()))
+        self.card("PACKAGE HIGHLIGHTS", "Included experiences",
+                  "\n".join(p.inclusion_list) if p.inclusion_list else
+                  "The confirmed inclusions will be provided in the final quotation.")
+
+        # 02 / Stay and price at a glance, from the same server-side pricing
+        # engine as the website calculator.
+        self.begin_page("02 / PACKAGE & MEALS", "Your trip at a glance",
+                        "Accommodation, meal plan and indicative package pricing.")
+        days = list(p.itinerary.all())
+        for day in days:
+            detail = txt(day.description)
+            self.card(f"DAY {day.day_number:02d}",
+                      day.title or f"Day {day.day_number}", detail,
+                      footnote="  |  ".join(x for x in (
+                          "MEALS: " + day.meals if day.meals else "",
+                          "OVERNIGHT: " + day.stay if day.stay else "") if x))
+        if not days:
+            self.card("ITINERARY", "Details to be confirmed",
+                      "The tour team will provide a day-wise itinerary before confirmation.")
+
+        # 03 / Hotel tier pages. These show *package* rates, not live hotel
+        # tariffs. Uploaded staff hotel information is the only source.
+        stays = list(p.hotels.filter(include_in_pdf=True))
         if self.customization:
-            choice = self.customization
-            quote = choice["quote"]
-            self.card(
-                "YOUR CUSTOMIZED TRAVEL SELECTION",
-                "Your selected holiday options",
-                f"Travellers: {choice['adults']} adult(s), {choice['children']} child(ren).\n"
-                f"Hotel category: {choice['tier_label']}.\n"
-                f"Departure city: {choice['departure_city'] or 'Not selected'}.\n"
-                f"Selected activities: {', '.join(quote['activities']) or 'None selected'}.",
-                footnote="Selections are an estimate, not a confirmed hotel reservation or booking."
-            )
-            if quote["price_on_request"]:
-                self.card("YOUR ESTIMATED PRICE", "PRICE ON REQUEST",
-                          "The selected options require a customized quotation from our team. No total price is confirmed.")
+            stays = [h for h in stays if h.tier == self.customization["tier"]]
+        tiers = (("standard", "Standard"), ("deluxe", "Deluxe"),
+                 ("premium", "Premium"))
+        for key, label in tiers:
+            selected = [h for h in stays if h.tier == key]
+            if not selected:
+                continue
+            self.begin_page("03 / STAY COLLECTION",
+                            label + " stays",
+                            "Suggested accommodation, subject to supplier confirmation.")
+            for hotel in selected:
+                facts = "  |  ".join(x for x in (
+                    hotel.city, hotel.room_category, f"{hotel.nights} night(s)",
+                    f"{hotel.star_rating} stars" if hotel.star_rating else "") if x)
+                self.card("FEATURED HOTEL", hotel.name,
+                          hotel.description or "Property information to be confirmed.",
+                          footnote=facts)
+                if hotel.room_list:
+                    self.items("ROOM OPTIONS", hotel.room_list, 4)
+                if hotel.website:
+                    self.card("HOTEL REFERENCE", "Property website", hotel.website)
+            if p.price_on_request:
+                rate = "PRICE ON REQUEST"
             else:
-                self.card(
-                    "YOUR ESTIMATED PRICE", inr(quote["total"]) + " TOTAL",
-                    f"Base package: {inr(quote['base'])}.\n"
-                    f"Hotel upgrade: {inr(quote['hotel_upgrade'])}.\n"
-                    f"Discount: -{inr(quote['discount'])}.\n"
-                    f"Departure surcharge: {inr(quote['departure_surcharge'])}.\n"
-                    f"Optional activities: {inr(quote['activities_total'])}.",
-                    footnote="Prices are indicative; final availability, taxes and supplier quotes require confirmation."
-                )
-        else:
-            self.card("PUBLISHED PACKAGE RATE", self.price(), self.price_notes())
-        if p.departure_list:
-            self.items("FIXED DEPARTURES", p.departure_list)
+                upgrade = p.pricing_config()["tiers"][key]
+                rate = inr(round((p.base_price + upgrade) *
+                                 (100 - p.effective_discount) / 100))
+                rate += " / ADULT, INDICATIVE"
+            self.card("PACKAGE PRICE FOR THIS CATEGORY", rate,
+                      "Based on the package's published adult price and hotel-category "
+                      "upgrade. It is not a live hotel rate or confirmed quotation.")
+            self.card("ROOM & MEAL PLAN", "Confirm before you travel",
+                      "Hotel category, room occupancy, bedding, meal basis and "
+                      "availability are finalized in the written quotation.")
 
-        self.begin_page("YOUR JOURNEY / 02", "Day by day",
-                        "The journey unfolds from first arrival to final departure.")
-        days=list(p.itinerary.all())
-        if days:
-            for day in days:
-                footer="  •  ".join(x for x in (
-                    "MEALS: "+day.meals if day.meals else "",
-                    "STAY: "+day.stay if day.stay else "") if x)
-                self.card(f"DAY {day.day_number:02d}", day.title or f"Day {day.day_number}",
-                          day.description, footnote=footer)
-        else:
-            self.card("TO CONFIRM", "A personal day-wise itinerary",
-                      "An exact schedule will be provided after your enquiry. No unverified activities have been added.")
+        # 04 / Actual inclusions and exclusions from the CMS.
+        self.begin_page("04 / PACKAGE SCOPE", "What is included",
+                        "The selected package's inclusions and exclusions.")
+        self.items("INCLUSIONS", p.inclusion_list, 5,
+                   "Confirmed inclusions are provided in the final quotation.")
+        self.items("EXCLUSIONS", p.exclusion_list, 5,
+                   "Confirm excluded services, fees and taxes before booking.")
+        activities = list(p.activities.all())
+        if activities:
+            self.begin_page("04 / OPTIONAL UPGRADES", "Make it yours",
+                            "Extras offered for this tour; availability is subject to confirmation.")
+            for activity in activities:
+                self.card("OPTIONAL ACTIVITY", activity.name,
+                          activity.description or "Details available from the travel team.",
+                          footnote=f"Adult {inr(activity.adult_price)} / Child {inr(activity.child_price)}")
 
-        places=list(p.sightseeing.all())
+        # 05 / Payment details. Never fabricate account numbers, policies or
+        # payment deadlines from a decorative sample brochure.
+        self.begin_page("05 / BOOKING ESSENTIALS", "Payment & cancellation",
+                        "Please verify all terms directly with Sai Samarth Holidays.")
+        if site.booking_terms:
+            self.card("APPROVED BOOKING TERMS", "Terms & policies", site.booking_terms)
+        else:
+            self.card("PAYMENT TERMS", "Request written confirmation",
+                      "Deposit, balance amount, payment instructions and cancellation "
+                      "conditions will be provided by the travel team in writing.")
+        self.card("SECURITY REMINDER", "Pay through verified channels",
+                  "Confirm payment details with the company and request an official receipt. "
+                  "This brochure is not a payment request.")
+
+        # 06 / Individual day pages. Each page has a different approved route
+        # photo when one exists; all descriptions come from admin-managed days.
+        for day in days:
+            self.begin_page(f"06 / DAY {day.day_number:02d}",
+                            day.title or f"Day {day.day_number}",
+                            "Your journey, step by step")
+            self.card("THE DAY'S PLAN", "What to expect", day.description)
+            if day.meals:
+                self.card("MEALS", "Your meal plan", day.meals)
+            if day.stay:
+                self.card("OVERNIGHT", "Where you'll stay", day.stay)
+            self.card("TRAVEL NOTE", "Plan with confidence",
+                      "Travel timings and activities remain subject to transport, "
+                      "weather, local access and the final confirmed schedule.")
+
+        # Tour-specific sightseeing, without inventing place names or hours.
+        places = list(p.sightseeing.all())
         if places:
-            self.begin_page("DISCOVER MORE", "Sights & experiences",
-                            "Locations featured in this package. Entry and visiting times are subject to confirmation.")
-            for i, stop in enumerate(places, 1):
-                facts="  •  ".join(f"{name}: {value}" for name,value in (
-                    ("Hours", stop.visiting_hours), ("Closed", stop.closed_days),
-                    ("Tickets", stop.admission), ("Best time", stop.best_time)) if value)
-                self.card(f"SIGHTSEEING / {i:02d}", stop.name,
-                          stop.description or "Named sightseeing stop on the published itinerary.",
+            self.begin_page("07 / DISCOVER MORE", "Sights & experiences",
+                            f"Places listed for {p.destination.name}.")
+            for i, spot in enumerate(places, 1):
+                facts = "  |  ".join(f"{label}: {value}" for label, value in (
+                    ("Opening hours", spot.visiting_hours),
+                    ("Closed", spot.closed_days),
+                    ("Entry", spot.admission),
+                    ("Best time", spot.best_time)) if value)
+                self.card(f"SIGHTSEEING / {i:02d}", spot.name,
+                          spot.description or "Part of the published tour itinerary.",
                           footnote=facts)
 
-        stays=list(p.hotels.filter(include_in_pdf=True))
+        # 08 / Tour information and practical guidance. No claims about
+        # location-specific weather, shopping or food unless entered in CMS.
+        self.begin_page("08 / TRAVEL GUIDE", "Before you go",
+                        "Useful information for your selected journey.")
+        for label, detail in p.info_list:
+            self.card("TOUR INFORMATION", label or "Important information", detail)
+        self.card("TRAVEL ESSENTIALS", "Pack thoughtfully",
+                  "Check the expected local weather, carry valid identification and "
+                  "confirm accessibility, timings and supplier policies before departure.")
+        self.card("TRAVEL ASSISTANCE", "We're here to help",
+                  f"Phone: {site.phone}\nEmail: {site.email}")
+
+        # 09 / Current estimated price. Customized visitor selections always
+        # take precedence over the generic published starting price.
+        self.begin_page("09 / YOUR PACKAGE PRICE", "Your travel estimate",
+                        "Your price reflects the selected options, not a confirmed booking.")
         if self.customization:
-            stays=[h for h in stays if h.tier == self.customization['tier']]
-        if stays:
-            self.begin_page("THE ESSENTIALS / 01", "Where you'll stay",
-                            "Example properties and room categories; allocations require confirmation.")
-            if (p.source_details or {}).get("catalogue_kind")=="domestic_private_van":
-                self.card("IMPORTANT", "Hotel options, not bookings",
-                          "The listed hotels are supplier options, not confirmed reservations. "
-                          "The final property, room and occupancy are specified in your quotation.")
-            for i, h in enumerate(stays, 1):
-                meta="  •  ".join(x for x in (
-                    h.city, h.get_tier_display(),
-                    f"{h.star_rating} stars" if h.star_rating else "",
-                    f"{h.nights} nights", h.room_category) if x)
-                self.card(f"HOTEL / {i:02d}", h.name,
-                          h.description or "Alternative accommodation may be offered subject to availability.",
-                          footnote=meta)
-                if h.room_list:
-                    self.items("ROOM OPTIONS", h.room_list)
+            choice, quote = self.customization, self.customization["quote"]
+            self.card("YOUR SELECTIONS", "Your customized holiday",
+                      f"Adults: {choice['adults']}\n"
+                      f"Children: {choice['children']}\n"
+                      f"Hotel category: {choice['tier_label']}\n"
+                      f"Departure city: {choice['departure_city'] or 'Not selected'}\n"
+                      f"Optional activities: {', '.join(quote['activities']) or 'None selected'}")
+            if quote["price_on_request"]:
+                self.card("ESTIMATED TOTAL", "PRICE ON REQUEST",
+                          "The travel team must prepare a quotation for these selections.")
+            else:
+                self.card("ESTIMATED TOTAL", inr(quote["total"]),
+                          f"Base package: {inr(quote['base'])}\n"
+                          f"Hotel upgrade: {inr(quote['hotel_upgrade'])}\n"
+                          f"Discount: -{inr(quote['discount'])}\n"
+                          f"Departure surcharge: {inr(quote['departure_surcharge'])}\n"
+                          f"Optional activities: {inr(quote['activities_total'])}",
+                          footnote="Indicative amount only; final quotation subject to confirmation.")
+        else:
+            self.card("PUBLISHED PRICE", self.price(), self.price_notes())
+            for tier, label in tiers:
+                value = p.pricing_config()["tiers"].get(tier, 0)
+                self.card("HOTEL CATEGORY OPTION", label,
+                          "Upgrade from Standard: " + inr(value) +
+                          " per person before applicable discount."
+                          if tier != "standard" else
+                          "Standard category is included in the package base rate.")
+        if p.departure_list:
+            self.items("GROUP DEPARTURES", p.departure_list)
 
-        self.begin_page("THE ESSENTIALS / 02", "Travel beautifully",
-                        "All package inclusions, exclusions and useful travel information.")
-        self.items("INCLUDED", p.inclusion_list, 5,
-                   "Confirmed inclusions will be specified in your written quotation.")
-        self.items("NOT INCLUDED", p.exclusion_list, 5,
-                   "Confirm exclusions, taxes and optional costs before booking.")
-        for activity in p.activities.all():
-            self.card("OPTIONAL EXPERIENCE", activity.name,
-                      activity.description or "Optional activity: confirmation required.",
-                      footnote=f"Adult {inr(activity.adult_price)}  •  Child {inr(activity.child_price)}")
-        for label, value in p.info_list:
-            self.card("GOOD TO KNOW", label or "Tour information", value)
-        self.card("BEFORE YOU GO", "Pack thoughtfully",
-                  "Carry photo identification, suitable shoes and weather-appropriate clothing. "
-                  "Check timing, accessibility and your confirmed arrival point before travelling.")
-
+        # 10 / Approved terms, no invented cancellation slabs.
+        self.begin_page("10 / TERMS & CONDITIONS", "Travel with clarity",
+                        "Only written terms from the company govern your booking.")
         if site.booking_terms:
-            self.begin_page("PLAN YOUR ESCAPE / 01", "Booking & changes",
-                            "Your published booking conditions and practical information.")
-            self.card("BOOKING TERMS", "Your travel conditions", site.booking_terms)
+            self.card("BOOKING CONDITIONS", "Your approved terms", site.booking_terms)
+        else:
+            self.card("TERMS TO CONFIRM", "Before paying",
+                      "Request the company's written booking, cancellation, refund, "
+                      "payment and itinerary-change conditions.")
 
-        self.begin_page("PLAN YOUR ESCAPE", "Make it yours",
-                        "A memorable holiday begins with a carefully confirmed quotation.")
-        self.card("YOUR SELECTED TOUR", self.price(), self.price_notes(),
-                  subtitle=f"{p.title}  /  {p.duration_label}")
-        self.card("WHAT TO CONFIRM", "Travel, thoughtfully arranged",
-                  "Ask our team about hotel and room category, transfers, meals, guides, entrance fees, taxes, "
-                  "personal costs and optional experiences. All final arrangements are confirmed in writing.")
-        self.card("LET'S PLAN YOUR ESCAPE", "Get in touch",
-                  "Request your personalised quotation, written payment terms and cancellation policy.",
-                  footnote="  •  ".join(x for x in (site.phone, site.email, HOME) if x))
-        if self.credit:
-            self.card("PHOTO CREDIT", "Destination photography",
-                      "Cover photograph: "+self.credit+
-                      ". Images illustrate the destination, not a guaranteed hotel or travel service.")
-        if p.source_url:
-            self.card("SOURCE REFERENCE", "Published supplier reference",
-                      p.source_url+"\nSupplier availability, validity and terms may change.")
+        # 11 / Contact and provenance. Do not reproduce the Jaipur sample's
+        # outdated demonstration pricing or unconfirmed business claims.
+        self.begin_page("11 / ABOUT US", "Journeys, thoughtfully made",
+                        site.tagline or "Sai Samarth Holidays")
+        self.card("OUR TRAVEL TEAM", site.brand_name,
+                  "Domestic and international holidays, group tours and corporate travel.")
+        self.card("LET'S CONNECT", "Plan with us",
+                  "Phone: " + site.phone + "\nEmail: " + site.email +
+                  ("\nAddress: " + site.address if site.address else ""))
+        self.card("WEBSITE", "Explore our journeys", HOME)
+
+        # One clear photo-credit page if licensed public photographs were used.
+        credits = [credit for _image, credit in self.photos if credit and
+                   "Wikimedia Commons" in credit]
+        if credits:
+            self.begin_page("12 / PHOTO CREDITS", "Our destination imagery",
+                            "Images are destination references, not hotel reservations.")
+            for credit in dict.fromkeys(credits):
+                self.card("IMAGE ATTRIBUTION", "Destination photo", credit)
+
+        self.begin_page("13 / YOUR NEXT JOURNEY", "Your journey begins here",
+                        "Tell us your dates, preferred hotels and number of travellers.")
+        self.card("REQUEST A QUOTE", "Let's plan your escape",
+                  f"{p.title}\n{p.duration_label}\n"
+                  f"Call: {site.phone}\nEmail: {site.email}",
+                  footnote="Prices and arrangements require final written confirmation.")
         self.c.showPage()
         self.c.save()
         return self.buf.getvalue()
