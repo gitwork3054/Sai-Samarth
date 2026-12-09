@@ -143,10 +143,14 @@ class TourPhotoPicker:
         # The search is only for a real, curated destination/city, never for
         # an unverified title fragment or an unrelated regional substitute.
         if known_cities and len(self.candidates) < 15:
-            query_cities = [c for c in sorted(known_cities) if any(
-                source_key.split("|")[0].casefold() == c for source_key in SOURCES
-            )]
-            self._add_commons_location_photos(query_cities, deadline_seconds=8)
+            # Search the actual destination, even if it has no pre-curated
+            # record. Route cities are only accepted when specifically named
+            # by this tour, not guessed from broad regions.
+            preferred = str(package.destination.name or "").strip().casefold()
+            query_cities = ([preferred] if preferred and len(preferred) >= 4 else [])
+            query_cities.extend(city for city in sorted(known_cities)
+                                if city != preferred and len(city) >= 4)
+            self._add_commons_location_photos(query_cities, deadline_seconds=12)
         for hotel in package.hotels.filter(include_in_pdf=True):
             self.add(safe_local(hotel.image), hotel.name, "hotel")
         # The cover image is already shown once. Never repeat it on the pages.
@@ -174,7 +178,7 @@ class TourPhotoPicker:
             params = urllib.parse.urlencode({
                 "action": "query", "format": "json", "generator": "search",
                 "gsrsearch": f'intitle:"{city}" filetype:bitmap',
-                "gsrnamespace": "6", "gsrlimit": "35",
+                "gsrnamespace": "6", "gsrlimit": "50",
                 "prop": "imageinfo", "iiprop": "url|size|extmetadata",
                 "iiurlwidth": "1600",
             })
@@ -188,16 +192,29 @@ class TourPhotoPicker:
             except (OSError, ValueError, TimeoutError):
                 continue
             pattern = re.compile(r"(?<![A-Za-z])" + re.escape(city) + r"(?![A-Za-z])", re.I)
-            for entry in sorted(items, key=lambda r: r.get("title", "")):
+            def scenic_rank(entry):
+                title = str(entry.get("title", "")).lower()
+                bad = ("map", "logo", "poster", "signboard", "stamp", "advert", "coat of arms",
+                       "flag", "diagram", "ticket", "portrait", "document", "brochure")
+                nice = ("fort", "palace", "lake", "beach", "temple", "waterfall",
+                        "market", "street", "garden", "landscape", "sunset", "river")
+                return (-sum(t in title for t in nice) + 8 * sum(t in title for t in bad),
+                        title)
+            for entry in sorted(items, key=scenic_rank):
                 if time.monotonic() >= end_at or len(self.candidates) >= 18:
                     break
                 title = entry.get("title", "")
                 if not pattern.search(title):
                     continue
+                if any(word in title.lower() for word in (
+                    "map", "logo", "poster", "signboard", "stamp", "advert",
+                    "flag", "diagram", "ticket", "document", "brochure"
+                )):
+                    continue
                 if not title.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
                     continue
                 info = (entry.get("imageinfo") or [{}])[0]
-                if min(info.get("width", 0), info.get("height", 0)) < 600:
+                if min(info.get("width", 0), info.get("height", 0)) < 800:
                     continue
                 license_label = re.sub(
                     r"<[^>]*>", "",
@@ -218,6 +235,11 @@ class TourPhotoPicker:
                             f"{label}: Wikimedia Commons ({license_label}) - "
                             f"https://commons.wikimedia.org/wiki/{urllib.parse.quote(title.replace(' ', '_'))}"
                         )
+
+    @property
+    def unused_destination_count(self):
+        return sum(c["sig"] not in self.used and c["kind"] != "hotel"
+                   for c in self.candidates)
 
     def select(self, context="", kind=""):
         available = [c for c in self.candidates if c["sig"] not in self.used
