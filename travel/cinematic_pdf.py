@@ -339,7 +339,7 @@ class Brochure:
         self.y = 0
         self.body = text_style("body", 8.8, 14)
         self.small = text_style("small", 7.6, 11.4, MUTED)
-        self.heading = text_style("heading", 14.8, 19, WHITE, True)
+        self.heading = text_style("heading", 14.8, 19, ORANGE, True)
         self.section_title = text_style("section", 24, 29, WHITE, True)
         self.section_subtitle = text_style("intro", 8.8, 14, MUTED)
 
@@ -536,7 +536,9 @@ class Brochure:
         x, top = LEFT, self.y
         c = self.c
         c.setFillColor(CARD)
-        c.roundRect(x, top-h, CARD_W, h, 12, fill=1, stroke=0)
+        c.setStrokeColor(ORANGE)
+        c.setLineWidth(.65)
+        c.roundRect(x, top-h, CARD_W, h, 12, fill=1, stroke=1)
         c.setFillColor(ORANGE)
         c.setFont("TripBold", 8)
         c.drawString(x+17, top-21, eyebrow.upper()[:65])
