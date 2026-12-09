@@ -94,6 +94,10 @@ class TourPhotoPicker:
     def _load(self, package, approved_route_photos):
         for image, _credit in approved_route_photos:
             self.add(image, package.destination.name, "destination")
+        # These uploaded photos belong to this specific package or its exact
+        # destination, and their file contents must pass resolution checks.
+        self.add(safe_local(package.cover_image), package.title, "gallery")
+        self.add(safe_local(package.destination.image), package.destination.name, "destination")
         for item in package.gallery.all():
             self.add(safe_local(item.image), item.caption or package.destination.name, "gallery")
         curated_attempts = 0
@@ -177,7 +181,7 @@ class TourPhotoPicker:
             # broad state name or city name inferred from a travel theme.
             params = urllib.parse.urlencode({
                 "action": "query", "format": "json", "generator": "search",
-                "gsrsearch": f'intitle:"{city}" filetype:bitmap',
+                "gsrsearch": f'intitle:"{city}"',
                 "gsrnamespace": "6", "gsrlimit": "50",
                 "prop": "imageinfo", "iiprop": "url|size|extmetadata",
                 "iiurlwidth": "1600",
