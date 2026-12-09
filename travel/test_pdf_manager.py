@@ -2,13 +2,14 @@ from unittest.mock import patch
 """Regression tests for the owner-facing itinerary PDF and hotel manager."""
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from travel.models import Destination, Hotel, Package
 from travel.admin import PackagePdfAdminForm
 
 
+@override_settings(SECURE_SSL_REDIRECT=False)
 class PackagePdfManagerTests(TestCase):
     def setUp(self):
         self.destination = Destination.objects.create(
