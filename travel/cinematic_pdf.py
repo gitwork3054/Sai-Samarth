@@ -843,4 +843,6 @@ class Brochure:
 
 
 def build_cinematic_pdf(package, site, customization=None):
-    return Brochure(package, site, customization=customization).render()
+    """Render the compact brochure, capped at 15 pages for every package."""
+    from .compact_pdf import build_compact_pdf
+    return build_compact_pdf(package, site, customization=customization)
