@@ -281,7 +281,6 @@ def customized_package_pdf(request, slug):
     No customer selection is written back to the package or to other users.
     A separately uploaded standard PDF is never modified by this endpoint.
     """
-    from django.core.exceptions import ValidationError
     from .services import calculate_price
     from .cinematic_pdf import build_cinematic_pdf
 
@@ -320,8 +319,9 @@ def customized_package_pdf(request, slug):
     data = build_cinematic_pdf(pkg, m.SiteSettings.get(), customization=choices)
     record_event(request, pkg, "pdf")
     response = HttpResponse(data, content_type="application/pdf")
+    tour_code = pkg.tour_code or "tour"
     response["Content-Disposition"] = (
-        f'attachment; filename="{pkg.tour_code or "tour"}-{pkg.slug}-customized.pdf"'
+        f'attachment; filename="{tour_code}-{pkg.slug}-customized.pdf"'
     )
     response["Cache-Control"] = "private, no-store"
     return response
