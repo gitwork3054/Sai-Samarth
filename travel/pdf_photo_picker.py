@@ -25,6 +25,7 @@ class TourPhotoPicker:
         self.candidates = []
         self.seen = set()
         self.used = set()
+        self.credits = []
         self._load(package, approved_route_photos)
 
     @staticmethod
@@ -73,7 +74,7 @@ class TourPhotoPicker:
         req = urllib.request.Request("https://commons.wikimedia.org/w/api.php?" + params,
                                      headers={"User-Agent": "SaiSamarthHolidays-PDF/1.0 (tour image attribution)"})
         try:
-            with urllib.request.urlopen(req, timeout=3) as response:
+            with urllib.request.urlopen(req, timeout=2) as response:
                 data = json.load(response)
             pages = data.get("query", {}).get("pages", {})
             record = next(iter(pages.values()))
@@ -94,13 +95,18 @@ class TourPhotoPicker:
             self.add(image, package.destination.name, "destination")
         for item in package.gallery.all():
             self.add(safe_local(item.image), item.caption or package.destination.name, "gallery")
+        curated_attempts = 0
         for spot in package.sightseeing.all():
             self.add(safe_local(spot.image), spot.name, "sightseeing")
             # Use only the exact landmark name listed in this tour, and only
             # sources pre-curated in the site mapping; never broad search.
             key = f"{package.destination.name}|{spot.name}"
-            if key in SOURCES:
-                self.add(self._commons_photo(SOURCES[key]), spot.name, "sightseeing")
+            if key in SOURCES and curated_attempts < 5 and len(self.candidates) < 9:
+                curated_attempts += 1
+                photo = self._commons_photo(SOURCES[key])
+                if photo:
+                    self.add(photo, spot.name, "sightseeing")
+                    self.credits.append(spot.name + ": Wikimedia Commons curated image: " + SOURCES[key])
         for hotel in package.hotels.filter(include_in_pdf=True):
             self.add(safe_local(hotel.image), hotel.name, "hotel")
         # The cover image is already shown once. Never repeat it on the pages.
