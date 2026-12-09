@@ -84,7 +84,7 @@ class CompactBrochure(Brochure):
         except (OSError, ValueError):
             pass
 
-    def page(self, section, title, subtitle, entries, photo=None):
+    def section_page(self, section, title, subtitle, entries, photo=None):
         """Draw a whole page, never creating automatic continuation pages.
 
         Entry content is condensed for the printed edition when necessary.
@@ -144,14 +144,14 @@ class CompactBrochure(Brochure):
         ]
         if p.themes.exists():
             overview.append(("TOUR STYLE", "Travel themes", ", ".join(t.name for t in p.themes.all())))
-        self.page("01 / TOUR OVERVIEW", "Your holiday at a glance",
+        self.section_page("01 / TOUR OVERVIEW", "Your holiday at a glance",
                   "A journey designed around this package's actual route.", overview)
 
         # Day-by-day pages: at most seven. Group consecutive days rather than
         # generating a standalone page for every day and card.
         days = list(p.itinerary.all())
         if not days:
-            self.page("02 / ITINERARY", "Day-wise itinerary",
+            self.section_page("02 / ITINERARY", "Day-wise itinerary",
                       "The tour team will confirm your schedule.",
                       [("DAY PLAN", "To be confirmed",
                         "A complete route and schedule will be shared before booking.")])
@@ -170,7 +170,7 @@ class CompactBrochure(Brochure):
                         desc += "\n" + notes
                     entries.append((f"DAY {d.day_number:02d}",
                                     d.title or f"Day {d.day_number}", desc))
-                self.page("02 / DAY-WISE JOURNEY", "Your days, thoughtfully planned",
+                self.section_page("02 / DAY-WISE JOURNEY", "Your days, thoughtfully planned",
                           "Daily activities are subject to confirmed travel arrangements.", entries)
 
         # One complete hotel-selection page with the package's actual rooms.
@@ -196,7 +196,7 @@ class CompactBrochure(Brochure):
         hotel_photo = next((h.image for h in stays if h.image), None)
         from .cinematic_pdf import safe_local
         hotel_path = safe_local(hotel_photo)
-        self.page("03 / STAY COLLECTION", "Where you'll stay",
+        self.section_page("03 / STAY COLLECTION", "Where you'll stay",
                   "Suggested hotel options; final allocation requires confirmation.",
                   hotel_entries or [("ACCOMMODATION", "Hotels to be confirmed",
                                     "Your travel adviser will confirm room and hotel options.")],
@@ -212,7 +212,7 @@ class CompactBrochure(Brochure):
         if len(sights) > 11:
             sight_entries.append(("MORE SIGHTS", "See tour details",
                                   f"{len(sights) - 11} additional listed sights on the website."))
-        self.page("04 / SIGHTSEEING", "Sights & experiences",
+        self.section_page("04 / SIGHTSEEING", "Sights & experiences",
                   "Listed locations for your chosen tour.", sight_entries or [
                       ("SIGHTSEEING", "Included attractions",
                        "See the daily itinerary for the scheduled visits.")])
@@ -231,7 +231,7 @@ class CompactBrochure(Brochure):
             scope.append(("OPTIONAL EXPERIENCES", "Available upgrades",
                           items_text(a.name + " (adult " + inr(a.adult_price) +
                                      ", child " + inr(a.child_price) + ")" for a in activities)))
-        self.page("05 / PACKAGE SCOPE", "What's included",
+        self.section_page("05 / PACKAGE SCOPE", "What's included",
                   "Exactly what the tour package includes and excludes.", scope)
 
         # Price: the online calculator is authoritative for a customized PDF.
@@ -268,7 +268,7 @@ class CompactBrochure(Brochure):
                          ])))
         cost.append(("IMPORTANT", "Estimate, not a reservation",
                      "Rates, dates, taxes and availability require final written confirmation."))
-        self.page("06 / PRICING", "Your travel estimate",
+        self.section_page("06 / PRICING", "Your travel estimate",
                   "Current package prices and your selected options.", cost)
 
         info = [
@@ -281,7 +281,7 @@ class CompactBrochure(Brochure):
             ("PAYMENT SECURITY", "Please verify payment instructions",
              "Use the company's verified payment channel and retain your official receipt."),
         ]
-        self.page("07 / BOOKING ESSENTIALS", "Travel with confidence",
+        self.section_page("07 / BOOKING ESSENTIALS", "Travel with confidence",
                   "Please read the final written quotation and terms.", info)
 
         credits = list(dict.fromkeys(credit for _, credit in self.photos
@@ -298,7 +298,7 @@ class CompactBrochure(Brochure):
         if credits:
             closing.append(("DESTINATION PHOTO CREDITS", "Licensed photography",
                             "\n".join(credits)))
-        self.page("08 / YOUR NEXT JOURNEY", "Your journey begins here",
+        self.section_page("08 / YOUR NEXT JOURNEY", "Your journey begins here",
                   "Let our team prepare your confirmed quotation.", closing)
 
         # Cover + overview + <=7 day pages + hotel + sights + scope + price
