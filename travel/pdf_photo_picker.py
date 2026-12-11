@@ -146,6 +146,21 @@ class TourPhotoPicker:
             if credit:
                 self.credits.append(str(credit))
 
+        # Owner-reviewed images are the only way to cover every page with
+        # many *different* real photographs. Images appear only after the
+        # admin has checked the actual scene and explicitly approved it.
+        from .cinematic_pdf import approved_photo_matches_route
+        for record in package.pdf_photos.filter(approved=True).order_by("order", "id"):
+            if not record.photo_credit or not approved_photo_matches_route(
+                package, {"depicted_place": record.depicted_place}
+            ):
+                continue
+            path = safe_local(record.image)
+            old_count = len(self.candidates)
+            self.add(path, record.depicted_place, "destination")
+            if len(self.candidates) > old_count:
+                self.credits.append(record.photo_credit)
+
         # Images provided in the explicit PDF cover field are owner-selected.
         # matched_photo() includes only such a cover or a checksum-verified
         # licensed destination photo from the reviewed manifest. If a cover is
