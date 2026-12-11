@@ -157,7 +157,7 @@ class PackageAdmin(admin.ModelAdmin):
     @admin.action(description="Duplicate selected packages (with itinerary, hotels, etc.)")
     def duplicate(self, request, queryset):
         for pkg in queryset:
-            related = {n: list(getattr(pkg, n).all()) for n in ("itinerary", "sightseeing", "gallery", "hotels", "activities", "departure_cities")}
+            related = {n: list(getattr(pkg, n).all()) for n in ("itinerary", "sightseeing", "gallery", "pdf_photos", "hotels", "activities", "departure_cities")}
             themes, auds = list(pkg.themes.all()), list(pkg.audiences.all())
             pkg.pk = None
             pkg.slug, pkg.tour_code = "", None
