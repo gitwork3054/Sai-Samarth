@@ -168,7 +168,7 @@ class CompactBrochure(Brochure):
         try:
             with PILImage.open(photo) as raw:
                 image = ImageOps.fit(ImageOps.exif_transpose(raw).convert("RGB"),
-                                    (1600, 530), method=PILImage.Resampling.LANCZOS)
+                                    (1050, 350), method=PILImage.Resampling.BICUBIC)
                 self.c.drawImage(ImageReader(image), 0, 35, width=W, height=140)
                 self.c.saveState()
                 self.c.setFillColor(INK)
