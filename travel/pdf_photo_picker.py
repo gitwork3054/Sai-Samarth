@@ -135,101 +135,22 @@ class TourPhotoPicker:
             return None
 
     def _load(self, package, approved_route_photos):
-        for image, _credit in approved_route_photos:
-            self.add(image, package.destination.name, "destination")
-        # These uploaded photos belong to this specific package or its exact
-        # destination, and their file contents must pass resolution checks.
-        self.add(safe_local(package.cover_image), package.title, "gallery")
-        self.add(safe_local(package.destination.image), package.destination.name, "destination")
-        # The website may use a remote Wikimedia image instead of an
-        # ImageField. Reuse it only from an explicitly trusted photo host.
-        from .cinematic_pdf import TRUSTED
-        url = str(package.cover_url or "")
-        parsed = urllib.parse.urlparse(url)
-        # Imported partner records sometimes point at the WRONG state
-        # (Himachal's old card URL is literally named "Kedarnath_Uttarakhand").
-        # Only use a URL when its image filename explicitly names a city
-        # from this tour, or an exact destination name.
-        image_label = urllib.parse.unquote(parsed.path).casefold().replace("_", " ")
-        possible_places = [
-            str(package.destination.name or "").casefold(),
-            *[str(day.stay or "").casefold() for day in package.itinerary.all()],
-            *[str(day.title or "").casefold() for day in package.itinerary.all()],
-        ]
-        exact_places = [place for place in possible_places
-                        if len(place) >= 4 and place not in ("himachal packages",)]
-        if (parsed.scheme == "https" and parsed.hostname in TRUSTED
-                and any(place in image_label for place in exact_places)):
-            self.add(fetch_trusted_photo(url), package.title, "destination")
-        for item in package.gallery.all():
-            self.add(safe_local(item.image), item.caption or package.destination.name, "gallery")
-        curated_attempts = 0
-        for spot in package.sightseeing.all():
-            self.add(safe_local(spot.image), spot.name, "sightseeing")
-            # Use only the exact landmark name listed in this tour, and only
-            # sources pre-curated in the site mapping; never broad search.
-            key = f"{package.destination.name}|{spot.name}"
-            if key in SOURCES and curated_attempts < 2 and len(self.candidates) < 9:
-                curated_attempts += 1
-                # Wikimedia API metadata endpoint is sometimes unreachable
-                # on Render. The curated direct URL is deterministic and
-                # from the exact reviewed file page; try it before the API.
-                photo = (fetch_trusted_photo(photo_url(package.destination.name, spot.name))
-                         or self._commons_photo(SOURCES[key]))
-                if photo:
-                    self.add(photo, spot.name, "sightseeing")
-                    self.credits.append(spot.name + ": Wikimedia Commons curated image: " + SOURCES[key])
-        # Gather other curated photographs of the *same* destination,
-        # even where that attraction has no dedicated Sightseeing record.
-        # Each curated key was reviewed for its named destination.
-        destination = str(package.destination.name or "").strip()
-        route_cities = {
-            str(step.get("city", "")).strip()
-            for step in (package.source_details or {}).get("route", [])
-            if isinstance(step, dict) and step.get("city")
-        }
-        route_cities.update(str(day.stay or "").strip() for day in package.itinerary.all())
-        # Imported group itineraries often have a broad destination label
-        # (e.g. "Himachal Packages"), while days identify exact cities.
-        # Only accept complete city names explicitly listed in the curated
-        # tourism photo catalogue, never a guessed neighboring destination.
-        known_catalog_cities = {key.partition("|")[0].casefold() for key in SOURCES}
-        day_text = " ".join(str(day.title or "") + " " + str(day.stay or "")
-                            for day in package.itinerary.all()).casefold()
-        for candidate in known_catalog_cities:
-            if len(candidate) >= 4 and re.search(
-                r"(?<![a-z])" + re.escape(candidate) + r"(?![a-z])", day_text
-            ):
-                route_cities.add(candidate)
-        known_cities = {place.casefold() for place in route_cities if len(place) > 3}
-        if destination:
-            known_cities.add(destination.casefold())
-        # Avoid city guesses from broad state labels; a route stop or destination
-        # must match the curated city name *exactly*.
-        for key, photo_page in SOURCES.items():
-            city, _, landmark = key.partition("|")
-            if not landmark or city.casefold() not in known_cities:
-                continue
-            if len([c for c in self.candidates if c["kind"] != "hotel"]) >= 15:
-                break
-            # A few remote calls at most; further images can be uploaded by admin.
-            if curated_attempts >= 4:
-                break
-            curated_attempts += 1
-            item = (fetch_trusted_photo(photo_url(city, landmark))
-                    or self._commons_photo(photo_page))
-            if item:
-                self.add(item, landmark, "sightseeing")
-                self.credits.append(landmark + ": " + photo_page)
+        """Use only individually reviewed and destination-matched artwork.
 
-        # Do not search arbitrary Commons files during customer PDF requests.
-        # Filename/metadata matching cannot reliably distinguish a Kerala
-        # landscape from a festival portrait or an unremarkable facade. Only
-        # previously curated and package-owned photos are eligible here. An
-        # absent image is preferable to a misleading people-focused image.
-        for hotel in package.hotels.filter(include_in_pdf=True):
-            self.add(safe_local(hotel.image), hotel.name, "hotel")
-        # The cover image is already shown once. Never repeat it on the pages.
+        Partner cover URLs, gallery uploads, hotel and sightseeing uploads,
+        and generic Commons search hits have not been visually approved for
+        PDF use. Never silently promote those to print publication.
+        """
+        for image, credit in approved_route_photos:
+            self.add(image, package.destination.name, "destination")
+            if credit:
+                self.credits.append(str(credit))
+
+        # Images provided in the explicit PDF cover field are owner-selected.
+        # matched_photo() includes only such a cover or a checksum-verified
+        # licensed destination photo from the reviewed manifest. If a cover is
+        # already part of approved_route_photos it is excluded by the usual
+        # used-set logic below.
         from .cinematic_pdf import matched_photo
         cover, _ = matched_photo(package)
         if cover:
