@@ -128,6 +128,7 @@ def approved_photo_matches_route(package, item):
     places = [txt(package.title), txt(package.destination.name)]
     places.extend(txt(step.get("city")) for step in route if isinstance(step, dict))
     places.extend(txt(day.title) + " " + txt(day.stay) for day in package.itinerary.all())
+    places.extend(txt(spot.name) for spot in package.sightseeing.all())
     text = " ".join(places).casefold()
     return bool(re.search(r"(?<![a-z])" + re.escape(depicted.casefold()) +
                           r"(?![a-z])", text))
