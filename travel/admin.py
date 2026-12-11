@@ -48,6 +48,14 @@ class GalleryInline(admin.TabularInline):
     classes = ["collapse"]
 
 
+class ReviewedPdfPhotoInline(admin.TabularInline):
+    model = m.PackagePdfPhoto
+    extra = 1
+    classes = ["collapse"]
+    fields = ("image", "depicted_place", "photo_credit", "approved", "order")
+    verbose_name_plural = "Approved scenic photos for the generated PDF — upload one UNIQUE real place photo per PDF page"
+
+
 class HotelInline(admin.StackedInline):
     model = m.Hotel
     extra = 1
@@ -80,14 +88,14 @@ class PackageAdmin(admin.ModelAdmin):
     list_per_page = 25
     save_on_top = True
     actions = ["duplicate", "activate", "deactivate"]
-    inlines = [ItineraryInline, SightseeingInline, GalleryInline, HotelInline, ActivityInline, DepartureInline]
+    inlines = [ItineraryInline, SightseeingInline, GalleryInline, ReviewedPdfPhotoInline, HotelInline, ActivityInline, DepartureInline]
     readonly_fields = ("pdf_manager_links",)
     fieldsets = (
         ("Basics", {"fields": ("title", "slug", "tour_code", "destination", "tour_type", "themes", "audiences", ("days", "nights"), "short_description", "overview")}),
         ("Pricing (₹ per person)", {"fields": (("base_price", "child_price", "infant_price", "price_on_request"), ("deluxe_upgrade", "premium_upgrade"), ("discount_percent", "offer_label", "offer_valid_till"))}),
         ("Events & group departures", {"classes": ["collapse"], "fields": ("is_event", "event_name", "event_date", "departure_dates")}),
         ("Media & partner source", {"fields": ("cover_image", "cover_url", "youtube_url", "source_url")}),
-        ("PDF & Hotel Manager", {"description": "Use the Hotels section below to add or edit accommodation. Saved itinerary changes automatically update generated PDFs. A custom PDF overrides the generated file until removed.", "fields": ("pdf_manager_links", "pdf_cover_image", "custom_itinerary_pdf", "use_custom_pdf")}),
+        ("PDF & Hotel Manager", {"description": "Use the Hotels section below to add or edit accommodation. Upload and manually approve one distinct high-quality, people-free scenic photo for EACH expected PDF page in Reviewed itinerary PDF photos below. Generated PDFs use only verified route photos. Saved itinerary changes automatically update generated PDFs. A custom PDF overrides the generated file until removed.", "fields": ("pdf_manager_links", "pdf_cover_image", "custom_itinerary_pdf", "use_custom_pdf")}),
         ("Recommended alternatives", {"classes":["collapse"], "fields":("related_packages",)}),
         ("Inclusions, exclusions & tour information", {"fields": ("inclusions", "exclusions", "tour_info")}),
         ("Visibility", {"fields": ("display_order", "is_featured", "is_active")}),
