@@ -216,8 +216,8 @@ def packaged_destination_photo(package):
 def matched_photo(package):
     """Use the owner's explicitly chosen PDF cover, then approved destination art."""
     chosen = safe_local(package.pdf_cover_image)
-    if chosen:
-        return chosen, "Cover photograph supplied by Sai Samarth Holidays."
+    if chosen and package.pdf_cover_verified:
+        return chosen, "Cover photograph approved by Sai Samarth Holidays."
     library_path, library_credit = packaged_destination_photo(package)
     if library_path:
         return library_path, library_credit
