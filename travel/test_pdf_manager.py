@@ -210,7 +210,11 @@ class PackagePdfManagerTests(TestCase):
                         image=SimpleUploadedFile(name.replace(" ", "_")+".png",
                                                  image_bytes(color), content_type="image/png")
                     )
-                picker = TourPhotoPicker(self.package, [])
+                unreviewed = TourPhotoPicker(self.package, [])
+                self.assertIsNone(unreviewed.select("Mehrangarh Fort"))
+                approved = [(item.image.path, item.caption)
+                            for item in self.package.gallery.all()]
+                picker = TourPhotoPicker(self.package, approved)
                 first = picker.select("Sightseeing Mehrangarh Fort", kind="sightseeing")
                 second = picker.select("Visit Jaswant Thada", kind="sightseeing")
                 self.assertIsNotNone(first)
