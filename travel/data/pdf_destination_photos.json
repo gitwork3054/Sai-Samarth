@@ -61,7 +61,8 @@
         "method": "manual visual inspection of repository image",
         "result": "passed",
         "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
-      }
+      },
+      "depicted_place": "Havelock"
     },
     "Andaman Islands": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Radhanagar_Beach%2C_Havelock_Island%2CAndaman.jpg",
@@ -82,7 +83,8 @@
         "method": "manual visual inspection of repository image",
         "result": "passed",
         "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
-      }
+      },
+      "depicted_place": "Havelock"
     },
     "Ayodhya": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Sarayu_River_night_view%2C_Ayodhya_001.jpg",
@@ -245,7 +247,8 @@
         "method": "manual visual inspection of repository image",
         "result": "passed",
         "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
-      }
+      },
+      "depicted_place": "Agra"
     },
     "Diu": {
       "file": "static/img/pdf_destinations/diu.jpg",
@@ -342,7 +345,8 @@
         "method": "manual visual inspection of repository image",
         "result": "passed",
         "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
-      }
+      },
+      "depicted_place": "Dwarka"
     },
     "Guwahati": {
       "source_url": "https://commons.wikimedia.org/wiki/File:The_Umananda_Temple%2C_located_on_Peacock_Island_in_the_middle_of_the_Brahmaputra_River%2C_Guwahati.jpg",
@@ -425,7 +429,8 @@
         "method": "manual visual inspection of repository image",
         "result": "passed",
         "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
-      }
+      },
+      "depicted_place": "Srinagar"
     },
     "Jodhpur": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_sanhita.jpg",
@@ -464,7 +469,8 @@
         "method": "manual visual inspection of repository image",
         "result": "passed",
         "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
-      }
+      },
+      "depicted_place": "Mysore"
     },
     "Kashmir": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Sunrise_in_Nigeen_Lake.jpg",
@@ -486,7 +492,8 @@
         "method": "manual visual inspection of repository image",
         "result": "passed",
         "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
-      }
+      },
+      "depicted_place": "Srinagar"
     },
     "Katra": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Shri_Mata_Vaishno_Devi_Shrine%2C_Katra%2C_Jammu_and_Kashmir%2C_India.jpg",
@@ -526,7 +533,8 @@
         "method": "manual visual inspection of repository image",
         "result": "passed",
         "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
-      }
+      },
+      "depicted_place": "Alleppey"
     },
     "Kodaikanal": {
       "file": "static/img/pdf_destinations/kodaikanal.jpg",
@@ -646,7 +654,8 @@
         "method": "manual visual inspection of repository image",
         "result": "passed",
         "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
-      }
+      },
+      "depicted_place": "Mumbai"
     },
     "Mumbai": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Mumbai_Bandra-Worli_Sea_Link.jpg",
@@ -802,7 +811,8 @@
         "method": "manual visual inspection of repository image",
         "result": "passed",
         "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
-      }
+      },
+      "depicted_place": "Amritsar"
     },
     "Puri": {
       "file": "static/img/pdf_destinations/puri.jpg",
@@ -840,7 +850,8 @@
         "method": "manual visual inspection of repository image",
         "result": "passed",
         "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
-      }
+      },
+      "depicted_place": "Jaipur"
     },
     "Rishikesh": {
       "file": "static/img/pdf_destinations/rishikesh.jpg",
@@ -918,7 +929,8 @@
         "method": "manual visual inspection of repository image",
         "result": "passed",
         "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
-      }
+      },
+      "depicted_place": "Goecha La"
     },
     "Srinagar": {
       "file": "static/img/pdf_destinations/srinagar.jpg",
@@ -960,7 +972,8 @@
         "method": "manual visual inspection of repository image",
         "result": "rejected",
         "notes": "Temple heavily obscured by power cables and street advertising."
-      }
+      },
+      "depicted_place": "Madurai"
     },
     "Tezpur": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Agnigarh_Hill%2C_Tezpur.JPG",
@@ -1039,7 +1052,8 @@
         "method": "manual visual inspection of repository image",
         "result": "rejected",
         "notes": "Boat filled with silhouetted people is central subject."
-      }
+      },
+      "depicted_place": "Varanasi"
     },
     "Varanasi": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Varanasi_Sunrise.jpg",
@@ -1079,7 +1093,8 @@
         "method": "manual visual inspection of repository image",
         "result": "passed",
         "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
-      }
+      },
+      "depicted_place": "Goecha La"
     }
   },
   "unavailable": {
