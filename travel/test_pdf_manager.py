@@ -241,3 +241,13 @@ class PackagePdfManagerTests(TestCase):
             self.assertEqual(len(picker.candidates), 1)
             self.assertIsNotNone(picker.select("Mehrangarh Fort"))
             self.assertIsNone(picker.select("Another page"))
+
+    def test_real_generated_pdf_download_returns_valid_pdf(self):
+        """Exercise the actual public endpoint, not a mocked PDF builder."""
+        import re
+        with patch("travel.pdf_photo_picker.TourPhotoPicker._add_commons_location_photos"):
+            response = self.client.get(reverse("package_pdf", args=[self.package.slug]))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "application/pdf")
+        self.assertTrue(response.content.startswith(b"%PDF"))
+        self.assertLessEqual(len(re.findall(rb"/Type\\s*/Page\\b", response.content)), 15)
