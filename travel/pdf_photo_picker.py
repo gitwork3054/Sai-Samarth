@@ -167,7 +167,7 @@ class TourPhotoPicker:
             # Use only the exact landmark name listed in this tour, and only
             # sources pre-curated in the site mapping; never broad search.
             key = f"{package.destination.name}|{spot.name}"
-            if key in SOURCES and curated_attempts < 5 and len(self.candidates) < 9:
+            if key in SOURCES and curated_attempts < 2 and len(self.candidates) < 9:
                 curated_attempts += 1
                 # Wikimedia API metadata endpoint is sometimes unreachable
                 # on Render. The curated direct URL is deterministic and
@@ -211,7 +211,7 @@ class TourPhotoPicker:
             if len([c for c in self.candidates if c["kind"] != "hotel"]) >= 15:
                 break
             # A few remote calls at most; further images can be uploaded by admin.
-            if curated_attempts >= 12:
+            if curated_attempts >= 4:
                 break
             curated_attempts += 1
             item = (fetch_trusted_photo(photo_url(city, landmark))
@@ -232,7 +232,7 @@ class TourPhotoPicker:
             query_cities = ([preferred] if preferred and len(preferred) >= 4 else [])
             query_cities.extend(city for city in sorted(known_cities)
                                 if city != preferred and len(city) >= 4)
-            self._add_commons_location_photos(query_cities, deadline_seconds=16)
+            self._add_commons_location_photos(query_cities, deadline_seconds=10)
         for hotel in package.hotels.filter(include_in_pdf=True):
             self.add(safe_local(hotel.image), hotel.name, "hotel")
         # The cover image is already shown once. Never repeat it on the pages.
@@ -243,7 +243,7 @@ class TourPhotoPicker:
             if sig:
                 self.used.add(sig)
 
-    def _add_commons_location_photos(self, cities, deadline_seconds=16):
+    def _add_commons_location_photos(self, cities, deadline_seconds=10):
         """Collect a sufficiently large set of verified, unique local scenery.
 
         Wikimedia file search returns metadata in one request. Download promising
@@ -256,7 +256,7 @@ class TourPhotoPicker:
             return
         end_at = time.monotonic() + deadline_seconds
         target = 17  # cover plus at most 14 non-cover PDF pages
-        for city in cities[:3]:
+        for city in cities[:2]:
             if time.monotonic() >= end_at or len(self.candidates) >= target:
                 break
             city = str(city).strip()
@@ -267,7 +267,6 @@ class TourPhotoPicker:
             # de-duplicated by title, then capped to prevent slow downloads.
             search_terms = (
                 f'intitle:"{city}" (fort OR palace OR landscape OR lake OR temple)',
-                f'intitle:"{city}" (view OR street OR architecture OR sunset OR mountain)',
                 f'intitle:"{city}"',
             )
             choices = {}
@@ -285,7 +284,7 @@ class TourPhotoPicker:
                     headers={"User-Agent": "SaiSamarthHolidays-PDF/1.0 (scenic destination photos)"}
                 )
                 try:
-                    with urllib.request.urlopen(req, timeout=4) as response:
+                    with urllib.request.urlopen(req, timeout=2) as response:
                         pages = json.load(response).get("query", {}).get("pages", {})
                 except (OSError, ValueError, TimeoutError):
                     continue
@@ -329,7 +328,7 @@ class TourPhotoPicker:
             # bookkeeping stay in this thread. Missing/slow remote sources
             # must never turn an itinerary PDF into a server error.
             remaining = max(0, target - len(self.candidates))
-            selected = sorted(choices.items(), key=priority)[:min(22, remaining + 8)]
+            selected = sorted(choices.items(), key=priority)[:min(12, remaining + 3)]
             if not selected:
                 continue
             try:
