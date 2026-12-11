@@ -35,7 +35,7 @@ SCENIC = re.compile(
 )
 
 from .cinematic_pdf import safe_local, fetch_trusted_photo
-from .curated_photos import SOURCES
+from .curated_photos import SOURCES, photo_url
 
 
 class TourPhotoPicker:
@@ -156,7 +156,11 @@ class TourPhotoPicker:
             key = f"{package.destination.name}|{spot.name}"
             if key in SOURCES and curated_attempts < 5 and len(self.candidates) < 9:
                 curated_attempts += 1
-                photo = self._commons_photo(SOURCES[key])
+                # Wikimedia API metadata endpoint is sometimes unreachable
+                # on Render. The curated direct URL is deterministic and
+                # from the exact reviewed file page; try it before the API.
+                photo = (fetch_trusted_photo(photo_url(package.destination.name, spot.name))
+                         or self._commons_photo(SOURCES[key]))
                 if photo:
                     self.add(photo, spot.name, "sightseeing")
                     self.credits.append(spot.name + ": Wikimedia Commons curated image: " + SOURCES[key])
@@ -197,7 +201,8 @@ class TourPhotoPicker:
             if curated_attempts >= 12:
                 break
             curated_attempts += 1
-            item = self._commons_photo(photo_page)
+            item = (fetch_trusted_photo(photo_url(city, landmark))
+                    or self._commons_photo(photo_page))
             if item:
                 self.add(item, landmark, "sightseeing")
                 self.credits.append(landmark + ": " + photo_page)
