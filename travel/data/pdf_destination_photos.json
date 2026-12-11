@@ -14,7 +14,13 @@
       "downloaded_at": "2026-11-20T10:23:47.077555+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "7852dc6dbc12508cc7e02c14da5918f6061d994286f201fde43071c57a85c1ce"
+      "sha256": "7852dc6dbc12508cc7e02c14da5918f6061d994286f201fde43071c57a85c1ce",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Amritsar": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Golden_Temple_Amritsar_Gurudwara_%28cropped%29.jpg",
@@ -27,7 +33,13 @@
       "downloaded_at": "2026-11-20T10:23:46.802637+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "5b5950976b44cd8637893fdbd504fb261e4dbbf74c14dd7b1224897efa79fb99"
+      "sha256": "5b5950976b44cd8637893fdbd504fb261e4dbbf74c14dd7b1224897efa79fb99",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Andaman & Nicobar": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Radhanagar_Beach%2C_Havelock_Island%2CAndaman.jpg",
@@ -43,7 +55,13 @@
       "sha256": "e06575a7aedb3a0c4327711a73092defcb5a3a73566810f81c5db9ba505f02e9",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "approved_alias": "Andaman Islands"
+      "approved_alias": "Andaman Islands",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Andaman Islands": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Radhanagar_Beach%2C_Havelock_Island%2CAndaman.jpg",
@@ -58,7 +76,13 @@
       "original_resolution": "4608x3456",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "e06575a7aedb3a0c4327711a73092defcb5a3a73566810f81c5db9ba505f02e9"
+      "sha256": "e06575a7aedb3a0c4327711a73092defcb5a3a73566810f81c5db9ba505f02e9",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Ayodhya": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Sarayu_River_night_view%2C_Ayodhya_001.jpg",
@@ -69,12 +93,18 @@
       "city": "Ayodhya",
       "wikipedia_page": "https://en.wikipedia.org/wiki/Ayodhya",
       "downloaded_at": "2026-11-20T11:37:14.584458+00:00",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:37:14.584138+00:00",
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
       "sha256": "4f27cfd41c3b486431166b4eb1f54237fdd32cd13e6d5e2f6397ca109c0e70a0",
       "description": "Illuminated Ram ki Paidi ghat reflecting in the Sarayu River at dusk",
       "reviewed_filename": "Sarayu River night view, Ayodhya 001.jpg",
-      "cover_focus_x": 0.23
+      "cover_focus_x": 0.23,
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Festival-like riverside scene with visible crowds; use a cleaner landmark or river view."
+      }
     },
     "Bangalore": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Bengaluru_Palace.jpg",
@@ -89,7 +119,13 @@
       "original_resolution": "12000x9000",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "f547149b8fb773c92c45ddf2642bfb324ffac56041bb31b456fb8485037511b7"
+      "sha256": "f547149b8fb773c92c45ddf2642bfb324ffac56041bb31b456fb8485037511b7",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Chennai": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Chennai%27s_Kapaleeshwarar_Temple.jpg",
@@ -102,9 +138,15 @@
       "downloaded_at": "2026-11-20T10:23:46.624917+00:00",
       "reviewed_filename": "Chennai's Kapaleeshwarar Temple.jpg",
       "original_resolution": "3024x4032",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "b67dfda1b8583fe95f679e18b14180cce8c9be85b1a7db8ee139122919b3335c"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "b67dfda1b8583fe95f679e18b14180cce8c9be85b1a7db8ee139122919b3335c",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Several foreground visitors beneath the temple tower."
+      }
     },
     "Cochin": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Kochi_Skyline.jpg",
@@ -117,7 +159,13 @@
       "downloaded_at": "2026-11-20T10:23:46.983202+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "9d05f38035b614dfaab59e096e7b023dec8a478b634ffceea001ee5955977561"
+      "sha256": "9d05f38035b614dfaab59e096e7b023dec8a478b634ffceea001ee5955977561",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Coorg": {
       "file": "static/img/pdf_destinations/coorg.jpg",
@@ -130,9 +178,15 @@
       "wikipedia_page": "",
       "reviewed_filename": "Areca Paddy Mist Balamuri Coorg Feb24 A7C 09428.jpg",
       "original_resolution": "5110x3407",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "ebd0ca14e0c11331dc8ffb7d322e986d1328bcf5a392520e8c1bf428c5126167"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "ebd0ca14e0c11331dc8ffb7d322e986d1328bcf5a392520e8c1bf428c5126167",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Hazy, flat, weakly composed landscape; replace with clearer Coorg scenery."
+      }
     },
     "Darjeeling": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Kanchenjunga_range_from_tea_gardens_of_darjeeling.jpg",
@@ -147,7 +201,13 @@
       "original_resolution": "3600x2160",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "e802b4144188e5eee59c0784e901e449ca45965b99cdaf2efe34d3c8d42c583e"
+      "sha256": "e802b4144188e5eee59c0784e901e449ca45965b99cdaf2efe34d3c8d42c583e",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Delhi": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Jama_Masjid_2011.jpg",
@@ -160,7 +220,13 @@
       "downloaded_at": "2026-11-20T10:23:47.584417+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "dcdc50d3766342fa1c7e149e605d784302acf25ab21c0ff46e6c7eae66847bb5"
+      "sha256": "dcdc50d3766342fa1c7e149e605d784302acf25ab21c0ff46e6c7eae66847bb5",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Delhi / Agra / Rajasthan": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Taj_Mahal%2C_Agra%2C_India.jpg",
@@ -173,7 +239,13 @@
       "downloaded_at": "2026-11-20T10:23:47.386267+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "7852dc6dbc12508cc7e02c14da5918f6061d994286f201fde43071c57a85c1ce"
+      "sha256": "7852dc6dbc12508cc7e02c14da5918f6061d994286f201fde43071c57a85c1ce",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Diu": {
       "file": "static/img/pdf_destinations/diu.jpg",
@@ -184,9 +256,15 @@
       "license_url": "https://commons.wikimedia.org/",
       "downloaded_at": "2026-11-20T10:26:49.789933+00:00",
       "wikipedia_page": "",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "f0e6678f8b0df57a1304de7260be88534ffed6215e35b2d20c3294a8dc493754"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "f0e6678f8b0df57a1304de7260be88534ffed6215e35b2d20c3294a8dc493754",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Embedded date stamp at bottom right; not suitable for brochure."
+      }
     },
     "Dwarka": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Dwarakadheesh_Temple%2C_2014.jpg",
@@ -199,7 +277,13 @@
       "downloaded_at": "2026-11-20T10:23:47.398167+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "4b66534ca6e889b11fcc9a4655cc985f7dbcf3b1146afcf574e5c4af4f25b8dc"
+      "sha256": "4b66534ca6e889b11fcc9a4655cc985f7dbcf3b1146afcf574e5c4af4f25b8dc",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Gangtok": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Kangch-Goechala.jpg",
@@ -210,9 +294,15 @@
       "city": "Gangtok",
       "wikipedia_page": "https://en.wikipedia.org/wiki/Gangtok",
       "downloaded_at": "2026-11-20T10:23:47.600587+00:00",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "677322ea1b3699e8aa7b90e17b2aae31c9c56c3583c4abf7bbf13f4af3b71f01"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "677322ea1b3699e8aa7b90e17b2aae31c9c56c3583c4abf7bbf13f4af3b71f01",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Photograph is from the Goecha La/Kanchenjunga trek, not an identifiable Gangtok view."
+      }
     },
     "Goa": {
       "file": "static/img/pdf_destinations/goa.jpg",
@@ -225,9 +315,15 @@
       "wikipedia_page": "",
       "reviewed_filename": "Palolem Beach.jpg",
       "original_resolution": "3872x2176",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "c2b9bc911ebafad0f4621e41dcba2c87f515a11e250c5cd4c1de41846b7a8e6f"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "c2b9bc911ebafad0f4621e41dcba2c87f515a11e250c5cd4c1de41846b7a8e6f",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Visible text/watermark in the upper-right sky."
+      }
     },
     "Gujarat": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Dwarakadheesh_Temple%2C_2014.jpg",
@@ -240,7 +336,13 @@
       "downloaded_at": "2026-11-20T10:23:47.519874+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "4b66534ca6e889b11fcc9a4655cc985f7dbcf3b1146afcf574e5c4af4f25b8dc"
+      "sha256": "4b66534ca6e889b11fcc9a4655cc985f7dbcf3b1146afcf574e5c4af4f25b8dc",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Guwahati": {
       "source_url": "https://commons.wikimedia.org/wiki/File:The_Umananda_Temple%2C_located_on_Peacock_Island_in_the_middle_of_the_Brahmaputra_River%2C_Guwahati.jpg",
@@ -253,9 +355,15 @@
       "downloaded_at": "2026-11-20T10:23:47.608724+00:00",
       "reviewed_filename": "The Umananda Temple, located on Peacock Island in the middle of the Brahmaputra River, Guwahati.jpg",
       "original_resolution": "1200x1600",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "202ca57d0963f78916e90e3d3874c1ea6105b5c2bcdb270a0e82f3b18f297621"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "202ca57d0963f78916e90e3d3874c1ea6105b5c2bcdb270a0e82f3b18f297621",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Large overhead cables obstruct landmark composition."
+      }
     },
     "Jaipur": {
       "source_url": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
@@ -268,7 +376,13 @@
       "downloaded_at": "2026-11-20T10:23:48.124059+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "dffceee727dde9913c5c612221f2fe8c7f402ae499623b50043b934911844b0f"
+      "sha256": "dffceee727dde9913c5c612221f2fe8c7f402ae499623b50043b934911844b0f",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Jaisalmer": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Jaisalmer_Fort_in_the_afternoon_sun.jpg",
@@ -281,9 +395,15 @@
       "downloaded_at": "2026-11-20T10:20:07.523717+00:00",
       "reviewed_filename": "Jaisalmer Fort in the afternoon sun.jpg",
       "original_resolution": "4517x2333",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "3bec591bc3a47cb3c91eaed03984213d963eef66fcf64a782e820959b164ffcc"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "3bec591bc3a47cb3c91eaed03984213d963eef66fcf64a782e820959b164ffcc",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Obtrusive electrical wires across fort and poor crop."
+      }
     },
     "Jammu & Kashmir": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Sunrise_in_Nigeen_Lake.jpg",
@@ -299,7 +419,13 @@
       "sha256": "12a9bfa71eccc1a397d6d2b434a107fddea77e18756f011ced3cbe38dbcc4159",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "approved_alias": "Srinagar"
+      "approved_alias": "Srinagar",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Jodhpur": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_sanhita.jpg",
@@ -312,7 +438,13 @@
       "downloaded_at": "2026-11-20T10:20:07.631188+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "a258aaa7b524d43975817a9b3af67b6e2aee9c7c1f7071f1e5baf5e6a5d0c7dc"
+      "sha256": "a258aaa7b524d43975817a9b3af67b6e2aee9c7c1f7071f1e5baf5e6a5d0c7dc",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Karnataka": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Mysore_Palace,_Mysore,_Karnataka,_India.jpg",
@@ -326,7 +458,13 @@
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
       "approved_alias": "Mysore",
-      "sha256": "0b7c522fc301332bec01b6a220d4b70bc34e0a5de8e581439d4cb341de02f5fb"
+      "sha256": "0b7c522fc301332bec01b6a220d4b70bc34e0a5de8e581439d4cb341de02f5fb",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Kashmir": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Sunrise_in_Nigeen_Lake.jpg",
@@ -342,7 +480,13 @@
       "sha256": "12a9bfa71eccc1a397d6d2b434a107fddea77e18756f011ced3cbe38dbcc4159",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "approved_alias": "Srinagar"
+      "approved_alias": "Srinagar",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Katra": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Shri_Mata_Vaishno_Devi_Shrine%2C_Katra%2C_Jammu_and_Kashmir%2C_India.jpg",
@@ -355,9 +499,15 @@
       "downloaded_at": "2026-11-20T10:25:31.319999+00:00",
       "reviewed_filename": "Shri Mata Vaishno Devi Shrine, Katra, Jammu and Kashmir, India.jpg",
       "original_resolution": "1280x960",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "809c0e32c59d49ff6be1fd215463fad05d4552e7dc1f2240be4fa9f98cacfaed"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "809c0e32c59d49ff6be1fd215463fad05d4552e7dc1f2240be4fa9f98cacfaed",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Very distant hazy shrine with weak photographic quality."
+      }
     },
     "Kerala Backwaters": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Alappuzha_Boat_Beauty_W.jpg",
@@ -370,7 +520,13 @@
       "downloaded_at": "2026-11-20T10:23:48.199600+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "1bd5eeb5f3ce93cecb070d2d514b4bbeaa5f2fb080432dce8fb4a4a755303efe"
+      "sha256": "1bd5eeb5f3ce93cecb070d2d514b4bbeaa5f2fb080432dce8fb4a4a755303efe",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Kodaikanal": {
       "file": "static/img/pdf_destinations/kodaikanal.jpg",
@@ -385,7 +541,13 @@
       "original_resolution": "6000x4000",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "991d7ef0837641a053c732e5ff7443eb449194e9a7ef8c376a5628401e5f3aff"
+      "sha256": "991d7ef0837641a053c732e5ff7443eb449194e9a7ef8c376a5628401e5f3aff",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Kovalam": {
       "file": "static/img/pdf_destinations/kovalam.jpg",
@@ -396,9 +558,15 @@
       "license_url": "https://commons.wikimedia.org/",
       "downloaded_at": "2026-11-20T10:26:49.806485+00:00",
       "wikipedia_page": "",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "17c976766c76e0d8174842d69fc54de5920099a7a0e198c420f77dd1bdf3dce8"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "17c976766c76e0d8174842d69fc54de5920099a7a0e198c420f77dd1bdf3dce8",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Busy beach scene with visible people and umbrellas dominating foreground."
+      }
     },
     "Kumarakom": {
       "file": "static/img/pdf_destinations/kumarakom.jpg",
@@ -413,7 +581,13 @@
       "original_resolution": "3888x2592",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "a0082d5f66f100cb4581c58cd67b97e0d9993aa3322718d3db3ef2f1df969166"
+      "sha256": "a0082d5f66f100cb4581c58cd67b97e0d9993aa3322718d3db3ef2f1df969166",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Lakshadweep": {
       "source_url": "https://commons.wikimedia.org/wiki/File:LakshadweepIsland.jpg",
@@ -428,7 +602,13 @@
       "original_resolution": "3038x2012",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "9a045c5be5ad35f826b00f13882f67ea5fe4cb056eb1db06285d18f9af349f65"
+      "sha256": "9a045c5be5ad35f826b00f13882f67ea5fe4cb056eb1db06285d18f9af349f65",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Mahabalipuram": {
       "file": "static/img/pdf_destinations/mahabalipuram.jpg",
@@ -439,9 +619,15 @@
       "license_url": "https://commons.wikimedia.org/",
       "downloaded_at": "2026-11-20T10:25:32.016646+00:00",
       "wikipedia_page": "",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "26a388b1cff4bfa400a73b294fd9fdc2915862d6c43102be29852c0f97160cb1"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "26a388b1cff4bfa400a73b294fd9fdc2915862d6c43102be29852c0f97160cb1",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Tourists are visibly posed in the temple entrance foreground."
+      }
     },
     "Maharashtra": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Mumbai_Bandra-Worli_Sea_Link.jpg",
@@ -454,7 +640,13 @@
       "downloaded_at": "2026-11-20T10:20:08.366002+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "166ef70e70cec7a9cb07a1e2759a8f70d5c2605b4b56d5d9456381e0743211fc"
+      "sha256": "166ef70e70cec7a9cb07a1e2759a8f70d5c2605b4b56d5d9456381e0743211fc",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Mumbai": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Mumbai_Bandra-Worli_Sea_Link.jpg",
@@ -467,7 +659,13 @@
       "downloaded_at": "2026-11-20T10:20:08.366401+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "166ef70e70cec7a9cb07a1e2759a8f70d5c2605b4b56d5d9456381e0743211fc"
+      "sha256": "166ef70e70cec7a9cb07a1e2759a8f70d5c2605b4b56d5d9456381e0743211fc",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Munnar": {
       "file": "static/img/pdf_destinations/munnar.jpg",
@@ -478,9 +676,15 @@
       "license_url": "https://commons.wikimedia.org/",
       "downloaded_at": "2026-11-20T10:26:50.577424+00:00",
       "wikipedia_page": "",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "5f2caa6c7c528f5aeea03dce7ddcc3c4a1596b8bce0892aab77aa83ee58922e3"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "5f2caa6c7c528f5aeea03dce7ddcc3c4a1596b8bce0892aab77aa83ee58922e3",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Distracting non-landscape object intrudes at upper-left; greenery lacks clear tea-estate focus."
+      }
     },
     "Mussoorie": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Mussoorie_Snow_Over_Dehradun_%2814831297545%29.jpg",
@@ -493,7 +697,13 @@
       "downloaded_at": "2026-11-20T10:25:32.279132+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "2e0fec28506eb42ea39611715441e0ca635b2852f7f22d254f2a4431a81c1055"
+      "sha256": "2e0fec28506eb42ea39611715441e0ca635b2852f7f22d254f2a4431a81c1055",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Mysore": {
       "file": "static/img/pdf_destinations/mysore.jpg",
@@ -506,7 +716,13 @@
       "wikipedia_page": "",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "0b7c522fc301332bec01b6a220d4b70bc34e0a5de8e581439d4cb341de02f5fb"
+      "sha256": "0b7c522fc301332bec01b6a220d4b70bc34e0a5de8e581439d4cb341de02f5fb",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Nainital": {
       "file": "static/img/pdf_destinations/nainital.jpg",
@@ -519,7 +735,13 @@
       "wikipedia_page": "",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "ae4eb69f12c8c0614d0686725660ae8349432e4c2591e2f4e34769a37216bc87"
+      "sha256": "ae4eb69f12c8c0614d0686725660ae8349432e4c2591e2f4e34769a37216bc87",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Ooty": {
       "file": "static/img/pdf_destinations/ooty.jpg",
@@ -534,7 +756,13 @@
       "original_resolution": "2048x1536",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "47ace215bf70f60ccf97a093f2b86cc4b75bdfa280163e2a60eca1463f0f4535"
+      "sha256": "47ace215bf70f60ccf97a093f2b86cc4b75bdfa280163e2a60eca1463f0f4535",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Port Blair": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Corbyns_Cove_Sea_Beach.jpg",
@@ -547,9 +775,15 @@
       "downloaded_at": "2026-11-20T10:23:48.428318+00:00",
       "reviewed_filename": "Corbyns Cove Sea Beach.jpg",
       "original_resolution": "5184x3456",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "73eb1b0bb8338d0c353aba26595998977d025c814da581e12b1d1c3772f4a7b9"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "73eb1b0bb8338d0c353aba26595998977d025c814da581e12b1d1c3772f4a7b9",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Several people prominently visible at waterline; avoid people-focused imagery."
+      }
     },
     "Punjab": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Golden_Temple_Amritsar_Gurudwara_%28cropped%29.jpg",
@@ -562,7 +796,13 @@
       "downloaded_at": "2026-11-20T10:23:48.535489+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "5b5950976b44cd8637893fdbd504fb261e4dbbf74c14dd7b1224897efa79fb99"
+      "sha256": "5b5950976b44cd8637893fdbd504fb261e4dbbf74c14dd7b1224897efa79fb99",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Puri": {
       "file": "static/img/pdf_destinations/puri.jpg",
@@ -573,9 +813,15 @@
       "license_url": "https://commons.wikimedia.org/",
       "downloaded_at": "2026-11-20T10:23:48.485754+00:00",
       "wikipedia_page": "",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "c684e24b43cde45fd88d1a7e1a8910f22602a8e0361fd043944b79c0ec8d33d9"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "c684e24b43cde45fd88d1a7e1a8910f22602a8e0361fd043944b79c0ec8d33d9",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Heavily oversaturated city view with visible gathering crowd; editorial quality insufficient."
+      }
     },
     "Rajasthan": {
       "source_url": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
@@ -588,7 +834,13 @@
       "downloaded_at": "2026-11-20T10:23:48.757702+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "dffceee727dde9913c5c612221f2fe8c7f402ae499623b50043b934911844b0f"
+      "sha256": "dffceee727dde9913c5c612221f2fe8c7f402ae499623b50043b934911844b0f",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Rishikesh": {
       "file": "static/img/pdf_destinations/rishikesh.jpg",
@@ -599,9 +851,15 @@
       "license_url": "https://commons.wikimedia.org/",
       "downloaded_at": "2026-11-20T10:26:50.071921+00:00",
       "wikipedia_page": "",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "65b1b532189f8956a58f4db8a19756754cbfc9f7106e565e971fcc4b427c35b1"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "65b1b532189f8956a58f4db8a19756754cbfc9f7106e565e971fcc4b427c35b1",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Foreground roofs obscure the bridge; washed-out low-contrast composition."
+      }
     },
     "Shillong": {
       "file": "static/img/pdf_destinations/shillong.jpg",
@@ -614,7 +872,13 @@
       "wikipedia_page": "",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "4fc9fdfd71184222edb1887314206e2dac4184e3f89868fcf1f58b718543dac9"
+      "sha256": "4fc9fdfd71184222edb1887314206e2dac4184e3f89868fcf1f58b718543dac9",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Shimla": {
       "file": "static/img/pdf_destinations/shimla.jpg",
@@ -629,7 +893,13 @@
       "original_resolution": "3072x2048",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "3c01fb83b9aa9b841a1e84668dafe97b78479303cdf181ac59a4daa64d3be69c"
+      "sha256": "3c01fb83b9aa9b841a1e84668dafe97b78479303cdf181ac59a4daa64d3be69c",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Sikkim": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Kangch-Goechala.jpg",
@@ -642,7 +912,13 @@
       "downloaded_at": "2026-11-20T10:23:48.784426+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "677322ea1b3699e8aa7b90e17b2aae31c9c56c3583c4abf7bbf13f4af3b71f01"
+      "sha256": "677322ea1b3699e8aa7b90e17b2aae31c9c56c3583c4abf7bbf13f4af3b71f01",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Srinagar": {
       "file": "static/img/pdf_destinations/srinagar.jpg",
@@ -657,7 +933,13 @@
       "original_resolution": "4080x2296",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "12a9bfa71eccc1a397d6d2b434a107fddea77e18756f011ced3cbe38dbcc4159"
+      "sha256": "12a9bfa71eccc1a397d6d2b434a107fddea77e18756f011ced3cbe38dbcc4159",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Tamil Nadu": {
       "source_url": "https://commons.wikimedia.org/wiki/File:West_Tower%2C_Madurai_Meenakshi_Temple%2C_Tamil_Nadu%2C_India_%282018%29.jpg",
@@ -670,9 +952,15 @@
       "downloaded_at": "2026-11-20T10:23:48.679985+00:00",
       "reviewed_filename": "West Tower, Madurai Meenakshi Temple, Tamil Nadu, India (2018).jpg",
       "original_resolution": "1263x2048",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "c51ff06b9d220f78218ad91cd8c6b0945042e0a95b3b428f06cd37a1905814d6"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "c51ff06b9d220f78218ad91cd8c6b0945042e0a95b3b428f06cd37a1905814d6",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Temple heavily obscured by power cables and street advertising."
+      }
     },
     "Tezpur": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Agnigarh_Hill%2C_Tezpur.JPG",
@@ -683,9 +971,15 @@
       "city": "Tezpur",
       "wikipedia_page": "https://en.wikipedia.org/wiki/Tezpur",
       "downloaded_at": "2026-11-20T10:23:48.811285+00:00",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "f0951f44f187d7d103d5f03320ecea93244907619b5f7d6b837c76ccf978e419"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "f0951f44f187d7d103d5f03320ecea93244907619b5f7d6b837c76ccf978e419",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Signature/watermark appears bottom right."
+      }
     },
     "Tirupati": {
       "file": "static/img/pdf_destinations/tirupati.jpg",
@@ -696,9 +990,15 @@
       "license_url": "https://commons.wikimedia.org/",
       "downloaded_at": "2026-11-20T10:25:32.848867+00:00",
       "wikipedia_page": "",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "3879841e543a59328cd7c756314e76582625d80845d88544bfa5cb5a230624c3"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "3879841e543a59328cd7c756314e76582625d80845d88544bfa5cb5a230624c3",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Large tin roofing and groups of people dominate the foreground."
+      }
     },
     "Udaipur": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Evening_view%2C_City_Palace%2C_Udaipur.jpg",
@@ -711,7 +1011,13 @@
       "downloaded_at": "2026-11-20T10:25:33.219228+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "3ca8c7f89e50af23c304615085a423ff1c4126b9ed20871253f70bacdbb5ac7c"
+      "sha256": "3ca8c7f89e50af23c304615085a423ff1c4126b9ed20871253f70bacdbb5ac7c",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     },
     "Uttar Pradesh": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Varanasi_Sunrise.jpg",
@@ -725,9 +1031,15 @@
       "reviewed_filename": "Varanasi Sunrise.jpg",
       "original_resolution": "3117x2226",
       "sha256": "2bbe58b275207ca5d00ab87c4c1ec07410eb6ea4be2205ecb94eb8241350b6ea",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "approved_alias": "Varanasi"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "approved_alias": "Varanasi",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Boat filled with silhouetted people is central subject."
+      }
     },
     "Varanasi": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Varanasi_Sunrise.jpg",
@@ -740,9 +1052,15 @@
       "downloaded_at": "2026-11-20T10:25:33.569531+00:00",
       "reviewed_filename": "Varanasi Sunrise.jpg",
       "original_resolution": "3117x2226",
-      "cover_review_status": "approved",
-      "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "2bbe58b275207ca5d00ab87c4c1ec07410eb6ea4be2205ecb94eb8241350b6ea"
+      "cover_review_status": "needs_replacement",
+      "cover_reviewed_at": "2026-12-11",
+      "sha256": "2bbe58b275207ca5d00ab87c4c1ec07410eb6ea4be2205ecb94eb8241350b6ea",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "rejected",
+        "notes": "Boat filled with silhouetted people is central subject."
+      }
     },
     "West Bengal & Sikkim": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Kangch-Goechala.jpg",
@@ -755,7 +1073,13 @@
       "downloaded_at": "2026-11-20T10:23:49.168533+00:00",
       "cover_review_status": "approved",
       "cover_reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-      "sha256": "677322ea1b3699e8aa7b90e17b2aae31c9c56c3583c4abf7bbf13f4af3b71f01"
+      "sha256": "677322ea1b3699e8aa7b90e17b2aae31c9c56c3583c4abf7bbf13f4af3b71f01",
+      "photo_quality_review": {
+        "date": "2026-12-11",
+        "method": "manual visual inspection of repository image",
+        "result": "passed",
+        "notes": "Destination landmark/scenery is recognizable and composition is suitable; small/background human figures may remain."
+      }
     }
   },
   "unavailable": {
@@ -771,7 +1095,7 @@
     "Odisha": "no Wikimedia image",
     "Uttarakhand": "no Wikimedia image"
   },
-  "approved_cover_count": 54,
-  "reviewed_at": "2026-11-20T11:00:02.577358+00:00",
-  "photo_selection_rule": "Destination-specific visually approved Wikimedia photo; source/author/license credited in PDF"
+  "approved_cover_count": 34,
+  "reviewed_at": "2026-12-11",
+  "photo_selection_rule": "Only QA-passed and previously source/licence-verified photos; reject pictures dominated by people, watermarks, intrusive objects or incorrect place matches."
 }
