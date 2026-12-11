@@ -89,13 +89,13 @@ class PackageAdmin(admin.ModelAdmin):
     save_on_top = True
     actions = ["duplicate", "activate", "deactivate"]
     inlines = [ItineraryInline, SightseeingInline, GalleryInline, ReviewedPdfPhotoInline, HotelInline, ActivityInline, DepartureInline]
-    readonly_fields = ("pdf_manager_links",)
+    readonly_fields = ("pdf_manager_links", "pdf_photo_coverage")
     fieldsets = (
         ("Basics", {"fields": ("title", "slug", "tour_code", "destination", "tour_type", "themes", "audiences", ("days", "nights"), "short_description", "overview")}),
         ("Pricing (₹ per person)", {"fields": (("base_price", "child_price", "infant_price", "price_on_request"), ("deluxe_upgrade", "premium_upgrade"), ("discount_percent", "offer_label", "offer_valid_till"))}),
         ("Events & group departures", {"classes": ["collapse"], "fields": ("is_event", "event_name", "event_date", "departure_dates")}),
         ("Media & partner source", {"fields": ("cover_image", "cover_url", "youtube_url", "source_url")}),
-        ("PDF & Hotel Manager", {"description": "Use the Hotels section below to add or edit accommodation. Upload and manually approve one distinct high-quality, people-free scenic photo for EACH expected PDF page in Reviewed itinerary PDF photos below. Generated PDFs use only verified route photos. Saved itinerary changes automatically update generated PDFs. A custom PDF overrides the generated file until removed.", "fields": ("pdf_manager_links", "pdf_cover_image", "custom_itinerary_pdf", "use_custom_pdf")}),
+        ("PDF & Hotel Manager", {"description": "Use the Hotels section below to add or edit accommodation. Upload and manually approve one distinct high-quality, people-free scenic photo for EACH expected PDF page in Reviewed itinerary PDF photos below. Generated PDFs use only verified route photos. Saved itinerary changes automatically update generated PDFs. A custom PDF overrides the generated file until removed.", "fields": ("pdf_manager_links", "pdf_photo_coverage", "pdf_cover_image", "custom_itinerary_pdf", "use_custom_pdf")}),
         ("Recommended alternatives", {"classes":["collapse"], "fields":("related_packages",)}),
         ("Inclusions, exclusions & tour information", {"fields": ("inclusions", "exclusions", "tour_info")}),
         ("Visibility", {"fields": ("display_order", "is_featured", "is_active")}),
@@ -114,6 +114,33 @@ class PackageAdmin(admin.ModelAdmin):
             '<a href="{}">Download PDF</a><br>'
             '<small>Hotel visibility is controlled by each hotel\'s "Include in PDF" checkbox below.</small>',
             mode, url, url
+        )
+
+    @admin.display(description="Verified PDF photography")
+    def pdf_photo_coverage(self, obj):
+        if not obj or not obj.pk:
+            return "Save this package, then add reviewed images below."
+        import math
+        from .cinematic_pdf import matched_photo, verified_route_photos
+        from .pdf_photo_picker import TourPhotoPicker
+        days = obj.itinerary.count()
+        expected = 8 + min(7, max(1, math.ceil(days / 4)))
+        picker = TourPhotoPicker(obj, verified_route_photos(obj))
+        cover, _ = matched_photo(obj)
+        available = len(picker.candidates)
+        if cover and picker._fingerprint(cover) not in picker.seen:
+            available += 1
+        deficit = max(0, expected - available)
+        if deficit:
+            return format_html(
+                '<strong>{} distinct approved photos / {} expected PDF pages</strong><br>'
+                '<span style="color:#a30">Add and approve at least {} more '
+                'different, people-free photos of the actual route below.</span>',
+                available, expected, deficit
+            )
+        return format_html(
+            '<strong>{} approved unique photos / {} expected pages.</strong> '
+            'Review an actual sample PDF before publishing.', available, expected
         )
 
     @admin.display(description="")
