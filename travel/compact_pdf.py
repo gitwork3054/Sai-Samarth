@@ -19,7 +19,7 @@ from .cinematic_pdf import (
 MAX_PAGES = 15
 MAX_DAY_PAGES = 7
 CONTENT_TOP = 450
-CONTENT_BOTTOM = 148
+CONTENT_BOTTOM = 190
 CONTENT_HEIGHT = CONTENT_TOP - CONTENT_BOTTOM
 
 
@@ -55,6 +55,14 @@ class CompactBrochure(Brochure):
         super().__init__(package, site, customization)
         from .pdf_photo_picker import TourPhotoPicker
         self.photo_picker = TourPhotoPicker(package, self.photos)
+        # The original page-one renderer only reads matched_photo(), which
+        # returns None for many valid packages with broad regional labels.
+        # Select the best matching verified photo from this tour instead.
+        if self.photo is None:
+            self.photo = self.photo_picker.select(
+                package.title + " " + package.destination.name
+                + " " + " ".join(day.title for day in package.itinerary.all())
+            )
         self.compact_body = ParagraphStyle(
             "compact-body", fontName="TripRegular",
             fontSize=7.9, leading=11.2, textColor=WHITE
@@ -63,6 +71,76 @@ class CompactBrochure(Brochure):
             "compact-heading", fontName="TripBold",
             fontSize=10.8, leading=13.5, textColor=ORANGE
         )
+
+    def cover(self):
+        """Photographic full-bleed cover based on the supplied Jaipur sample."""
+        from PIL import Image as PILImage, ImageOps
+        from reportlab.lib.utils import ImageReader
+        from .cinematic_pdf import photo_overlay_image, photo_focal_point
+        c = self.c
+        self.page = 1
+        c.setFillColor(INK)
+        c.rect(0, 0, W, H, fill=1, stroke=0)
+        if self.photo:
+            try:
+                with PILImage.open(self.photo) as raw:
+                    pic = ImageOps.exif_transpose(raw).convert("RGB")
+                    iw, ih = pic.size
+                    factor = max(W / iw, H / ih)
+                    pw, ph = iw * factor, ih * factor
+                    fx, fy = photo_focal_point(self.photo)
+                    px = min(0, max(W - pw, W / 2 - fx * pw))
+                    py = min(0, max(H - ph, H / 2 - fy * ph))
+                    c.drawImage(ImageReader(pic), px, py, width=pw, height=ph)
+            except (OSError, ValueError):
+                self.photo = None
+        if not self.photo:
+            # The absence of an accurate photo must never fabricate scenery.
+            # Brand styling stays readable while new media is sourced.
+            c.setFillColor(colors.HexColor("#40334D"))
+            c.rect(0, 0, W, H, fill=1, stroke=0)
+        c.drawImage(photo_overlay_image(), 0, 0, width=W, height=H, mask="auto")
+        self.logo_box()
+        c.setFillColor(ORANGE)
+        c.setFont("TripBold", 9)
+        place_label = txt(self.p.destination.state_or_country or self.p.destination.name)
+        c.drawString(LEFT, H - 38, place_label[:42].upper())
+        destination = txt(self.p.destination.name)
+        # A regional collection label is not the traveller's actual route.
+        title = txt(self.p.title) if destination.lower().endswith("packages") else destination
+        title = title.upper()
+        # Large editorial typography, wrapping only at words.
+        import textwrap
+        lines = textwrap.wrap(title.replace("-", " - "), width=14,
+                              break_long_words=False, break_on_hyphens=False)
+        if not lines:
+            lines = ["YOUR JOURNEY"]
+        if len(lines) > 3:
+            lines = lines[:2] + [" ".join(lines[2:])]
+        c.setFillColor(WHITE)
+        cursor = 475 if len(lines) < 3 else 510
+        for line in lines:
+            size = 76
+            while size > 26 and pdfmetrics.stringWidth(line, "TripBold", size) > W - 42:
+                size -= 2
+            c.setFont("TripBold", size)
+            c.drawString(LEFT, cursor, line)
+            cursor -= size * 1.1
+        c.setFont("TripRegular", 14)
+        c.drawString(LEFT, max(cursor - 8, 158), txt(self.p.title)[:53])
+        c.setFont("TripRegular", 11)
+        c.drawString(LEFT, max(cursor - 29, 136), txt(self.p.duration_label))
+        c.setStrokeColor(ORANGE)
+        c.setLineWidth(1.25)
+        c.line(LEFT, 97, LEFT + 55, 97)
+        c.setFont("TripRegular", 9)
+        c.drawString(LEFT, 75, "YOUR DESTINATION. YOUR STORY.")
+        c.setFont("TripBold", 8)
+        c.drawString(LEFT, 44, "SAI SAMARTH HOLIDAYS")
+        code = txt(self.p.tour_code)
+        if code:
+            c.drawRightString(RIGHT, 44, code)
+        c.showPage()
 
     def scenic_footer(self):
         # Keep the selected destination photo crisp but compact, so content
@@ -75,13 +153,13 @@ class CompactBrochure(Brochure):
         try:
             with PILImage.open(photo) as raw:
                 image = ImageOps.fit(ImageOps.exif_transpose(raw).convert("RGB"),
-                                    (1600, 430), method=PILImage.Resampling.LANCZOS)
-                self.c.drawImage(ImageReader(image), 0, 35, width=W, height=108)
+                                    (1600, 530), method=PILImage.Resampling.LANCZOS)
+                self.c.drawImage(ImageReader(image), 0, 35, width=W, height=140)
                 self.c.saveState()
                 self.c.setFillColor(INK)
                 if hasattr(self.c, "setFillAlpha"):
                     self.c.setFillAlpha(.2)
-                self.c.rect(0, 35, W, 108, stroke=0, fill=1)
+                self.c.rect(0, 35, W, 140, stroke=0, fill=1)
                 self.c.restoreState()
         except (OSError, ValueError):
             pass
@@ -129,12 +207,13 @@ class CompactBrochure(Brochure):
     def panel(self, top, height, eyebrow, headline, body):
         c = self.c
         left = LEFT
-        c.setFillColor(CARD)
-        c.setStrokeColor(ORANGE)
-        c.setLineWidth(.6)
-        c.roundRect(left, top - height, CARD_W, height, 9, stroke=1, fill=1)
-        pad = 12
+        # Reference brochure's editorial rows: orange vertical accent,
+        # spacious text, photographic footer, not generic outlined cards.
+        pad = 15
         width = CARD_W - 2 * pad
+        c.setStrokeColor(ORANGE)
+        c.setLineWidth(1.65)
+        c.line(left + 3, top - 13, left + 3, top - height + 12)
         y = top - 13
         c.setFillColor(ORANGE)
         c.setFont("TripBold", 7)
