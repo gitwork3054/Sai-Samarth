@@ -144,7 +144,20 @@ class TourPhotoPicker:
         from .cinematic_pdf import TRUSTED
         url = str(package.cover_url or "")
         parsed = urllib.parse.urlparse(url)
-        if parsed.scheme == "https" and parsed.hostname in TRUSTED:
+        # Imported partner records sometimes point at the WRONG state
+        # (Himachal's old card URL is literally named "Kedarnath_Uttarakhand").
+        # Only use a URL when its image filename explicitly names a city
+        # from this tour, or an exact destination name.
+        image_label = urllib.parse.unquote(parsed.path).casefold().replace("_", " ")
+        possible_places = [
+            str(package.destination.name or "").casefold(),
+            *[str(day.stay or "").casefold() for day in package.itinerary.all()],
+            *[str(day.title or "").casefold() for day in package.itinerary.all()],
+        ]
+        exact_places = [place for place in possible_places
+                        if len(place) >= 4 and place not in ("himachal packages",)]
+        if (parsed.scheme == "https" and parsed.hostname in TRUSTED
+                and any(place in image_label for place in exact_places)):
             self.add(fetch_trusted_photo(url), package.title, "destination")
         for item in package.gallery.all():
             self.add(safe_local(item.image), item.caption or package.destination.name, "gallery")
