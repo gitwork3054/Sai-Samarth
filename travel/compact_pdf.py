@@ -100,11 +100,26 @@ class CompactBrochure(Brochure):
             c.setFillColor(colors.HexColor("#40334D"))
             c.rect(0, 0, W, H, fill=1, stroke=0)
         c.drawImage(photo_overlay_image(), 0, 0, width=W, height=H, mask="auto")
-        self.logo_box()
+        # The supplied brochure has the Sai Samarth logo at the top LEFT,
+        # while the state/country label sits in the top RIGHT.
+        c.setFillColor(WHITE)
+        c.roundRect(LEFT, H - 79, 130, 55, 9, fill=1, stroke=0)
+        if self.logo:
+            try:
+                c.drawImage(self.logo, LEFT + 8, H - 73, width=114, height=42,
+                            preserveAspectRatio=True, anchor="c", mask="auto")
+            except Exception:
+                c.setFillColor(INK)
+                c.setFont("TripBold", 11)
+                c.drawString(LEFT + 11, H - 57, "SAI SAMARTH")
+        else:
+            c.setFillColor(INK)
+            c.setFont("TripBold", 11)
+            c.drawString(LEFT + 11, H - 57, "SAI SAMARTH")
         c.setFillColor(ORANGE)
         c.setFont("TripBold", 9)
         place_label = txt(self.p.destination.state_or_country or self.p.destination.name)
-        c.drawString(LEFT, H - 38, place_label[:42].upper())
+        c.drawRightString(RIGHT, H - 38, place_label[:32].upper())
         destination = txt(self.p.destination.name)
         # A regional collection label is not the traveller's actual route.
         title = txt(self.p.title) if destination.lower().endswith("packages") else destination
