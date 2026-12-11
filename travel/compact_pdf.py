@@ -12,7 +12,7 @@ from reportlab.platypus import Paragraph
 from reportlab.pdfbase import pdfmetrics
 
 from .cinematic_pdf import (
-    Brochure, W, LEFT, CARD_W, CARD, ORANGE, WHITE, MUTED, INK, inr, txt,
+    Brochure, W, H, LEFT, RIGHT, CARD_W, CARD, ORANGE, WHITE, MUTED, INK, inr, txt,
     HOME
 )
 
