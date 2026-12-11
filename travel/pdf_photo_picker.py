@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageStat
 
 # Scenic photo titles are a useful first guard, not a substitute for manual
 # review of what is actually visible within an uploaded photograph.
@@ -65,6 +65,8 @@ class TourPhotoPicker:
             with Image.open(path) as img:
                 # Difference hash recognizes many resized/re-encoded copies.
                 grey = ImageOps.exif_transpose(img).convert("L").resize((9, 8))
+                if ImageStat.Stat(grey).stddev[0] < 3:
+                    return None
                 pixels = list(grey.getdata())
             return sum((1 << (y * 8 + x)) for y in range(8) for x in range(8)
                        if pixels[y * 9 + x] > pixels[y * 9 + x + 1])
