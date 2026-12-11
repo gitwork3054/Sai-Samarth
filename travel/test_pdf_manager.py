@@ -255,3 +255,41 @@ class PackagePdfManagerTests(TestCase):
         self.assertEqual(response["Content-Type"], "application/pdf")
         self.assertTrue(response.content.startswith(b"%PDF"))
         self.assertLessEqual(len(re.findall(rb"/Type\\s*/Page\\b", response.content)), 15)
+
+    def test_reviewed_pdf_photo_approval_and_route_matching(self):
+        """No unapproved or wrong-destination photo can enter a brochure."""
+        import io
+        import tempfile
+        from PIL import Image
+        from travel.models import PackagePdfPhoto
+        from travel.pdf_photo_picker import TourPhotoPicker
+
+        self.destination.name = "Jaipur"
+        self.destination.save()
+        self.package.title = "Jaipur Hawa Mahal Getaway"
+        self.package.save()
+
+        def upload(name, color):
+            out = io.BytesIO()
+            Image.new("RGB", (1000, 800), color).save(out, "JPEG")
+            return SimpleUploadedFile(name, out.getvalue(), content_type="image/jpeg")
+
+        with tempfile.TemporaryDirectory() as folder:
+            with override_settings(MEDIA_ROOT=folder):
+                PackagePdfPhoto.objects.create(
+                    package=self.package, image=upload("jaipur-view.jpg", (110, 140, 175)),
+                    depicted_place="Jaipur", photo_credit="Original photo, verified",
+                    approved=True
+                )
+                PackagePdfPhoto.objects.create(
+                    package=self.package, image=upload("unreviewed.jpg", (155, 115, 115)),
+                    depicted_place="Jaipur", photo_credit="Not reviewed", approved=False
+                )
+                PackagePdfPhoto.objects.create(
+                    package=self.package, image=upload("kerala.jpg", (40, 150, 95)),
+                    depicted_place="Kerala", photo_credit="Wrong route", approved=True
+                )
+                picker = TourPhotoPicker(self.package, [])
+                self.assertEqual(len(picker.candidates), 1)
+                self.assertIn("jaipur", picker.select("Jaipur").stem)
+                self.assertIsNone(picker.select("Next page"))
