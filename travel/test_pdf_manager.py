@@ -217,3 +217,27 @@ class PackagePdfManagerTests(TestCase):
                 self.assertIsNotNone(second)
                 self.assertNotEqual(str(first), str(second))
                 self.assertIsNone(picker.select("Another brochure page"))
+
+    def test_picker_rejects_people_photos_by_caption_and_deduplicates_scenery(self):
+        import tempfile
+        from pathlib import Path
+        from PIL import Image
+        from travel.pdf_photo_picker import TourPhotoPicker
+
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            landscape = folder / "mehrangarh_fort.jpg"
+            portrait = folder / "tourist_portrait.jpg"
+            Image.new("RGB", (1100, 700), (72, 112, 190)).save(landscape)
+            Image.new("RGB", (1100, 700), (112, 132, 160)).save(portrait)
+            picker = TourPhotoPicker.__new__(TourPhotoPicker)
+            picker.candidates = []
+            picker.seen = set()
+            picker.seen_visual = []
+            picker.used = set()
+            picker.add(landscape, "Mehrangarh Fort", "sightseeing")
+            picker.add(portrait, "Tourist portrait", "destination")
+            picker.add(landscape, "Mehrangarh Fort", "destination")
+            self.assertEqual(len(picker.candidates), 1)
+            self.assertIsNotNone(picker.select("Mehrangarh Fort"))
+            self.assertIsNone(picker.select("Another page"))
