@@ -456,6 +456,38 @@ class PackageImage(models.Model):
         return self.caption or f"Photo {self.pk}"
 
 
+class PackagePdfPhoto(models.Model):
+    """Manually reviewed scenic image for the *actual* package route.
+
+    Approval is explicit: general gallery photos are never silently treated
+    as verified, and unknown people/wrong-city imagery must not enter PDFs.
+    """
+    package = models.ForeignKey(
+        Package, on_delete=models.CASCADE, related_name="pdf_photos"
+    )
+    image = models.ImageField(upload_to="pdf-reviewed-photos/")
+    depicted_place = models.CharField(
+        max_length=120,
+        help_text="Exact attraction or city on the package route; never just a broad region."
+    )
+    photo_credit = models.CharField(
+        max_length=250,
+        help_text="Photographer and source / permission or license reference."
+    )
+    approved = models.BooleanField(
+        default=False,
+        help_text="Only tick after opening and checking the actual picture: scenic, clear, correct place, no visible people, watermark or text."
+    )
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Reviewed itinerary PDF photo"
+
+    def __str__(self):
+        return self.depicted_place
+
+
 class Hotel(models.Model):
     TIERS = [("standard", "Standard"), ("deluxe", "Deluxe"), ("premium", "Premium")]
     package = models.ForeignKey(Package, on_delete=models.CASCADE, related_name="hotels")
