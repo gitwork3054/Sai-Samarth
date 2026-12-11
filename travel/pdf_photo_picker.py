@@ -139,6 +139,13 @@ class TourPhotoPicker:
         # destination, and their file contents must pass resolution checks.
         self.add(safe_local(package.cover_image), package.title, "gallery")
         self.add(safe_local(package.destination.image), package.destination.name, "destination")
+        # The website may use a remote Wikimedia image instead of an
+        # ImageField. Reuse it only from an explicitly trusted photo host.
+        from .cinematic_pdf import TRUSTED
+        url = str(package.cover_url or "")
+        parsed = urllib.parse.urlparse(url)
+        if parsed.scheme == "https" and parsed.hostname in TRUSTED:
+            self.add(fetch_trusted_photo(url), package.title, "destination")
         for item in package.gallery.all():
             self.add(safe_local(item.image), item.caption or package.destination.name, "gallery")
         curated_attempts = 0
@@ -163,6 +170,18 @@ class TourPhotoPicker:
             if isinstance(step, dict) and step.get("city")
         }
         route_cities.update(str(day.stay or "").strip() for day in package.itinerary.all())
+        # Imported group itineraries often have a broad destination label
+        # (e.g. "Himachal Packages"), while days identify exact cities.
+        # Only accept complete city names explicitly listed in the curated
+        # tourism photo catalogue, never a guessed neighboring destination.
+        known_catalog_cities = {key.partition("|")[0].casefold() for key in SOURCES}
+        day_text = " ".join(str(day.title or "") + " " + str(day.stay or "")
+                            for day in package.itinerary.all()).casefold()
+        for candidate in known_catalog_cities:
+            if len(candidate) >= 4 and re.search(
+                r"(?<![a-z])" + re.escape(candidate) + r"(?![a-z])", day_text
+            ):
+                route_cities.add(candidate)
         known_cities = {place.casefold() for place in route_cities if len(place) > 3}
         if destination:
             known_cities.add(destination.casefold())
