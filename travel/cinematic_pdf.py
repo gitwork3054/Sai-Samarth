@@ -119,6 +119,20 @@ REGION_FALLBACKS = {
 }
 
 
+def approved_photo_matches_route(package, item):
+    """Avoid treating a photograph of one city as any city in its state."""
+    depicted = txt(item.get("depicted_place"))
+    if not depicted:
+        return True
+    route = (package.source_details or {}).get("route") or []
+    places = [txt(package.title), txt(package.destination.name)]
+    places.extend(txt(step.get("city")) for step in route if isinstance(step, dict))
+    places.extend(txt(day.title) + " " + txt(day.stay) for day in package.itinerary.all())
+    text = " ".join(places).casefold()
+    return bool(re.search(r"(?<![a-z])" + re.escape(depicted.casefold()) +
+                          r"(?![a-z])", text))
+
+
 def packaged_destination_photo(package):
     """Select only a reviewed, licensed destination photo belonging to the tour.
 
@@ -169,6 +183,8 @@ def packaged_destination_photo(package):
         seen.add(key.casefold())
         item = photos.get(key)
         if not item or item.get("cover_review_status") != "approved":
+            continue
+        if not approved_photo_matches_route(package, item):
             continue
         source = txt(item.get("source_url"))
         licence = txt(item.get("license"))
@@ -265,6 +281,8 @@ def verified_route_photos(package):
         item = next((value for name, value in catalog.items()
                      if stop.casefold() == name.casefold()), None)
         if not item or item.get("cover_review_status") != "approved":
+            continue
+        if not approved_photo_matches_route(package, item):
             continue
         rel = item.get("file", "")
         if not rel.startswith("static/img/pdf_destinations/"):
