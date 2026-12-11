@@ -23,7 +23,7 @@ NON_SCENIC = re.compile(
     r"\b(?:people|person|persons|portrait|selfie|selfies|wedding|couple|family|"
     r"tourists?|crowds?|models?|models?hoot|fashion|performers?|dancers?|"
     r"men|women|woman|children|child|boys?|girls?|faces?|headshots?|"
-    r"rallies|protests?|groups?|ceremony|ceremonies|procession)\b", re.I
+    r"rallies|protests?|groups?|ceremony|ceremonies|procession|"\n    r"festival|carnival|kathakali|theyyam|performances?|dances?|onam|"\n    r"costumes?|parade|spectators?|devotees?|boat races?)\b", re.I
 )
 SCENIC = re.compile(
     r"\b(?:fort|palace|mahal|temple|mandir|mosque|church|monument|"
