@@ -154,11 +154,10 @@ def packaged_destination_photo(package):
     else:
         named = [dest_name] if dest_name and dest_name.casefold() in title else []
         suggested = route_named_in_title + named + [dest_name] + stays + stops + [state_name]
-    if destination.region == "domestic":
-        for label in (dest_name, state_name):
-            place = REGION_FALLBACKS.get(label)
-            if place:
-                suggested.append(place)
+    # Do not substitute the best-known city of a state for a route that
+    # never visits it. E.g. Jodhpur is not a Jaipur brochure and Munnar is
+    # not a generic Kochi tour. Only explicitly named destinations/stops are
+    # eligible for the PDF cover.
 
     seen = set()
     base = Path(settings.BASE_DIR).resolve()
