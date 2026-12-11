@@ -52,8 +52,15 @@ class ReviewedPdfPhotoInline(admin.TabularInline):
     model = m.PackagePdfPhoto
     extra = 1
     classes = ["collapse"]
-    fields = ("image", "depicted_place", "photo_credit", "approved", "order")
+    readonly_fields = ("preview",)
+    fields = ("preview", "image", "depicted_place", "photo_credit", "approved", "order")
     verbose_name_plural = "Approved scenic photos for the generated PDF — upload one UNIQUE real place photo per PDF page"
+
+    @admin.display(description="Look at the actual photograph before approving")
+    def preview(self, obj):
+        if not obj or not obj.image:
+            return "Upload photo"
+        return format_html('<a href="{}" target="_blank" rel="noopener"><img src="{}" style="height:80px;width:125px;object-fit:cover"></a>', obj.image.url, obj.image.url)
 
 
 class HotelInline(admin.StackedInline):
@@ -172,6 +179,27 @@ class PackageAdmin(admin.ModelAdmin):
     @admin.action(description="Hide from website")
     def deactivate(self, request, queryset):
         queryset.update(is_active=False)
+
+
+@admin.register(m.PackagePdfPhoto)
+class PackagePdfPhotoAdmin(admin.ModelAdmin):
+    list_display = ("thumbnail", "package", "depicted_place", "approved", "order")
+    list_editable = ("approved", "order")
+    list_filter = ("approved", "package__destination__region", "package__destination")
+    search_fields = ("package__title", "depicted_place", "photo_credit")
+    list_select_related = ("package",)
+    readonly_fields = ("thumbnail",)
+    fields = ("package", "image", "thumbnail", "depicted_place", "photo_credit", "approved", "order")
+
+    @admin.display(description="Visual approval preview")
+    def thumbnail(self, obj):
+        if not obj or not obj.image:
+            return "No image"
+        return format_html(
+            '<a href="{}" target="_blank" rel="noopener">'
+            '<img src="{}" style="width:130px;height:84px;object-fit:cover;border-radius:6px"></a>',
+            obj.image.url, obj.image.url
+        )
 
 
 @admin.register(m.Hotel)
