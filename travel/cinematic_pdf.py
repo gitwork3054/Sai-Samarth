@@ -248,6 +248,20 @@ def verified_route_photos(package):
             stops.append(txt(row["city"]))
     stops.extend(txt(day.stay) for day in package.itinerary.all() if day.stay)
     stops.append(txt(package.destination.name))
+
+    # Many imported group packages have no stored overnight city and use a
+    # broad region as their Destination. Recognise ONLY exact approved place
+    # names explicitly named in the tour title or its day headings. This
+    # recovers genuine Port Blair, Ayodhya, Mussoorie, Mysore, etc. photographs
+    # without guessing a nearby attraction or borrowing an unrelated region.
+    tour_text = " ".join([txt(package.title)] + [
+        txt(day.title) for day in package.itinerary.all()
+    ]).casefold()
+    for city in catalog:
+        if len(city) < 4:
+            continue
+        if re.search(r"(?<![a-z])" + re.escape(city.casefold()) + r"(?![a-z])", tour_text):
+            stops.append(city)
     for stop in stops:
         item = next((value for name, value in catalog.items()
                      if stop.casefold() == name.casefold()), None)
