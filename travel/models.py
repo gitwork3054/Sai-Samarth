@@ -160,6 +160,10 @@ class Package(models.Model):
         upload_to="pdf-covers/", blank=True,
         help_text="Optional dedicated itinerary PDF cover photo. Does not change the website card image."
     )
+    pdf_cover_verified = models.BooleanField(
+        default=False,
+        help_text="Approve only after opening the exact cover photo: accurate tour place, attractive real scenery, absolutely no visible people or watermarks."
+    )
     custom_itinerary_pdf = models.FileField(
         upload_to="itinerary-pdfs/", blank=True,
         help_text="Optional fixed PDF file. Only used publicly if 'Use uploaded PDF' is enabled."
