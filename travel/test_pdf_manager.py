@@ -293,3 +293,26 @@ class PackagePdfManagerTests(TestCase):
                 self.assertEqual(len(picker.candidates), 1)
                 self.assertIn("jaipur", picker.select("Jaipur").stem)
                 self.assertIsNone(picker.select("Next page"))
+
+    def test_manual_pdf_cover_requires_visual_approval(self):
+        """Manual PDF covers do not bypass the no-people and exact-place review."""
+        import io
+        import tempfile
+        from PIL import Image
+        from travel.cinematic_pdf import matched_photo
+
+        out = io.BytesIO()
+        Image.new("RGB", (1100, 900), (120, 155, 175)).save(out, "JPEG")
+        with tempfile.TemporaryDirectory() as folder:
+            with override_settings(MEDIA_ROOT=folder):
+                self.package.pdf_cover_image = SimpleUploadedFile(
+                    "cover.jpg", out.getvalue(), content_type="image/jpeg"
+                )
+                self.package.pdf_cover_verified = False
+                self.package.save()
+                cover, _ = matched_photo(self.package)
+                self.assertIsNone(cover)
+                self.package.pdf_cover_verified = True
+                self.package.save()
+                cover, _ = matched_photo(self.package)
+                self.assertIsNotNone(cover)
