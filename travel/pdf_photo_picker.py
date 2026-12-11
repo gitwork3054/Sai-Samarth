@@ -220,19 +220,11 @@ class TourPhotoPicker:
                 self.add(item, landmark, "sightseeing")
                 self.credits.append(landmark + ": " + photo_page)
 
-        # When a destination still lacks enough photos, find strictly named
-        # location photos on Wikimedia Commons rather than repeating a picture.
-        # The search is only for a real, curated destination/city, never for
-        # an unverified title fragment or an unrelated regional substitute.
-        if known_cities and len(self.candidates) < 15:
-            # Search the actual destination, even if it has no pre-curated
-            # record. Route cities are only accepted when specifically named
-            # by this tour, not guessed from broad regions.
-            preferred = str(package.destination.name or "").strip().casefold()
-            query_cities = ([preferred] if preferred and len(preferred) >= 4 else [])
-            query_cities.extend(city for city in sorted(known_cities)
-                                if city != preferred and len(city) >= 4)
-            self._add_commons_location_photos(query_cities, deadline_seconds=10)
+        # Do not search arbitrary Commons files during customer PDF requests.
+        # Filename/metadata matching cannot reliably distinguish a Kerala
+        # landscape from a festival portrait or an unremarkable facade. Only
+        # previously curated and package-owned photos are eligible here. An
+        # absent image is preferable to a misleading people-focused image.
         for hotel in package.hotels.filter(include_in_pdf=True):
             self.add(safe_local(hotel.image), hotel.name, "hotel")
         # The cover image is already shown once. Never repeat it on the pages.
