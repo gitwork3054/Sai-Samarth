@@ -12,6 +12,7 @@ import time
 import tempfile
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from PIL import Image, ImageOps, ImageStat
@@ -194,7 +195,7 @@ class TourPhotoPicker:
             query_cities = ([preferred] if preferred and len(preferred) >= 4 else [])
             query_cities.extend(city for city in sorted(known_cities)
                                 if city != preferred and len(city) >= 4)
-            self._add_commons_location_photos(query_cities, deadline_seconds=12)
+            self._add_commons_location_photos(query_cities, deadline_seconds=16)
         for hotel in package.hotels.filter(include_in_pdf=True):
             self.add(safe_local(hotel.image), hotel.name, "hotel")
         # The cover image is already shown once. Never repeat it on the pages.
@@ -205,88 +206,117 @@ class TourPhotoPicker:
             if sig:
                 self.used.add(sig)
 
-    def _add_commons_location_photos(self, cities, deadline_seconds=8):
-        """Use only files whose *filenames* explicitly name a real tour city.
+    def _add_commons_location_photos(self, cities, deadline_seconds=16):
+        """Collect a sufficiently large set of verified, unique local scenery.
 
-        Image license, host, format, min resolution, and uniqueness are checked.
-        A failure leaves a clean brand-color panel rather than misleading art.
+        Wikimedia file search returns metadata in one request. Download promising
+        scenic matches concurrently rather than serially: the old sequential
+        2s API + 4s photo requests often exhausted the entire 12s budget
+        after just two or three photos. Destination and license are checked
+        *before* any photo is downloaded.
         """
         if not cities:
             return
         end_at = time.monotonic() + deadline_seconds
-        for city in cities[:2]:
-            if time.monotonic() >= end_at:
+        target = 17  # cover plus at most 14 non-cover PDF pages
+        for city in cities[:3]:
+            if time.monotonic() >= end_at or len(self.candidates) >= target:
                 break
-            # Commons' full-text title search (namespace File). Never use a
-            # broad state name or city name inferred from a travel theme.
-            params = urllib.parse.urlencode({
-                "action": "query", "format": "json", "generator": "search",
-                "gsrsearch": f'intitle:"{city}"',
-                "gsrnamespace": "6", "gsrlimit": "50",
-                "prop": "imageinfo", "iiprop": "url|size|extmetadata",
-                "iiurlwidth": "1600",
-            })
-            req = urllib.request.Request(
-                "https://commons.wikimedia.org/w/api.php?" + params,
-                headers={"User-Agent": "SaiSamarthHolidays-PDF/1.0 (destination-only image selection)"}
-            )
-            try:
-                with urllib.request.urlopen(req, timeout=2) as response:
-                    items = json.load(response).get("query", {}).get("pages", {}).values()
-            except (OSError, ValueError, TimeoutError):
+            city = str(city).strip()
+            if len(city) < 4:
                 continue
             pattern = re.compile(r"(?<![A-Za-z])" + re.escape(city) + r"(?![A-Za-z])", re.I)
-            def scenic_rank(entry):
-                title = str(entry.get("title", "")).lower()
-                bad = ("map", "logo", "poster", "signboard", "stamp", "advert", "coat of arms",
-                       "flag", "diagram", "ticket", "portrait", "document", "brochure")
-                nice = ("fort", "palace", "lake", "beach", "temple", "waterfall",
-                        "market", "street", "garden", "landscape", "sunset", "river")
-                return (-sum(t in title for t in nice) + 8 * sum(t in title for t in bad),
-                        title)
-            for entry in sorted(items, key=scenic_rank):
-                if time.monotonic() >= end_at or len(self.candidates) >= 18:
+            # Search city and scenery, not people. Searches are merged and
+            # de-duplicated by title, then capped to prevent slow downloads.
+            search_terms = (
+                f'intitle:"{city}" (fort OR palace OR landscape OR lake OR temple)',
+                f'intitle:"{city}" (view OR street OR architecture OR sunset OR mountain)',
+                f'intitle:"{city}"',
+            )
+            choices = {}
+            for term in search_terms:
+                if time.monotonic() >= end_at:
                     break
-                title = entry.get("title", "")
-                if not pattern.search(title):
+                params = urllib.parse.urlencode({
+                    "action": "query", "format": "json", "generator": "search",
+                    "gsrsearch": term, "gsrnamespace": "6", "gsrlimit": "50",
+                    "prop": "imageinfo", "iiprop": "url|size|extmetadata",
+                    "iiurlwidth": "1600",
+                })
+                req = urllib.request.Request(
+                    "https://commons.wikimedia.org/w/api.php?" + params,
+                    headers={"User-Agent": "SaiSamarthHolidays-PDF/1.0 (scenic destination photos)"}
+                )
+                try:
+                    with urllib.request.urlopen(req, timeout=4) as response:
+                        pages = json.load(response).get("query", {}).get("pages", {})
+                except (OSError, ValueError, TimeoutError):
                     continue
-                if (NON_SCENIC.search(title) or not SCENIC.search(title)
-                    or any(word in title.lower() for word in (
+                for entry in pages.values():
+                    title = str(entry.get("title", ""))
+                    if not pattern.search(title) or NON_SCENIC.search(title):
+                        continue
+                    if not SCENIC.search(title) or not title.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+                        continue
+                    if any(word in title.lower() for word in (
                         "map", "logo", "poster", "signboard", "stamp", "advert",
                         "flag", "diagram", "ticket", "document", "brochure"
-                    ))):
-                    continue
-                if not title.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
-                    continue
-                info = (entry.get("imageinfo") or [{}])[0]
-                if min(info.get("width", 0), info.get("height", 0)) < 800:
-                    continue
-                # Wikimedia metadata may identify people-heavy photos whose
-                # filenames only mention the place. Reject such descriptions.
-                metadata = info.get("extmetadata", {})
-                caption = re.sub(r"<[^>]+>", " ",
-                    metadata.get("ImageDescription", {}).get("value", ""))[:500]
-                if NON_SCENIC.search(caption):
-                    continue
-                license_label = re.sub(
-                    r"<[^>]*>", "",
-                    info.get("extmetadata", {}).get("LicenseShortName", {}).get("value", "")
-                ).strip().lower()
-                if not license_label.startswith(("cc by", "cc0", "public domain")):
-                    continue
-                url = info.get("thumburl") or info.get("url")
-                if not url or urllib.parse.urlparse(url).hostname != "upload.wikimedia.org":
-                    continue
-                photo = fetch_trusted_photo(url)
-                if photo:
-                    label = title.removeprefix("File:").rsplit(".", 1)[0].replace("_", " ")
-                    n_before = len(self.candidates)
-                    self.add(photo, label, "destination")
-                    if len(self.candidates) > n_before:
-                        self.credits.append(
-                            f"{label}: Wikimedia Commons ({license_label}) - "
-                            f"https://commons.wikimedia.org/wiki/{urllib.parse.quote(title.replace(' ', '_'))}"
-                        )
+                    )):
+                        continue
+                    info = (entry.get("imageinfo") or [{}])[0]
+                    if min(info.get("width", 0), info.get("height", 0)) < 800:
+                        continue
+                    metadata = info.get("extmetadata", {})
+                    caption = re.sub(r"<[^>]+>", " ",
+                        metadata.get("ImageDescription", {}).get("value", ""))[:500]
+                    if NON_SCENIC.search(caption):
+                        continue
+                    license_label = re.sub(r"<[^>]*>", "",
+                        metadata.get("LicenseShortName", {}).get("value", "")
+                    ).strip().lower()
+                    if not license_label.startswith(("cc by", "cc0", "public domain")):
+                        continue
+                    url = info.get("thumburl") or info.get("url")
+                    if not url or urllib.parse.urlparse(url).hostname != "upload.wikimedia.org":
+                        continue
+                    choices[title] = (url, license_label)
+
+            def priority(item):
+                title = item[0].lower()
+                keywords = ("fort", "palace", "lake", "waterfall", "mountain",
+                            "sunset", "architecture", "heritage", "river",
+                            "garden", "temple", "cityscape", "landscape")
+                return (-sum(keyword in title for keyword in keywords), title)
+
+            # Network I/O runs concurrently, while image dedupe and credit
+            # bookkeeping stay in this thread. Missing/slow remote sources
+            # must never turn an itinerary PDF into a server error.
+            remaining = max(0, target - len(self.candidates))
+            selected = sorted(choices.items(), key=priority)[:min(22, remaining + 8)]
+            if not selected:
+                continue
+            try:
+                with ThreadPoolExecutor(max_workers=6) as pool:
+                    futures = {pool.submit(fetch_trusted_photo, url): (title, license_label)
+                               for title, (url, license_label) in selected}
+                    for task in as_completed(futures):
+                        try:
+                            photo = task.result()
+                        except Exception:
+                            continue
+                        if not photo or len(self.candidates) >= target:
+                            continue
+                        title, license_label = futures[task]
+                        label = title.removeprefix("File:").rsplit(".", 1)[0].replace("_", " ")
+                        before = len(self.candidates)
+                        self.add(photo, label, "destination")
+                        if len(self.candidates) > before:
+                            self.credits.append(
+                                f"{label}: Wikimedia Commons ({license_label}) - "
+                                f"https://commons.wikimedia.org/wiki/{urllib.parse.quote(title.replace(' ', '_'))}"
+                            )
+            except (OSError, RuntimeError):
+                continue
 
     @property
     def unused_destination_count(self):
