@@ -14,7 +14,24 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageOps
+
+# Scenic photo titles are a useful first guard, not a substitute for manual
+# review of what is actually visible within an uploaded photograph.
+NON_SCENIC = re.compile(
+    r"\b(?:people|person|persons|portrait|selfie|selfies|wedding|couple|family|"
+    r"tourists?|crowds?|models?|models?hoot|fashion|performers?|dancers?|"
+    r"men|women|woman|children|child|boys?|girls?|faces?|headshots?|"
+    r"rallies|protests?|groups?|ceremony|ceremonies|procession)\b", re.I
+)
+SCENIC = re.compile(
+    r"\b(?:fort|palace|mahal|temple|mandir|mosque|church|monument|"
+    r"lake|river|beach|coast|waterfall|falls|mountain|hill|valley|"
+    r"landscape|sunset|sunrise|architecture|skyline|garden|bridge|"
+    r"street|bazaar|market|desert|dunes|forest|heritage|view|"
+    r"panorama|scenic|aerial|cityscape|nightscape|gardens?|"
+    r"haveli|cenotaph|mausoleum|thada|clock tower)\b", re.I
+)
 
 from .cinematic_pdf import safe_local, fetch_trusted_photo
 from .curated_photos import SOURCES
@@ -25,6 +42,7 @@ class TourPhotoPicker:
         self.package = package
         self.candidates = []
         self.seen = set()
+        self.seen_visual = []
         self.used = set()
         self.credits = []
         self._load(package, approved_route_photos)
@@ -41,14 +59,34 @@ class TourPhotoPicker:
         except (OSError, ValueError):
             return None
 
+    @staticmethod
+    def _visual_signature(path):
+        try:
+            with Image.open(path) as img:
+                # Difference hash recognizes many resized/re-encoded copies.
+                grey = ImageOps.exif_transpose(img).convert("L").resize((9, 8))
+                pixels = list(grey.getdata())
+            return sum((1 << (y * 8 + x)) for y in range(8) for x in range(8)
+                       if pixels[y * 9 + x] > pixels[y * 9 + x + 1])
+        except (OSError, ValueError):
+            return None
+
     def add(self, path, label, kind="destination"):
         if not path:
             return
         path = Path(path)
+        if NON_SCENIC.search(str(label or "")) or NON_SCENIC.search(path.stem):
+            return
         sig = self._fingerprint(path)
         if not sig or sig in self.seen:
             return
+        visual = self._visual_signature(path)
+        if visual is not None and any((visual ^ seen).bit_count() <= 4
+                                      for seen in self.seen_visual):
+            return
         self.seen.add(sig)
+        if visual is not None:
+            self.seen_visual.append(visual)
         self.candidates.append(dict(path=path, label=str(label or ""), kind=kind, sig=sig))
 
     @staticmethod
@@ -61,7 +99,7 @@ class TourPhotoPicker:
         if not page_url or not page_url.startswith("https://commons.wikimedia.org/wiki/"):
             return None
         filename = urllib.parse.unquote(urllib.parse.urlparse(page_url).path).split("/")[-1]
-        if not filename.startswith("File:"):
+        if not filename.startswith("File:") or NON_SCENIC.search(filename):
             return None
         cache = Path(tempfile.gettempdir()) / "sai-samarth-curated-pdf"
         cache.mkdir(parents=True, exist_ok=True)
@@ -210,15 +248,23 @@ class TourPhotoPicker:
                 title = entry.get("title", "")
                 if not pattern.search(title):
                     continue
-                if any(word in title.lower() for word in (
-                    "map", "logo", "poster", "signboard", "stamp", "advert",
-                    "flag", "diagram", "ticket", "document", "brochure"
-                )):
+                if (NON_SCENIC.search(title) or not SCENIC.search(title)
+                    or any(word in title.lower() for word in (
+                        "map", "logo", "poster", "signboard", "stamp", "advert",
+                        "flag", "diagram", "ticket", "document", "brochure"
+                    ))):
                     continue
                 if not title.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
                     continue
                 info = (entry.get("imageinfo") or [{}])[0]
                 if min(info.get("width", 0), info.get("height", 0)) < 800:
+                    continue
+                # Wikimedia metadata may identify people-heavy photos whose
+                # filenames only mention the place. Reject such descriptions.
+                metadata = info.get("extmetadata", {})
+                caption = re.sub(r"<[^>]+>", " ",
+                    metadata.get("ImageDescription", {}).get("value", ""))[:500]
+                if NON_SCENIC.search(caption):
                     continue
                 license_label = re.sub(
                     r"<[^>]*>", "",
