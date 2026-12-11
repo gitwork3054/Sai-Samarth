@@ -316,3 +316,48 @@ class PackagePdfManagerTests(TestCase):
                 self.package.save()
                 cover, _ = matched_photo(self.package)
                 self.assertIsNotNone(cover)
+
+    def test_every_page_has_a_different_photo_when_nine_are_approved(self):
+        """A fully curated 9-page tour uses nine different route photos."""
+        import io
+        import tempfile
+        from PIL import Image
+        from travel.models import PackagePdfPhoto, SiteSettings
+        from travel.compact_pdf import CompactBrochure
+        from travel.pdf_photo_picker import TourPhotoPicker
+
+        self.destination.name = "Jaipur"
+        self.destination.save()
+        self.package.title = "Jaipur Scenic Holiday"
+        self.package.save()
+
+        with tempfile.TemporaryDirectory() as folder:
+            with override_settings(MEDIA_ROOT=folder):
+                for i in range(9):
+                    out = io.BytesIO()
+                    Image.new("RGB", (1050, 750), (50 + i * 13, 30 + i * 17, 90)).save(out, "JPEG")
+                    PackagePdfPhoto.objects.create(
+                        package=self.package,
+                        image=SimpleUploadedFile("scenic_%02d.jpg" % i, out.getvalue(), content_type="image/jpeg"),
+                        depicted_place="Jaipur",
+                        photo_credit="Reviewed and permitted",
+                        approved=True,
+                        order=i,
+                    )
+                picked = TourPhotoPicker(self.package, [])
+                self.assertEqual(len(picked.candidates), 9)
+                observed = []
+                original = CompactBrochure.scenic_footer
+
+                def capture(brochure):
+                    observed.append(str(brochure._page_photo))
+                    return original(brochure)
+
+                with patch.object(CompactBrochure, "scenic_footer", capture):
+                    brochure = CompactBrochure(self.package, SiteSettings.get())
+                    result = brochure.render()
+                used = [str(brochure.photo)] + observed
+                self.assertTrue(result.startswith(b"%PDF"))
+                self.assertEqual(len(used), 9)
+                self.assertEqual(len(set(used)), 9)
+                self.assertNotIn("None", used)
