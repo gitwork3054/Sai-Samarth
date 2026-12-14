@@ -1499,7 +1499,7 @@ body.home-static-bg .hero::before{
 /* Permanent approved corporate hero image — airport lounge at sunset.
    Derived from the exact user-selected image; compressed for site delivery. */
 .corp-hero-v3::before{
-  background-image:url("/static/img/corporate-sunset-hero.webp");
+  background-image:url("../img/corporate-airport-traveller.webp");
   background-size:cover;
   background-position:center center;
 }
