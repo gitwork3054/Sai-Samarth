@@ -124,6 +124,8 @@
   </div>
 </section>
 
+{% if page.object_list %}<section class="corp-section wrap"><div class="corp-section-head"><div><span class="corp-kicker">CURATED FOR YOUR TEAM</span><h2>Corporate tour packages</h2></div></div><div class="grid auto-rail">{% for p in page.object_list %}{% include "travel/_card.html" %}{% endfor %}</div></section>{% endif %}
+
 <section class="corp-section wrap" id="our-approach">
   <div class="corp-section-head"><div><span class="corp-kicker">03 / HOW WE WORK</span><h2>Simple by design.</h2></div><p>One team to coordinate the details.</p></div>
   <div class="corp-process">
@@ -164,5 +166,5 @@
 </section>
 
 <section class="corp-closing"><div class="wrap corp-closing-inner"><div><span class="corp-kicker">LET'S PLAN YOUR NEXT BUSINESS JOURNEY</span><h2>Let’s plan your next trip.</h2><p>Corporate enquiries: <a href="tel:+919510788801">+91 95107 88801</a> · <a href="mailto:info@saisamarthholidays.in">info@saisamarthholidays.in</a></p></div><a class="btn btn-sun" href="{% url 'contact' %}">Get in touch ↗</a></div></section>
-{% if page.object_list %}<section class="corp-section wrap"><div class="corp-section-head"><div><span class="corp-kicker">CURATED FOR YOUR TEAM</span><h2>Corporate tour packages</h2></div></div><div class="grid auto-rail">{% for p in page.object_list %}{% include "travel/_card.html" %}{% endfor %}</div></section>{% endif %}
+
 {% endblock %}
