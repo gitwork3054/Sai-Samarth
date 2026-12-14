@@ -1499,7 +1499,7 @@ body.home-static-bg .hero::before{
 /* Permanent approved corporate hero image — airport lounge at sunset.
    Derived from the exact user-selected image; compressed for site delivery. */
 .corp-hero-v3::before{
-  background-image:url("../img/corporate-airport-traveller.webp");
+  background-image:url("../img/corporate-airport-wide.jpg");
   background-size:cover;
   background-position:center center;
 }
@@ -1510,3 +1510,8 @@ body.home-static-bg .hero::before{
   .corp-hero-v3::before{background-position:62% center}
   .corp-hero-v3::after{background:linear-gradient(90deg,rgba(4,33,43,.56) 0%,rgba(4,33,43,.36) 75%,rgba(4,33,43,.15))}
 }
+
+/* Wide corporate hero: preserve image proportions and keep subject in view. */
+.corp-hero-v3::before{background-size:cover;background-position:right center;}
+.corp-hero-v3::after{background:linear-gradient(90deg,rgba(4,24,35,.76),rgba(4,24,35,.45) 42%,rgba(4,24,35,.04) 78%);}
+@media(max-width:700px){.corp-hero-v3::before{background-position:80% center;}.corp-hero-v3::after{background:linear-gradient(90deg,rgba(4,24,35,.75),rgba(4,24,35,.35));}}
