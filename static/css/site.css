@@ -1515,3 +1515,11 @@ body.home-static-bg .hero::before{
 .corp-hero-v3::before{background-size:cover;background-position:right center;}
 .corp-hero-v3::after{background:linear-gradient(90deg,rgba(4,24,35,.76),rgba(4,24,35,.45) 42%,rgba(4,24,35,.04) 78%);}
 @media(max-width:700px){.corp-hero-v3::before{background-position:80% center;}.corp-hero-v3::after{background:linear-gradient(90deg,rgba(4,24,35,.75),rgba(4,24,35,.35));}}
+
+/* Save controls and confirmation feedback. */
+.card .heart{z-index:3;touch-action:manipulation}
+[data-save][aria-busy="true"]{cursor:wait;opacity:.72}
+#save-notice{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:150;padding:12px 20px;border-radius:12px;background:#18343a;color:#fff;font:600 .88rem var(--body);box-shadow:0 8px 26px #102c3040;max-width:calc(100% - 36px);text-align:center;pointer-events:none}
+#save-notice[hidden]{display:none}
+#save-notice.save-error{background:#813d36}
+@media(max-width:650px){#save-notice{bottom:100px}}

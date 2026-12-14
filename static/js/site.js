@@ -5,6 +5,73 @@
   var inr = function (n) { return "₹" + Math.round(n).toLocaleString("en-IN"); };
   var cookie = function (n) { var m = document.cookie.match("(^|;)\\s*" + n + "=([^;]+)"); return m ? decodeURIComponent(m[2]) : ""; };
 
+
+  // Saved-trip controls must initialize independently of optional page widgets.
+  var pendingSaves = new Set();
+  var saveNoticeTimer;
+  function saveNotice(message, failed) {
+    var notice = document.getElementById("save-notice");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "save-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      document.body.appendChild(notice);
+    }
+    notice.classList.toggle("save-error", !!failed);
+    notice.hidden = false;
+    notice.textContent = message;
+    clearTimeout(saveNoticeTimer);
+    saveNoticeTimer = setTimeout(function () { notice.hidden = true; }, 3200);
+  }
+  function saveButtons(url) {
+    return $$("[data-save]").filter(function (button) { return button.dataset.save === url; });
+  }
+  function saveBusy(url, busy) {
+    saveButtons(url).forEach(function (button) {
+      button.disabled = busy;
+      if (busy) button.setAttribute("aria-busy", "true");
+      else button.removeAttribute("aria-busy");
+    });
+  }
+  function goToLogin() {
+    location.href = document.body.dataset.login + "?next=" + encodeURIComponent(location.pathname + location.search);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-save]");
+    if (!b) return;
+    e.preventDefault();
+    var url = b.dataset.save;
+    if (!url || pendingSaves.has(url)) return;
+    if (document.body.dataset.auth !== "1") { goToLogin(); return; }
+    var tokenInput = $('input[name="csrfmiddlewaretoken"]');
+    var csrf = cookie("csrftoken") || (tokenInput && tokenInput.value);
+    if (!csrf) { saveNotice("Please refresh the page and try again.", true); return; }
+    pendingSaves.add(url);
+    saveBusy(url, true);
+    fetch(url, { method: "POST", headers: { "X-CSRFToken": csrf, "Accept": "application/json" }, credentials: "same-origin" })
+      .then(function (r) {
+        if (r.status === 401) { goToLogin(); return null; }
+        if (!r.ok) throw new Error("Save request failed: " + r.status);
+        return r.json();
+      })
+      .then(function (d) {
+        if (!d) return;
+        if (d.login) { goToLogin(); return; }
+        if (typeof d.saved !== "boolean") throw new Error("Unexpected save response");
+        saveButtons(url).forEach(function (x) {
+          x.classList.toggle("on", d.saved);
+          x.setAttribute("aria-pressed", String(d.saved));
+        });
+        saveNotice(d.saved ? "Trip saved to My Trips." : "Trip removed from My Trips.", false);
+      })
+      .catch(function () { saveNotice("Could not update saved trips. Please refresh and try again.", true); })
+      .finally(function () {
+        pendingSaves.delete(url);
+        saveBusy(url, false);
+      });
+  });
+
   // Reveal content as it enters the viewport; keep every section visible if
   // IntersectionObserver is unavailable or reduced motion is requested.
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -74,7 +141,7 @@
   // International country directory search
   var intlSearch = $("#international-country-search");
   if (intlSearch) {
-    var intlCards = $("[data-country-card]");
+    var intlCards = $$("[data-country-card]");
     var intlEmpty = $("#international-search-empty");
     intlSearch.addEventListener("input", function () {
       var q = intlSearch.value.toLocaleLowerCase().trim();
@@ -102,7 +169,7 @@
   var heroRegion = $("#hero-region");
   var heroDestination = $("#hero-destination");
   if (heroRegion && heroDestination) {
-    var heroOptions = $("option[data-region]", heroDestination);
+    var heroOptions = $$("option[data-region]", heroDestination);
 
     function filterHeroDestinations() {
       var region = heroRegion.value;
@@ -138,23 +205,6 @@
   });
   var ff = $("#filter-form");
   if (ff) $$("select", ff).forEach(function (s) { s.addEventListener("change", function () { ff.submit(); }); });
-
-  // save / like packages
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-save]"); if (!b) return;
-    e.preventDefault();
-    if (document.body.dataset.auth !== "1") {
-      location.href = document.body.dataset.login + "?next=" + encodeURIComponent(location.pathname + location.search); return;
-    }
-    fetch(b.dataset.save, { method: "POST", headers: { "X-CSRFToken": cookie("csrftoken") }, credentials: "same-origin" })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (d.login) { location.href = document.body.dataset.login; return; }
-        $$('[data-save="' + b.dataset.save + '"]').forEach(function (x) {
-          x.classList.toggle("on", d.saved); x.setAttribute("aria-pressed", d.saved);
-        });
-      });
-  });
 
   // gallery
   var gal = $("[data-gal]");
