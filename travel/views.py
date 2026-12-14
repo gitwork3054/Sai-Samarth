@@ -30,6 +30,7 @@ PRESETS = {
     "international": ("International tour packages", {"region": "international"}),
     "group": ("Group tours", {"tour_type": "group"}),
     "corporate": ("Corporate tours", {"tour_type": "corporate"}),
+    "corporate_catalogue": ("Corporate tour packages", {"tour_type": "corporate"}),
     "offers": ("Offers & discounts", {"offers": "1"}),
     "events": ("Events & festival tours", {"events": "1"}),
 }
@@ -214,14 +215,19 @@ def package_list(request, preset=None):
             return render(request, "travel/international_countries.html", {"countries":countries,"group_only":preset=="group","title":title})
     if preset == "group":
         params["tour_type"] = "group"
+    if preset in ("corporate", "corporate_catalogue"):
+        params["tour_type"] = "corporate"
     qs = _filter(ACTIVE, params)
+    destination_filter = Q(packages__is_active=True)
+    if preset == "corporate_catalogue":
+        destination_filter &= Q(packages__tour_type="corporate")
     page = Paginator(qs, 12).get_page(request.GET.get("page"))
     keep = request.GET.copy()
     keep.pop("page", None)
     ctx = {
         "corporate_services": m.CorporateService.objects.filter(is_active=True) if preset == "corporate" else [], "selected_state": selected_state, "selected_country": selected_country, "page": page, "count": page.paginator.count, "title": title, "preset": preset, "params": params,
         "themes": m.Theme.objects.all(), "audiences": m.Audience.objects.all(),
-        "destinations": m.Destination.objects.annotate(n=Count("packages", filter=Q(packages__is_active=True))).filter(n__gt=0),
+        "destinations": m.Destination.objects.annotate(n=Count("packages", filter=destination_filter)).filter(n__gt=0),
         "durations": DURATIONS.keys(), "budgets": BUDGET_LABELS.items(), "qs_keep": keep.urlencode(),
         "active_filters": any(request.GET.get(k) for k in ("q", "destination", "theme", "audience", "duration", "budget", "region", "state", "country", "tour_type", "offers", "events")),
     }

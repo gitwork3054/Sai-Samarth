@@ -18,6 +18,7 @@ urlpatterns = [
     path("international/", views.package_list, {"preset": "international"}, name="international"),
     path("group-tours/", views.package_list, {"preset": "group"}, name="group_tours"),
     path("corporate-tours/", views.package_list, {"preset": "corporate"}, name="corporate_tours"),
+    path("corporate-tours/packages/", views.package_list, {"preset": "corporate_catalogue"}, name="corporate_packages"),
     path("offers/", views.package_list, {"preset": "offers"}, name="offers"),
     path("events/", views.package_list, {"preset": "events"}, name="events"),
     path("photo-credits/", views.photo_credits, name="photo_credits"),

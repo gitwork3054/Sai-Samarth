@@ -124,7 +124,7 @@
   </div>
 </section>
 
-{% if page.object_list %}<section class="corp-section wrap"><div class="corp-section-head"><div><span class="corp-kicker">CURATED FOR YOUR TEAM</span><h2>Corporate tour packages</h2></div></div><div class="grid auto-rail">{% for p in page.object_list %}{% include "travel/_card.html" %}{% endfor %}</div></section>{% endif %}
+{% if page.object_list %}<section class="corp-section wrap"><div class="corp-section-head"><div><span class="corp-kicker">CURATED FOR YOUR TEAM</span><h2>Corporate tour packages</h2></div><a class="btn btn-ghost" style="margin-top:12px;white-space:normal" href="{% url 'corporate_packages' %}">Explore all corporate packages ({{ count }}) <span aria-hidden="true">↗</span></a></div><div class="grid auto-rail">{% for p in page.object_list %}{% include "travel/_card.html" %}{% endfor %}</div></section>{% endif %}
 
 <section class="corp-section wrap" id="our-approach">
   <div class="corp-section-head"><div><span class="corp-kicker">03 / HOW WE WORK</span><h2>Simple by design.</h2></div><p>One team to coordinate the details.</p></div>
