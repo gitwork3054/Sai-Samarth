@@ -72,6 +72,21 @@ class CompactBrochure(Brochure):
             fontSize=10.8, leading=13.5, textColor=ORANGE
         )
 
+    def photo_credit(self, photo, y):
+        """Keep the source on the individual page, even if closing text is condensed."""
+        import re
+        credit = self.photo_picker.credit_by_path.get(str(photo), "")
+        if not credit:
+            return
+        url = re.search(r"https://commons\.wikimedia\.org/wiki/[^\s]+", credit)
+        label = re.split(r"https?://", credit, maxsplit=1)[0].strip(" .")
+        label = (label[:105] + "..." if len(label) > 105 else label)
+        self.c.setFillColor(WHITE)
+        self.c.setFont("TripRegular", 5.5)
+        self.c.drawString(LEFT, y, label)
+        if url:
+            self.c.linkURL(url.group(0).rstrip("."), (LEFT, y-1, RIGHT, y+7), relative=0)
+
     def cover(self):
         """Photographic full-bleed cover based on the supplied Jaipur sample."""
         from PIL import Image as PILImage, ImageOps
@@ -152,6 +167,8 @@ class CompactBrochure(Brochure):
         c.drawString(LEFT, 75, "YOUR DESTINATION. YOUR STORY.")
         c.setFont("TripBold", 8)
         c.drawString(LEFT, 44, "SAI SAMARTH HOLIDAYS")
+        if self.photo:
+            self.photo_credit(self.photo, 30)
         code = txt(self.p.tour_code)
         if code:
             c.drawRightString(RIGHT, 44, code)
@@ -176,6 +193,7 @@ class CompactBrochure(Brochure):
                     self.c.setFillAlpha(.2)
                 self.c.rect(0, 35, W, 140, stroke=0, fill=1)
                 self.c.restoreState()
+                self.photo_credit(photo, 40)
         except (OSError, ValueError):
             pass
 
@@ -197,6 +215,8 @@ class CompactBrochure(Brochure):
             # of the tour destination rather than leaving a blank strip.
             if photo is None and category == "hotel":
                 photo = self.photo_picker.select(context, kind="")
+            if photo is None:
+                photo = self.photo_picker.select(context, allow_repeat=True)
         self._page_photo = photo
         self.begin_page(section, title, subtitle)
         self._page_photo = None
@@ -412,7 +432,7 @@ class CompactBrochure(Brochure):
         ]
         if credits:
             closing.append(("DESTINATION PHOTO CREDITS", "Licensed photography",
-                            "\n".join(credits)))
+                            "Photographer and licence details appear on the corresponding photograph pages; select the credit to open its Commons source."))
         self.section_page("08 / YOUR NEXT JOURNEY", "Your journey begins here",
                   "Let our team prepare your confirmed quotation.", closing)
 

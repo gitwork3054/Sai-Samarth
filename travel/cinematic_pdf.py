@@ -127,7 +127,7 @@ def approved_photo_matches_route(package, item):
     route = (package.source_details or {}).get("route") or []
     places = [txt(package.title), txt(package.destination.name)]
     places.extend(txt(step.get("city")) for step in route if isinstance(step, dict))
-    places.extend(txt(day.title) + " " + txt(day.stay) for day in package.itinerary.all())
+    places.extend(txt(day.title) + " " + txt(day.stay) + " " + txt(day.description) for day in package.itinerary.all())
     places.extend(txt(spot.name) for spot in package.sightseeing.all())
     text = " ".join(places).casefold()
     return bool(re.search(r"(?<![a-z])" + re.escape(depicted.casefold()) +
@@ -255,7 +255,8 @@ def verified_route_photos(package):
     try:
         catalog = json.loads(manifest.read_text(encoding="utf-8")).get("photos", {})
     except (OSError, ValueError, TypeError):
-        return photos
+        from .pdf_scenic_library import supplemental_route_photos
+        return photos + supplemental_route_photos(package)
 
     # Include places documented in this actual tour, not regions chosen by keyword.
     stops = []
@@ -300,6 +301,9 @@ def verified_route_photos(package):
         attribution = (txt(item.get("photographer")) + " / Wikimedia Commons, " +
                        txt(item.get("license")) + ". " + txt(item.get("source_url")))
         add(image_path, attribution)
+    from .pdf_scenic_library import supplemental_route_photos
+    for path, credit in supplemental_route_photos(package):
+        add(path, credit)
     return photos
 
 

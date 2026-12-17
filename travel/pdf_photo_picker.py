@@ -48,6 +48,8 @@ class TourPhotoPicker:
         self.seen_visual = []
         self.used = set()
         self.credits = []
+        self.credit_by_path = {}
+        self.repeat_counts = {}
         self._load(package, approved_route_photos)
 
     @staticmethod
@@ -142,9 +144,12 @@ class TourPhotoPicker:
         PDF use. Never silently promote those to print publication.
         """
         for image, credit in approved_route_photos:
-            self.add(image, package.destination.name, "destination")
-            if credit:
+            label = str(credit).split(": ", 1)[0] if Path(image).stem.startswith("scenic-") else Path(image).stem.replace("-", " ")
+            before = len(self.candidates)
+            self.add(image, label, "destination")
+            if credit and len(self.candidates) > before:
                 self.credits.append(str(credit))
+                self.credit_by_path[str(image)] = str(credit)
 
         # Owner-reviewed images are the only way to cover every page with
         # many *different* real photographs. Images appear only after the
@@ -160,6 +165,7 @@ class TourPhotoPicker:
             self.add(path, record.depicted_place, "destination")
             if len(self.candidates) > old_count:
                 self.credits.append(record.photo_credit)
+                self.credit_by_path[str(path)] = record.photo_credit
 
         # Images provided in the explicit PDF cover field are owner-selected.
         # matched_photo() includes only such a cover or a checksum-verified
@@ -172,6 +178,7 @@ class TourPhotoPicker:
             sig = self._fingerprint(cover)
             if sig:
                 self.used.add(sig)
+                self.repeat_counts[sig] = 1
 
     def _add_commons_location_photos(self, cities, deadline_seconds=10):
         """Collect a sufficiently large set of verified, unique local scenery.
@@ -289,11 +296,18 @@ class TourPhotoPicker:
         return sum(c["sig"] not in self.used and c["kind"] != "hotel"
                    for c in self.candidates)
 
-    def select(self, context="", kind=""):
+    def select(self, context="", kind="", allow_repeat=False):
         available = [c for c in self.candidates if c["sig"] not in self.used
                      and (kind != "hotel" or c["kind"] == "hotel")]
         if kind != "hotel":
             available = [c for c in available if c["kind"] != "hotel"]
+        repeating = False
+        if not available and allow_repeat:
+            # Exhaust unique, correct photos first. If the verified pool is
+            # smaller than the brochure, reuse a real route photograph rather
+            # than substitute another destination or leave pages empty.
+            available = [c for c in self.candidates if c["kind"] != "hotel"]
+            repeating = True
         if not available:
             return None
 
@@ -307,6 +321,11 @@ class TourPhotoPicker:
             bonus = 4 if kind == c["kind"] else 0
             return (int(exact) * 50 + matches * 9 + bonus,
                     1 if c["kind"] == "sightseeing" else 0)
-        selected = max(available, key=score)
+        if repeating:
+            selected = max(available, key=lambda c: (-self.repeat_counts.get(c["sig"], 0), *score(c)))
+        else:
+            selected = max(available, key=score)
         self.used.add(selected["sig"])
+        if hasattr(self, "repeat_counts"):
+            self.repeat_counts[selected["sig"]] = self.repeat_counts.get(selected["sig"], 0) + 1
         return selected["path"]
