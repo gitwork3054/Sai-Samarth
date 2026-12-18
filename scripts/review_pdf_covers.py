@@ -70,20 +70,7 @@ with patch("travel.pdf_photo_picker.TourPhotoPicker._commons_photo",return_value
         tiles.append(tile)
 save_sheet(tiles,"covers",3,3)
 (out/"catalogue.json").write_text(json.dumps(records,ensure_ascii=False,indent=2))
-# Every alternate is available for visual comparison, with its exact filename.
-assets=[]
-for i,(filename,meta) in enumerate(sorted(index.items(),key=lambda x:(x[1].get("city",""),x[1].get("title",""))),1):
-    path=Path("static/img/pdf_destinations")/filename
-    if not path.is_file():continue
-    try:
-        with Image.open(path) as im:
-            im=ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"),(240,290))
-        tile=Image.new("RGB",(250,355),"white");tile.paste(im,(5,5));draw=ImageDraw.Draw(tile)
-        y=299
-        for line in wrap(draw,meta.get("city","")+" | "+meta.get("title",""),small,240)[:3]:
-            draw.text((5,y),line,font=small,fill="#111");y+=13
-        draw.text((5,339),filename.replace("scenic-",""),font=small,fill="#111")
-        assets.append(tile)
-    except OSError:pass
-save_sheet(assets,"alternatives",4,3)
+reviewed=json.loads(Path("travel/data/pdf_cover_reviewed.json").read_text())
+assert len(records)==len(reviewed)==105
+assert all(r["cover"]==reviewed[r["slug"]]["file"] for r in records)
 print("INDIVIDUAL_COVERS_RENDERED",len(records))

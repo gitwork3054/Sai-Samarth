@@ -79,6 +79,17 @@ def refresh_cover(package, previous, eligible):
     if package.pdf_cover_verified and package.pdf_cover_image:
         return previous
     index=cover_index()
+    # Explicitly reviewed portrait crops for every currently published itinerary.
+    # The live route-approved pool remains authoritative: never use a stale or
+    # unrelated image when an administrator changes a tour's route.
+    try:
+        reviewed=json.loads((Path(settings.BASE_DIR)/"travel/data/pdf_cover_reviewed.json").read_text()).get(package.slug)
+    except (OSError, ValueError):
+        reviewed=None
+    if reviewed:
+        for path,_credit in eligible:
+            if Path(path).name == reviewed["file"] and Path(path).name in index:
+                return path
     title=str(package.title or "").casefold()
     destination=str(package.destination.name or "").casefold()
     region=str(package.destination.state_or_country or "").casefold()
