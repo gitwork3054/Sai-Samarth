@@ -63,6 +63,11 @@ class CompactBrochure(Brochure):
                 package.title + " " + package.destination.name
                 + " " + " ".join(day.title for day in package.itinerary.all())
             )
+        # Preserve the existing interior photo sequence; refresh only page one.
+        self.previous_cover = self.photo
+        from .pdf_cover_refresh import refresh_cover
+        self.photo = refresh_cover(package, self.photo, self.photos)
+        self._photo_attributions = []
         self.compact_body = ParagraphStyle(
             "compact-body", fontName="TripRegular",
             fontSize=8.5, leading=12.0, textColor=WHITE
@@ -73,19 +78,18 @@ class CompactBrochure(Brochure):
         )
 
     def photo_credit(self, photo, y):
-        """Keep the source on the individual page, even if closing text is condensed."""
+        """Record attribution without drawing text on the brochure artwork."""
         import re
-        credit = self.photo_picker.credit_by_path.get(str(photo), "")
+        credit = (self.photo_picker.credit_by_path.get(str(photo), "") or
+                  next((value for path, value in self.photos if str(path)==str(photo)), ""))
         if not credit:
             return
+        self._photo_attributions.append((self.page, credit))
         url = re.search(r"https://commons\.wikimedia\.org/wiki/[^\s]+", credit)
-        label = re.split(r"https?://", credit, maxsplit=1)[0].strip(" .")
-        label = (label[:105] + "..." if len(label) > 105 else label)
-        self.c.setFillColor(WHITE)
-        self.c.setFont("TripRegular", 5.5)
-        self.c.drawString(LEFT, y, label)
         if url:
-            self.c.linkURL(url.group(0).rstrip("."), (LEFT, y-1, RIGHT, y+7), relative=0)
+            # A source link remains at the former credit location. No
+            # visible borders, captions or extra content are added to the page.
+            self.c.linkURL(url.group(0).rstrip("."), (LEFT, y-1, RIGHT, y+7), relative=0, thickness=0)
 
     def cover(self):
         """Full-bleed photography with the destination title behind its skyline."""
@@ -260,7 +264,7 @@ class CompactBrochure(Brochure):
         except (OSError,ValueError):
             pass
 
-    def section_page(self, section, title, subtitle, entries, photo=None):
+    def section_page(self, section, title, subtitle, entries, photo=None, hide_last=False):
         """Draw a whole page, never creating automatic continuation pages.
 
         Entry content is condensed for the printed edition when necessary.
@@ -298,7 +302,7 @@ class CompactBrochure(Brochure):
         count = len(entries)
         height = (CONTENT_HEIGHT - gap * (count - 1)) / count
         top = CONTENT_TOP
-        for eyebrow, headline, body in entries:
+        for eyebrow, headline, body in (entries[:-1] if hide_last else entries):
             self.panel(top, height, eyebrow, headline, body)
             top -= height + gap
 
@@ -510,7 +514,7 @@ class CompactBrochure(Brochure):
             closing.append(("DESTINATION PHOTO CREDITS", "Licensed photography",
                             "Photographer and licence details appear on the corresponding photograph pages; select the credit to open its Commons source."))
         self.section_page("08 / YOUR NEXT JOURNEY", "Your journey begins here",
-                  "Let our team prepare your confirmed quotation.", closing)
+                  "Let our team prepare your confirmed quotation.", closing, hide_last=bool(credits))
 
         # Cover + overview + <=7 day pages + hotel + sights + scope + price
         # + booking + closing = at most 15. Never depend on pdf page clipping.
@@ -518,7 +522,22 @@ class CompactBrochure(Brochure):
             raise RuntimeError("Brochure page budget exceeded")
         self.c.showPage()
         self.c.save()
-        return self.buf.getvalue()
+        data = self.buf.getvalue()
+        if self._photo_attributions:
+            # Keep licence and photographer credits accessible inside the PDF
+            # without adding visible copy, a new page or changing the layout.
+            import io
+            from pypdf import PdfWriter
+            writer = PdfWriter(clone_from=io.BytesIO(data))
+            attribution = "Sai Samarth Holidays - photograph sources and licences\n"
+            attribution += "Scenic photographs have been cropped and colour-treated for this brochure.\n\n"
+            attribution += "\n\n".join(f"Page {page}: {credit}" for page, credit in self._photo_attributions)
+            writer.add_attachment("Photo credits.txt", attribution.encode("utf-8"))
+            writer.add_metadata({"/Subject": "Itinerary. Photograph attribution is included in the attached Photo credits.txt."})
+            out = io.BytesIO()
+            writer.write(out)
+            return out.getvalue()
+        return data
 
 
 def build_compact_pdf(package, site, customization=None):

@@ -35,6 +35,8 @@ class WholeCataloguePdfAudit(TestCase):
         pages_without_photo = []
         categories = {}
         depth_effect_covers = 0
+        refreshed_covers = 0
+        retained_covers = []
         with patch("travel.pdf_photo_picker.TourPhotoPicker._commons_photo", return_value=None), \
              patch("travel.pdf_photo_picker.fetch_trusted_photo", return_value=None):
             packages = Package.objects.filter(is_active=True).select_related("destination")
@@ -68,6 +70,10 @@ class WholeCataloguePdfAudit(TestCase):
                         original()
                     brochure.scenic_footer = capture
                     data = brochure.render()
+                    if str(brochure.photo) != str(brochure.previous_cover):
+                        refreshed_covers += 1
+                    else:
+                        retained_covers.append(pkg.slug)
                     depth_effect_covers += int(brochure.cover_depth_applied)
                     missing = int(not brochure.photo) + sum(x is None for x in observed)
                     if missing:
@@ -79,6 +85,19 @@ class WholeCataloguePdfAudit(TestCase):
                         continue
                     reader = PdfReader(io.BytesIO(data))
                     n_pages = len(reader.pages)
+                    from travel.pdf_cover_refresh import cover_index
+                    from pathlib import Path
+                    cover_city=cover_index().get(Path(brochure.photo).name, {}).get('city') if brochure.photo else None
+                    if pkg.title.casefold() == 'kashmir with vaishnodevi' and cover_city not in ('Gulmarg','Pahalgam','Srinagar'):
+                        problems.append(pkg.slug + ': Kashmir cover did not show a scenic Kashmir stop')
+                    if 'mussoorie-nainital-corbett' in pkg.title.casefold() and cover_city not in ('Mussoorie','Nainital'):
+                        problems.append(pkg.slug + ': Uttarakhand cover did not show a hill destination')
+                    if brochure.photo and str(brochure.photo) not in allowed:
+                        problems.append(pkg.slug + ': cover was not in verified route collection')
+                    if brochure._photo_attributions and 'Photo credits.txt' not in reader.attachments:
+                        problems.append(pkg.slug + ': attribution attachment missing')
+                    if any('DESTINATION PHOTO CREDITS' in (page.extract_text() or '') or 'Licensed photography' in (page.extract_text() or '') for page in reader.pages):
+                        problems.append(pkg.slug + ': visible attribution block remains')
                     for index, page in enumerate(reader.pages, 1):
                         resources = page["/Resources"].get_object()
                         images = resources.get("/XObject")
@@ -100,6 +119,7 @@ class WholeCataloguePdfAudit(TestCase):
         print("CATALOGUE_PDF_AUDIT categories=", categories, "pages_without_photo=", pages_without_photo, "packages_checked=", seen,
               "insufficient_approved_photos=", len(empty_photo_pools),
               "render_errors=", len(problems), "depth_effect_covers=", depth_effect_covers,
+              "refreshed_covers=", refreshed_covers, "retained_covers=", retained_covers,
               "packages_needing_more_distinct_photos=", len(incomplete_photo_pages),
               "total_missing_distinct_photos=", sum(deficit for _slug, deficit in incomplete_photo_pages))
         if empty_photo_pools:
