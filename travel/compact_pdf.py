@@ -107,7 +107,7 @@ class CompactBrochure(Brochure):
         from PIL import Image as PILImage, ImageStat
         from reportlab.lib.utils import ImageReader
         from .cinematic_pdf import photo_focal_point
-        from .premium_cover import cover_photo, cover_scrim, skyline_mask, title_layout, register_cover_font
+        from .premium_cover import cover_photo, cover_scrim, reviewed_mask, title_layout, register_cover_font, quality_source, choose_title_depth
         c = self.c
         self.page = 1
         c.setFillColor(INK)
@@ -115,10 +115,10 @@ class CompactBrochure(Brochure):
         background = foreground = None
         if self.photo:
             try:
-                with PILImage.open(self.photo) as raw:
+                with PILImage.open(quality_source(self.photo)) as raw:
                     pic = cover_photo(raw, photo_focal_point(self.photo))
                 background = cover_scrim(pic)
-                foreground = skyline_mask(pic)
+                foreground = reviewed_mask(pic, self.photo)
                 c.drawImage(ImageReader(background), 0, 0, width=W, height=H)
             except (OSError, ValueError):
                 self.photo = None
@@ -131,35 +131,10 @@ class CompactBrochure(Brochure):
         title = txt(self.p.title) if destination.lower().endswith("packages") else destination
         font = register_cover_font()
         lines, size, scale = title_layout(title.upper(), W-2*LEFT, font)
-        # Try a few nearby placements. Never hide an entire word or large
-        # parts of the title just to create the effect.
         top = H - 110
+        top, depth, size, scale = choose_title_depth(foreground, lines, size, scale, font, W, H, LEFT, top)
         step = size*.94
-        chosen_mask = None
-        if foreground is not None:
-            for shift in (0, 12, -12, 24, -24, 36, 48, 60, 72, 84, 96, 108):
-                candidate_top = top - shift
-                masks = []
-                for idx, line in enumerate(lines):
-                    baseline = candidate_top - size*.81 - idx*step
-                    line_w = pdfmetrics.stringWidth(line, font, size)*scale
-                    box = (round(LEFT*2), round((H-baseline-size*.81)*2),
-                           round((LEFT+line_w)*2), round((H-baseline)*2))
-                    masks.append(ImageStat.Stat(foreground.crop(box)).mean[0]/255)
-                    # Check individual letters as well: a small aggregate
-                    # overlap must never swallow a whole ending or word.
-                    left=LEFT
-                    for letter in line:
-                        span=pdfmetrics.stringWidth(letter,font,size)*scale
-                        if letter.strip() and span>1:
-                            glyph_box=(round(left*2), box[1], round((left+span)*2), box[3])
-                            if ImageStat.Stat(foreground.crop(glyph_box)).mean[0]/255 > .48:
-                                masks.append(1)
-                        left+=span
-                if max(masks, default=0) <= .23 and max(masks, default=0) >= .014:
-                    top = candidate_top
-                    chosen_mask = foreground
-                    break
+        chosen_mask = foreground if depth else None
         c.saveState()
         c.setFillColor(colors.HexColor("#FFFFFF"))
         for idx, line in enumerate(lines):
@@ -175,13 +150,14 @@ class CompactBrochure(Brochure):
         if chosen_mask is not None and background is not None:
             # Repaint only the original foreground silhouette across the
             # lettering. The rest of the photograph is never fabricated.
-            y0 = max(0, int((H-top-2)*2))
-            y1 = min(background.height, int((H-last_baseline+3)*2))
+            pixels_per_point = background.height/H
+            y0 = max(0, int((H-top-2)*pixels_per_point))
+            y1 = min(background.height, int((H-last_baseline+3)*pixels_per_point))
             box = (0, y0, background.width, y1)
             front = background.crop(box).convert("RGBA")
             front.putalpha(chosen_mask.crop(box))
-            c.drawImage(ImageReader(front), 0, H-y1/2, width=W,
-                        height=(y1-y0)/2, mask="auto")
+            c.drawImage(ImageReader(front), 0, H-y1/pixels_per_point, width=W,
+                        height=(y1-y0)/pixels_per_point, mask="auto")
 
         # Branding above the photograph and over the cutout, as in the sample.
         c.setFillColor(WHITE)
@@ -265,12 +241,12 @@ class CompactBrochure(Brochure):
             return
         from PIL import Image as PILImage
         from reportlab.lib.utils import ImageReader
-        from .premium_cover import scenic_photo
+        from .premium_cover import scenic_photo, quality_source
         photo=self._page_photo
         try:
-            with PILImage.open(photo) as raw:
+            with PILImage.open(quality_source(photo)) as raw:
                 image=scenic_photo(raw)
-            self.c.drawImage(ImageReader(image),0,0,width=W,height=218.57)
+            self.c.drawImage(ImageReader(image),0,0,width=W,height=W*17/35)
             self.photo_credit(photo,8)
         except (OSError,ValueError):
             pass

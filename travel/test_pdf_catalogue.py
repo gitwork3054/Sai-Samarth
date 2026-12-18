@@ -37,6 +37,7 @@ class WholeCataloguePdfAudit(TestCase):
         depth_effect_covers = 0
         refreshed_covers = 0
         retained_covers = []
+        lower_density = []
         import json
         from pathlib import Path
         from django.conf import settings
@@ -110,16 +111,19 @@ class WholeCataloguePdfAudit(TestCase):
                         resources = page["/Resources"].get_object()
                         images = resources.get("/XObject")
                         images = images.get_object() if images else {}
-                        # Footers use an actual 1050x510 raster. A logo or the
-                        # 2-pixel cover overlay cannot satisfy this check.
+                        # Detect the true aspect-preserving photographic layer.
+                        a,b = (2,3) if index == 1 else (35,17)
                         scenic = [ref.get_object() for ref in images.values()
                                   if ref.get_object().get("/Subtype") == "/Image"
-                                  and int(ref.get_object().get("/Width", 0)) >= 360
-                                  and int(ref.get_object().get("/Height", 0)) >= 300]
-                        if index > 1:
-                            scenic = [x for x in scenic if int(x.get("/Width", 0)) == 1050 and int(x.get("/Height", 0)) == 510]
+                                  and int(ref.get_object().get("/Width",0)) >= 150
+                                  and int(ref.get_object().get("/Height",0)) >= 100
+                                  and int(ref.get_object().get("/Width",0))*b == int(ref.get_object().get("/Height",0))*a]
                         if not scenic:
-                            problems.append(f"{pkg.slug}: no scenic raster embedded on page {index}")
+                            problems.append(f"{pkg.slug}: no aspect-correct scenic raster embedded on page {index}")
+                        else:
+                            width=max(int(x.get("/Width",0)) for x in scenic)
+                            if width < 750:
+                                lower_density.append((pkg.slug,index,width))
                     if not (1 <= n_pages <= 15):
                         problems.append(pkg.slug + ": " + str(n_pages) + " pages")
                 except Exception as exc:
@@ -130,6 +134,7 @@ class WholeCataloguePdfAudit(TestCase):
               "refreshed_covers=", refreshed_covers, "retained_covers=", retained_covers,
               "packages_needing_more_distinct_photos=", len(incomplete_photo_pages),
               "total_missing_distinct_photos=", sum(deficit for _slug, deficit in incomplete_photo_pages))
+        print('PHOTO_NATIVE_DENSITY below_120_dpi=', len(lower_density), 'covers=', sum(page==1 for _,page,_ in lower_density), 'minimum_width=', min((w for _,_,w in lower_density),default=750))
         if empty_photo_pools:
             print("CATALOGUE_PDF_NEEDS_PHOTOS", ",".join(empty_photo_pools[:140]))
         self.assertGreaterEqual(categories.get("group", 0), 27, "Group tours were not loaded")
@@ -156,5 +161,21 @@ class PremiumCoverLayoutTests(TestCase):
         from PIL import Image
         from travel.premium_cover import scenic_photo, skyline_mask
         sample=Image.new("RGB",(1200,700),(120,160,190))
-        self.assertEqual(scenic_photo(sample).size,(1050,510))
+        scenic=scenic_photo(sample)
+        self.assertEqual(scenic.width*17,scenic.height*35)
+        self.assertLessEqual(scenic.width,1200)
+        self.assertLessEqual(scenic.height,700)
         self.assertIsNone(skyline_mask(sample))
+
+    def test_native_cover_and_strip_never_stretch_or_upscale(self):
+        from PIL import Image
+        from travel.premium_cover import cover_photo, scenic_photo
+        for size in ((960,720),(1600,320),(720,1280),(3000,2000)):
+            image=Image.new("RGB",size,(40,110,170))
+            cover=cover_photo(image)
+            strip=scenic_photo(image)
+            self.assertEqual(cover.width*3,cover.height*2)
+            self.assertEqual(strip.width*17,strip.height*35)
+            for photo in (cover,strip):
+                self.assertLessEqual(photo.width,size[0])
+                self.assertLessEqual(photo.height,size[1])

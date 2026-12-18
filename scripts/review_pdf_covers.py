@@ -40,26 +40,38 @@ def save_sheet(items,name,cols,rows):
         sheet=Image.new("RGB",(tw*cols,th*math.ceil(len(batch)/cols)), "#e9e4db")
         for j,img in enumerate(batch):sheet.paste(img,((j%cols)*tw,(j//cols)*th))
         sheet.save(out/f"{name}-{i//(cols*rows)+1:02d}.jpg",quality=88,optimize=True)
-# Native scenic crops with a thin five-percent reference grid for manual contours.
-from travel.cinematic_pdf import photo_focal_point
-from travel.premium_cover import cover_photo
-review=json.loads(Path("travel/data/pdf_cover_reviewed.json").read_text())
-files=list(dict.fromkeys(r["file"] for r in review.values()))
-record=[]
-for i,name in enumerate(files,1):
-    path=Path("static/img/pdf_destinations")/name
-    with Image.open(path) as im:
-        crop=cover_photo(im,photo_focal_point(path))
-        original=list(im.size)
-    crop=crop.resize((240,360))
-    crop.save(out/f"raw-{i:02d}.jpg",quality=91)
-    tile=Image.new("RGB",(250,392),"white");tile.paste(crop,(5,5)); d=ImageDraw.Draw(tile)
-    for k in range(1,10):
-        d.line((5+k*24,5,5+k*24,365),fill="#aa99aa",width=1)
-        d.line((5,5+k*36,245,5+k*36),fill="#aa99aa",width=1)
-    d.text((5,367),f"{i:02} {index.get(name,{}).get('city','')} {original}",font=small,fill="black")
-    tiles.append(tile)
-    record.append({"id":i,"file":name,"dimensions":original,"city":index.get(name,{}).get("city","")})
-save_sheet(tiles,"raws",4,3)
-(out/"raw-index.json").write_text(json.dumps(record,indent=2))
-print("RAW_COVER_PHOTOS",len(record))
+with patch("travel.pdf_photo_picker.TourPhotoPicker._commons_photo",return_value=None), patch("travel.pdf_photo_picker.fetch_trusted_photo",return_value=None):
+    for i,pkg in enumerate(Package.objects.filter(is_active=True).select_related("destination").order_by("tour_type","slug"),1):
+        b=CompactBrochure(pkg,site)
+        b.cover(); b.c.save()
+        doc=fitz.open(stream=b.buf.getvalue(),filetype="pdf")
+        pix=doc[0].get_pixmap(matrix=fitz.Matrix(.8,.8),alpha=False)
+        photo=Image.frombytes("RGB",(pix.width,pix.height),pix.samples)
+        doc.close()
+        photo.save(out/f"cover-{i:03d}.jpg",quality=91)
+        item=index.get(Path(b.photo).name,{}) if b.photo else {}
+        opts=[]
+        for path,credit in b.photos:
+            meta=index.get(Path(path).name,{})
+            opts.append({"file":Path(path).name,"city":meta.get("depicted_place",meta.get("city","")),"title":meta.get("title",""),"source":meta.get("source_url","")})
+        rec={"id":i,"slug":pkg.slug,"package":pkg.title,"destination":pkg.destination.name,
+             "type":pkg.tour_type,"cover":Path(b.photo).name if b.photo else "",
+             "city":item.get("depicted_place",item.get("city","")),"title":item.get("title",""),
+             "source":item.get("source_url",""),"route":[x.get("city") for x in (pkg.source_details or {}).get("route",[]) if isinstance(x,dict)],
+             "days":[x.title for x in pkg.itinerary.all()],"alternatives":opts}
+        rec["depth"]=b.cover_depth_applied
+        records.append(rec)
+        tile=Image.new("RGB",(330,565),"white");draw=ImageDraw.Draw(tile)
+        thumb=ImageOps.contain(photo,(312,468));tile.paste(thumb,((330-thumb.width)//2,5))
+        y=476
+        for line in wrap(draw,f"{i:03d} {pkg.title}",font,314)[:2]:
+            draw.text((8,y),line,font=font,fill="#171a2f");y+=17
+        for line in wrap(draw,f"{rec['city']} | {rec['title']}",small,314)[:3]:
+            draw.text((8,y),line,font=small,fill="#333333");y+=13
+        tiles.append(tile)
+save_sheet(tiles,"covers",3,3)
+(out/"catalogue.json").write_text(json.dumps(records,ensure_ascii=False,indent=2))
+reviewed=json.loads(Path("travel/data/pdf_cover_reviewed.json").read_text())
+assert len(records)==len(reviewed)==105
+assert all(r["cover"]==reviewed[r["slug"]]["file"] for r in records)
+print("INDIVIDUAL_COVERS_RENDERED",len(records),"DEPTH",sum(r["depth"] for r in records))
