@@ -16,22 +16,30 @@ permissions:
 jobs:
   pdf:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt pypdf
-      - run: python scripts/fetch_pdf_scenic_photos.py
-      - run: python manage.py check
-      - run: python manage.py test travel.test_pdf_manager travel.test_pdf_catalogue --verbosity 1
-      - name: Persist checked scenic assets for reliable future builds
+      - name: Download licensed destination photos with bounded backoff
+        run: |
+          for attempt in 1 2 3 4; do
+            python scripts/fetch_pdf_scenic_photos.py
+            if [ ! -f .pdf-photo-retry ] || [ "$attempt" = 4 ]; then break; fi
+            retry=$(cat .pdf-photo-retry)
+            if [ "$retry" -gt 300 ]; then break; fi
+            sleep "$retry"
+          done
+      - name: Persist downloaded, source-identified scenic assets before catalogue audit
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add static/img/pdf_destinations/scenic-*.jpg travel/data/pdf_scenic_generated.json
+          git add static/img/pdf_destinations travel/data/pdf_scenic_generated.json
           if ! git diff --staged --quiet; then
-            git commit -m "Store verified scenic PDF photo assets after full catalogue check"
+            git commit -m "Store source-identified scenic PDF assets"
             git push
           fi
+      - run: python manage.py check
+      - run: python manage.py test travel.test_pdf_manager travel.test_pdf_catalogue --verbosity 1

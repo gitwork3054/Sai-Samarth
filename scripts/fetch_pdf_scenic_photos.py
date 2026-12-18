@@ -10,7 +10,12 @@ import hashlib
 import json
 import re
 import time
-from collections import Counter
+from threading import Lock
+from email.utils import parsedate_to_datetime
+
+REQUEST_LOCK = Lock()
+MEDIA_HOSTS = {"upload.wikimedia.org", "thumb.wikimedia.org"}
+MEDIA_RATE_LIMITED = False
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 from pathlib import Path
@@ -56,20 +61,45 @@ def direct_urls(title):
     base = 'https://upload.wikimedia.org/wikipedia/commons/'
     segment = f'{digest[0]}/{digest[:2]}/{file}'
     suffix = '.png' if name.lower().endswith('.svg') else ''
-    return [base + segment, base + 'thumb/' + segment + '/960px-' + file + suffix,
-            base + 'thumb/' + segment + '/1280px-' + file + suffix]
+    thumb = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/' + segment + '/'
+    return [thumb + '960px-' + file + suffix, base + segment, thumb + '1280px-' + file + suffix]
 
 
 def download_image(city, title, urls):
     key = hashlib.sha256(title.encode('utf-8')).hexdigest()[:20]
     path = OUT / ('scenic-' + key + '.jpg')
+    global MEDIA_RATE_LIMITED
     for url in dict.fromkeys(urls):
-        if not url or urlparse(url).hostname != 'upload.wikimedia.org':
+        if MEDIA_RATE_LIMITED:
+            return None
+        if not url or urlparse(url).hostname not in MEDIA_HOSTS:
             continue
         try:
-            with requests.get(url, headers=HEADERS, timeout=(8, 20), stream=True) as response:
+            # Serialize media requests and allow time between downloads. The
+            # service may instruct us to back off; do not switch hosts to evade it.
+            with REQUEST_LOCK:
+                if MEDIA_RATE_LIMITED:
+                    return None
+                time.sleep(1.8)
+                response = requests.get(url, headers=HEADERS, timeout=(8, 20), stream=True)
+                if response.status_code == 429:
+                    retry = response.headers.get('Retry-After', '60')
+                    try:
+                        wait = int(retry)
+                    except ValueError:
+                        try:
+                            wait = int(parsedate_to_datetime(retry).timestamp() - time.time()) + 1
+                        except (TypeError, ValueError):
+                            wait = 60
+                    wait = max(60, wait)
+                    (ROOT / '.pdf-photo-retry').write_text(str(wait))
+                    print('Wikimedia rate limit reached; retry after', wait, 'seconds', flush=True)
+                    response.close()
+                    MEDIA_RATE_LIMITED = True
+                    return None
+            with response:
                 response.raise_for_status()
-                if urlparse(response.url).hostname != 'upload.wikimedia.org':
+                if urlparse(response.url).hostname not in MEDIA_HOSTS:
                     continue
                 raw = bytearray()
                 for chunk in response.iter_content(65536):
@@ -114,7 +144,7 @@ def fetch(record):
             return None
         if min(info.get("width", 0), info.get("height", 0)) < 600:
             return None
-        path = download_image(city, title, [info.get("url"), info.get("thumburl"), *direct_urls(title)])
+        path = download_image(city, title, [info.get("thumburl"), info.get("url"), *direct_urls(title)])
         if not path:
             return None
         return {"city": city, "depicted_place": city, "title": title.removeprefix("File:"),
@@ -128,6 +158,7 @@ def fetch(record):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    (ROOT / '.pdf-photo-retry').unlink(missing_ok=True)
     sources = json.loads((DATA / "pdf_scenic_sources.json").read_text())
     old = json.loads((DATA / "pdf_destination_photos.json").read_text()).get("photos", {})
     blocked = {normalized(urlparse(x.get("source_url", "")).path.split("/")[-1])
@@ -146,7 +177,14 @@ def main():
     already = {normalized(x["title"]) for x in generated}
     priority = json.loads((DATA / "pdf_scenic_priority.json").read_text())
     priority = [x for x in priority if normalized(x["title"]) not in already and normalized(x["title"]) not in blocked]
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    # First cover distinct places before adding alternative angles.
+    counts = {}
+    def rank(item):
+        n = counts.get(item['city'], 0)
+        counts[item['city']] = n + 1
+        return n
+    priority.sort(key=rank)
+    with ThreadPoolExecutor(max_workers=1) as pool:
         for entry in pool.map(fetch_priority, priority):
             if entry:
                 generated.append(entry)
@@ -155,6 +193,8 @@ def main():
     records = []
     pairs = [pair for key, pair in targets.items() if key not in already]
     for i in range(0, len(pairs), 12):
+        if MEDIA_RATE_LIMITED:
+            break
         batch = pairs[i:i+12]
         lookup = {normalized(title): city for city, title in batch}
         try:
@@ -170,7 +210,7 @@ def main():
         except (requests.RequestException, ValueError):
             print("PDF scenic Commons metadata batch unavailable", i, flush=True)
     print("Commons metadata matched:", len(records), "of", len(pairs), flush=True)
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=1) as pool:
         for entry in pool.map(fetch, records):
             if entry:
                 generated.append(entry)
