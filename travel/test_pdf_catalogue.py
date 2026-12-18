@@ -6,6 +6,8 @@ published fixture package, not just a couple of handpicked samples.
 """
 import re
 import math
+import io
+from pypdf import PdfReader
 from travel.compact_pdf import CompactBrochure
 from unittest.mock import patch
 
@@ -68,12 +70,27 @@ class WholeCataloguePdfAudit(TestCase):
                     missing = int(not brochure.photo) + sum(x is None for x in observed)
                     if missing:
                         pages_without_photo.append((pkg.slug, missing))
-                    if picker.candidates and missing:
-                        problems.append(pkg.slug + ": missing photo despite eligible route photos")
+                    if missing:
+                        problems.append(pkg.slug + ': missing route photograph on ' + str(missing) + ' pages')
                     if not data.startswith(b"%PDF"):
                         problems.append(pkg.slug + ": no PDF signature")
                         continue
-                    n_pages = len(re.findall(rb"/Type\s*/Page\b", data))
+                    reader = PdfReader(io.BytesIO(data))
+                    n_pages = len(reader.pages)
+                    for index, page in enumerate(reader.pages, 1):
+                        resources = page["/Resources"].get_object()
+                        images = resources.get("/XObject")
+                        images = images.get_object() if images else {}
+                        # Footers use an actual 1050x350 raster. A logo or the
+                        # 2-pixel cover overlay cannot satisfy this check.
+                        scenic = [ref.get_object() for ref in images.values()
+                                  if ref.get_object().get("/Subtype") == "/Image"
+                                  and int(ref.get_object().get("/Width", 0)) >= 360
+                                  and int(ref.get_object().get("/Height", 0)) >= 300]
+                        if index > 1:
+                            scenic = [x for x in scenic if int(x.get("/Width", 0)) == 1050 and int(x.get("/Height", 0)) == 350]
+                        if not scenic:
+                            problems.append(f"{pkg.slug}: no scenic raster embedded on page {index}")
                     if not (1 <= n_pages <= 15):
                         problems.append(pkg.slug + ": " + str(n_pages) + " pages")
                 except Exception as exc:

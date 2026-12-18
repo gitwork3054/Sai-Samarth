@@ -9,7 +9,7 @@ from django.conf import settings
 ALIASES = {
     "Cochin": ("Kochi", "Fort Kochi"), "Bangalore": ("Bengaluru",),
     "Mysore": ("Mysuru",), "Alleppey": ("Alappuzha",),
-    "Havelock Island": ("Havelock", "Swaraj Dweep", "Radhanagar"),
+    "Havelock Island": ("Havelock", "Havalock", "Swaraj Dweep", "Radhanagar"),
     "Neil Island": ("Neill Island", "Shaheed Dweep"),
     "Port Blair": ("Sri Vijaya Puram",), "Trivandrum": ("Thiruvananthapuram",),
     "Rameshwaram": ("Rameswaram",), "Dharamshala": ("Dharamsala",),
@@ -19,7 +19,7 @@ ALIASES = {
     "Badrinath": ("Badarinath",), "Chitwan National Park": ("Chitwan Park", "Chitwan"),
     "Ganga Sagar": ("Gangasagar",), "Vaishno Devi": ("Vaishnodevi",),
     "Varanasi": ("Banaras", "Benares", "Kashi"), "Kodaikanal": ("Kodailkanal",),
-    "Coorg": ("Kodagu",), "Mahabalipuram": ("Mamallapuram",), "Prayagraj": ("Allahabad",),
+    "Coorg": ("Kodagu",), "Mahabalipuram": ("Mamallapuram",), "Prayagraj": ("Allahabad", "Prayag Raj"), "Paro": ("Para",), "Bhimashankar": ("Bhima Shankar",), "Kovalam": ("Kovalam Beach",), "Pokhara": ("Pokhra",),
 }
 
 def route_context(package):

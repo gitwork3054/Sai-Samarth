@@ -9,6 +9,8 @@ Unavailable or unsuitable files are omitted, never replaced by unrelated picture
 import hashlib
 import json
 import re
+import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 from pathlib import Path
@@ -37,6 +39,64 @@ def get_json(params):
     response.raise_for_status()
     return response.json()
 
+
+def local_record_valid(item):
+    try:
+        path = (ROOT / item['file']).resolve()
+        return path.is_relative_to(OUT.resolve()) and path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == item['sha256']
+    except (KeyError, OSError, ValueError):
+        return False
+
+
+def direct_urls(title):
+    # Commons originals use the MD5 directory of the canonical file name.
+    name = title.removeprefix('File:').replace(' ', '_')
+    digest = hashlib.md5(name.encode('utf-8')).hexdigest()
+    file = quote(name, safe='')
+    base = 'https://upload.wikimedia.org/wikipedia/commons/'
+    segment = f'{digest[0]}/{digest[:2]}/{file}'
+    suffix = '.png' if name.lower().endswith('.svg') else ''
+    return [base + segment, base + 'thumb/' + segment + '/960px-' + file + suffix,
+            base + 'thumb/' + segment + '/1280px-' + file + suffix]
+
+
+def download_image(city, title, urls):
+    key = hashlib.sha256(title.encode('utf-8')).hexdigest()[:20]
+    path = OUT / ('scenic-' + key + '.jpg')
+    for url in dict.fromkeys(urls):
+        if not url or urlparse(url).hostname != 'upload.wikimedia.org':
+            continue
+        try:
+            with requests.get(url, headers=HEADERS, timeout=(8, 20), stream=True) as response:
+                response.raise_for_status()
+                if urlparse(response.url).hostname != 'upload.wikimedia.org':
+                    continue
+                raw = bytearray()
+                for chunk in response.iter_content(65536):
+                    raw.extend(chunk)
+                    if len(raw) > 20 * 1024 * 1024:
+                        raise ValueError('photo exceeds download limit')
+            with Image.open(BytesIO(raw)) as original:
+                pic = ImageOps.exif_transpose(original).convert('RGB')
+                if min(pic.size) < 360:
+                    continue
+                pic.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+                pic.save(path, 'JPEG', quality=87, optimize=True)
+            return path
+        except (OSError, ValueError, requests.RequestException) as exc:
+            print('Scenic download failed:', city, title, str(exc)[:90], flush=True)
+    return None
+
+
+def fetch_priority(item):
+    city, title = item['city'], 'File:' + item['title']
+    path = download_image(city, title, direct_urls(title))
+    if not path:
+        return None
+    return dict(item, depicted_place=city, file=str(path.relative_to(ROOT)),
+                sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                review_status='identified_location_and_license')
+
 def fetch(record):
     city, title, info = record
     try:
@@ -48,37 +108,14 @@ def fetch(record):
         description = field("ImageDescription")
         if not author or not re.match(r"^(?:cc by(?:-sa)?(?: [0-9.]+)?(?: international| unported)?|cc0(?: [0-9.]+)?|public domain)$", licence.casefold()):
             return None
-        if REJECT.search(title + " " + description + " " + field("Categories")):
+        if REJECT.search(title + " " + description) or re.search(r"watermark|copyright violation|deletion request", field("Categories"), re.I):
             return None
-        if info.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
+        if info.get("mime") and info.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
             return None
         if min(info.get("width", 0), info.get("height", 0)) < 600:
             return None
-        key = hashlib.sha256(title.encode("utf-8")).hexdigest()[:20]
-        path = OUT / ("scenic-" + key + ".jpg")
-        for url in dict.fromkeys([info.get("thumburl"), info.get("url")]):
-            if not url or urlparse(url).hostname != "upload.wikimedia.org":
-                continue
-            try:
-                with requests.get(url, headers=HEADERS, timeout=12, stream=True) as response:
-                    response.raise_for_status()
-                    if urlparse(response.url).hostname != "upload.wikimedia.org":
-                        continue
-                    raw = bytearray()
-                    for chunk in response.iter_content(65536):
-                        raw.extend(chunk)
-                        if len(raw) > 14 * 1024 * 1024:
-                            raise ValueError("photo exceeds download limit")
-                with Image.open(BytesIO(raw)) as original:
-                    pic = ImageOps.exif_transpose(original).convert("RGB")
-                    if min(pic.size) < 360:
-                        continue
-                    pic.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
-                    pic.save(path, "JPEG", quality=87, optimize=True)
-                break
-            except (OSError, ValueError, requests.RequestException):
-                continue
-        else:
+        path = download_image(city, title, [info.get("url"), info.get("thumburl"), *direct_urls(title)])
+        if not path:
             return None
         return {"city": city, "depicted_place": city, "title": title.removeprefix("File:"),
                 "file": str(path.relative_to(ROOT)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
@@ -101,15 +138,29 @@ def main():
             key = normalized(name)
             if key not in blocked:
                 targets[key] = (city, "File:" + name)
+    # Preserve previously downloaded, checksum-verified assets even on a network failure.
+    try:
+        generated = [x for x in json.loads(MANIFEST.read_text()).get("photos", []) if local_record_valid(x)]
+    except (OSError, ValueError):
+        generated = []
+    already = {normalized(x["title"]) for x in generated}
+    priority = json.loads((DATA / "pdf_scenic_priority.json").read_text())
+    priority = [x for x in priority if normalized(x["title"]) not in already and normalized(x["title"]) not in blocked]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for entry in pool.map(fetch_priority, priority):
+            if entry:
+                generated.append(entry)
+    already = {normalized(x["title"]) for x in generated}
+    print("Priority scenic files downloaded/retained:", len(generated), flush=True)
     records = []
-    pairs = list(targets.values())
-    for i in range(0, len(pairs), 25):
-        batch = pairs[i:i+25]
+    pairs = [pair for key, pair in targets.items() if key not in already]
+    for i in range(0, len(pairs), 12):
+        batch = pairs[i:i+12]
         lookup = {normalized(title): city for city, title in batch}
         try:
             response = get_json({"action": "query", "format": "json", "prop": "imageinfo",
                                 "titles": "|".join(title for _, title in batch),
-                                "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "1600"})
+                                "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "960", "redirects": "1"})
             for page in response.get("query", {}).get("pages", {}).values():
                 title = page.get("title", "")
                 city = lookup.get(normalized(title))
@@ -118,11 +169,12 @@ def main():
                     records.append((city, title, infos[0]))
         except (requests.RequestException, ValueError):
             print("PDF scenic Commons metadata batch unavailable", i, flush=True)
-    generated = []
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    print("Commons metadata matched:", len(records), "of", len(pairs), flush=True)
+    with ThreadPoolExecutor(max_workers=3) as pool:
         for entry in pool.map(fetch, records):
             if entry:
                 generated.append(entry)
+    generated = sorted({normalized(x["title"]): x for x in generated}.values(), key=lambda x: (x["city"], x["title"]))
     MANIFEST.write_text(json.dumps({"photos": generated}, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     print("PDF scenic catalogue:", len(generated), "licensed scenic files from", len({x["city"] for x in generated}), "places", flush=True)
     missing = sorted(set(sources) - {x["city"] for x in generated})
