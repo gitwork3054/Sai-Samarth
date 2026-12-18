@@ -312,6 +312,7 @@ class TourPhotoPicker:
             return None
 
         context = (context or "").lower()
+        from .premium_cover import strip_native_width
         def score(c):
             name = c["label"].lower().strip()
             words = [word for word in re.findall(r"[a-z]{4,}", name)
@@ -320,7 +321,8 @@ class TourPhotoPicker:
             matches = sum(word in context for word in words)
             bonus = 4 if kind == c["kind"] else 0
             return (int(exact) * 50 + matches * 9 + bonus,
-                    1 if c["kind"] == "sightseeing" else 0)
+                    1 if c["kind"] == "sightseeing" else 0,
+                    strip_native_width(str(c['path'])))
         if repeating:
             selected = max(available, key=lambda c: (-self.repeat_counts.get(c["sig"], 0), *score(c)))
         else:
