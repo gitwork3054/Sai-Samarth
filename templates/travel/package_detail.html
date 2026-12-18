@@ -16,7 +16,7 @@
 <nav class="subnav" aria-label="Sections"><div class="wrap"><a href="#overview">Overview</a><a href="#itinerary">Itinerary</a><a href="#sightseeing">Sightseeing</a><a href="#gallery">Gallery</a><a href="#hotels">Hotels</a>{% if pkg.activities.all %}<a href="#optional">Optional</a>{% endif %}{% if pkg.youtube_id %}<a href="#video">Video</a>{% endif %}<a href="#info">Inclusions & info</a></div></nav>
 
 <div class="wrap d-layout">
-<div class="d-main">
+<div class="d-main{% if pkg.region == 'domestic' and hotels_by_tier %} domestic-hotel-layout{% endif %}">
   <section id="overview" class="blk"><h2>Overview</h2>
     {% if pkg.source_details.catalogue_kind == 'domestic_private_van' %}
     <p class="fine"><strong>Supplier-reference itinerary:</strong> Independently written using publicly listed route facts from Flamingo Travels. Prices are indicative{% if pkg.source_details.valid_from %} for the listed {{ pkg.source_details.valid_from }} to {{ pkg.source_details.valid_until }} travel period{% endif %}; availability and exact hotel/visit details require confirmation. This is not a confirmed booking.</p>
@@ -58,8 +58,51 @@
     {% endwith %}
   </section>
 
-  <section id="hotels" class="blk"><h2>Hotels & room categories</h2>
-    <div class="tiers">{% for tier, hs in hotels_by_tier.items %}<div class="tier"><h3>{{ tier }}</h3>{% for h in hs %}<article class="hotel hotel-detailed">{% if h.image %}<button class="hotel-photo" type="button" data-photo="{{ h.image.url }}" data-caption="{{ h.name }}"><img src="{{ h.image.url }}" alt="{{ h.name }}" loading="lazy"></button>{% elif h.image_url %}<button class="hotel-photo" type="button" data-photo="{{ h.image_url }}" data-caption="{{ h.name }}"><img src="{{ h.image_url }}" alt="{{ h.name }}" loading="lazy"></button>{% endif %}<b>{{ h.name }}</b><span class="stars" aria-label="{{ h.star_rating }} star">{% for i in "12345"|slice:h.star_rating %}★{% endfor %}</span><small>{{ h.room_category }}{% if h.city %} · {{ h.city }}{% endif %} · {{ h.nights }} night{{ h.nights|pluralize }}</small>{% if h.room_list %}<ul>{% for room in h.room_list %}<li>{{ room }}</li>{% endfor %}</ul>{% endif %}<p data-readmore>{{ h.description|linebreaksbr }}</p>{% if h.website %}<a href="{{ h.website }}" target="_blank" rel="noopener">Hotel website ↗</a>{% endif %}</article>{% endfor %}</div>{% empty %}<p class="muted">Hotel details will be shared with your quote.</p>{% endfor %}</div>
+  {% if pkg.region == 'domestic' and hotels_by_tier %}
+<style>
+.domestic-hotel-layout{min-width:0}
+#hotels.hotel-carousel{min-width:0}
+#hotels.hotel-carousel .hotel-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px;flex-wrap:wrap}
+#hotels.hotel-carousel .hotel-tools[hidden],#hotels.hotel-carousel .hotel-panel[hidden]{display:none}
+#hotels.hotel-carousel .hotel-tabs{display:flex;gap:7px;flex-wrap:wrap}
+#hotels.hotel-carousel .hotel-tab{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 18px;font:600 .85rem var(--body);cursor:pointer}
+#hotels.hotel-carousel .hotel-tab[aria-selected="true"]{background:var(--dusk);border-color:var(--dusk);color:#fff}
+#hotels.hotel-carousel .hotel-arrows{display:flex;gap:7px;align-items:center;margin-left:auto}
+#hotels.hotel-carousel .hotel-arrow{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:white;color:var(--ink);font:600 1.45rem/1 var(--body);cursor:pointer}
+#hotels.hotel-carousel .hotel-arrow:disabled{opacity:.35;cursor:default}
+#hotels.hotel-carousel .hotel-tab:focus-visible,#hotels.hotel-carousel .hotel-arrow:focus-visible,#hotels.hotel-carousel .hotel-track:focus-visible{outline:2px solid var(--lagoon);outline-offset:3px}
+#hotels.hotel-carousel .tiers{display:block;min-width:0}
+#hotels.hotel-carousel .hotel-panel{background:none;padding:0;min-width:0;margin:0 0 18px}
+#hotels.hotel-carousel .hotel-panel:last-child{margin-bottom:0}
+#hotels.hotel-carousel.is-enhanced .hotel-panel>h3{display:none}
+#hotels.hotel-carousel .hotel-track{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,44%,290px);gap:12px;align-items:stretch;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#b7b8ab transparent;padding:2px 2px 10px;min-width:0}
+#hotels.hotel-carousel .hotel-track .hotel-detailed{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0;scroll-snap-align:start;overflow-wrap:anywhere}
+#hotels.hotel-carousel .hotel-track .hotel-detailed>b{font-size:1rem;line-height:1.4}
+#hotels.hotel-carousel .hotel-track .hotel-detailed .stars{line-height:1.25}
+#hotels.hotel-carousel .hotel-track .hotel-detailed p{margin:4px 0 0;line-height:1.55}
+#hotels.hotel-carousel .hotel-track .hotel-detailed>a{margin-top:auto;align-self:flex-start}
+#hotels.hotel-carousel .hotel-track .hotel-photo img{height:auto;aspect-ratio:16/10;object-fit:cover}
+@media(max-width:650px){
+  #hotels.hotel-carousel .hotel-track{grid-auto-columns:min(82%,300px)}
+  #hotels.hotel-carousel .hotel-tab{padding:8px 12px;font-size:.8rem}
+  #hotels.hotel-carousel .hotel-tools{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){#hotels.hotel-carousel .hotel-track{scroll-behavior:auto}}
+</style>
+{% endif %}
+  <section id="hotels" class="blk{% if pkg.region == 'domestic' and hotels_by_tier %} hotel-carousel{% endif %}"><h2>Hotels & room categories</h2>
+    {% if pkg.region == 'domestic' and hotels_by_tier %}
+    <div class="hotel-tools" hidden>
+      <div class="hotel-tabs" role="tablist" aria-label="Browse hotel categories">
+        {% for tier, hs in hotels_by_tier.items %}<button class="hotel-tab" type="button" role="tab" id="hotel-tab-{{ forloop.counter }}" aria-controls="hotel-panel-{{ forloop.counter }}" aria-selected="false">{{ tier }}</button>{% endfor %}
+      </div>
+      <div class="hotel-arrows">
+        <button class="hotel-arrow" type="button" data-hotel-prev aria-label="Previous hotels">‹</button>
+        <button class="hotel-arrow" type="button" data-hotel-next aria-label="Next hotels">›</button>
+      </div>
+    </div>
+    {% endif %}
+    <div class="tiers">{% for tier, hs in hotels_by_tier.items %}<div class="tier{% if pkg.region == 'domestic' %} hotel-panel{% endif %}"{% if pkg.region == 'domestic' %} id="hotel-panel-{{ forloop.counter }}"{% endif %}><h3>{{ tier }}</h3>{% if pkg.region == 'domestic' %}<div class="hotel-track" tabindex="0" role="region" aria-label="{{ tier }} hotel options — scroll horizontally">{% endif %}{% for h in hs %}<article class="hotel hotel-detailed">{% if h.image %}<button class="hotel-photo" type="button" data-photo="{{ h.image.url }}" data-caption="{{ h.name }}"><img src="{{ h.image.url }}" alt="{{ h.name }}" loading="lazy"></button>{% elif h.image_url %}<button class="hotel-photo" type="button" data-photo="{{ h.image_url }}" data-caption="{{ h.name }}"><img src="{{ h.image_url }}" alt="{{ h.name }}" loading="lazy"></button>{% endif %}<b>{{ h.name }}</b><span class="stars" aria-label="{{ h.star_rating }} star">{% for i in "12345"|slice:h.star_rating %}★{% endfor %}</span><small>{{ h.room_category }}{% if h.city %} · {{ h.city }}{% endif %} · {{ h.nights }} night{{ h.nights|pluralize }}</small>{% if h.room_list %}<ul>{% for room in h.room_list %}<li>{{ room }}</li>{% endfor %}</ul>{% endif %}<p data-readmore>{{ h.description|linebreaksbr }}</p>{% if h.website %}<a href="{{ h.website }}" target="_blank" rel="noopener">Hotel website ↗</a>{% endif %}</article>{% endfor %}{% if pkg.region == 'domestic' %}</div>{% endif %}</div>{% empty %}<p class="muted">Hotel details will be shared with your quote.</p>{% endfor %}</div>
   </section>
 
   {% if pkg.activities.all %}<section id="optional" class="blk"><h2>Optional experiences</h2><p class="muted">Add these in the price calculator; prices update automatically.</p>
@@ -136,5 +179,61 @@
   <div class="places">{% for d in places %}{% curated_photo_url d.name as place_photo %}<a class="place" style="background:{% if d.image %}url('{{ d.image.url }}') center/cover{% elif place_photo %}url('{{ place_photo }}') center/cover{% else %}{{ d.pk|gradient }}{% endif %}" href="{% url 'packages' %}?destination={{ d.slug }}"><b>{{ d.name }}</b><small>{{ d.n }} trip{{ d.n|pluralize }}</small></a>{% endfor %}</div></section>{% endif %}
 {% if sightseeing_schema %}<script type="application/ld+json">{{ sightseeing_schema|safe }}</script>{% endif %}
 {{ config|json_script:"pkg-config" }}
+{% if pkg.region == 'domestic' and hotels_by_tier %}
+<script>
+(() => {
+  const root = document.querySelector('#hotels.hotel-carousel');
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('.hotel-tab')];
+  const panels = [...root.querySelectorAll('.hotel-panel')];
+  const prev = root.querySelector('[data-hotel-prev]'), next = root.querySelector('[data-hotel-next]');
+  let active = 0;
+  const track = () => panels[active].querySelector('.hotel-track');
+  function updateArrows() {
+    const row = track();
+    prev.disabled = row.scrollLeft <= 2;
+    next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+  }
+  function select(index, focus) {
+    active = index;
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', tab.id);
+    });
+    if (focus) tabs[index].focus();
+    requestAnimationFrame(updateArrows);
+  }
+  function move(direction) {
+    const row = track(), first = row.firstElementChild;
+    const step = first ? first.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 0) : row.clientWidth;
+    row.scrollBy({left: direction * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i, false));
+    tab.addEventListener('keydown', event => {
+      let index;
+      if (event.key === 'ArrowRight') index = (i + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') index = (i - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') index = 0;
+      else if (event.key === 'End') index = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      select(index, true);
+    });
+    panels[i].querySelector('.hotel-track').addEventListener('scroll', updateArrows, {passive:true});
+  });
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  window.addEventListener('resize', updateArrows, {passive:true});
+  root.querySelector('.hotel-tools').hidden = false;
+  root.classList.add('is-enhanced');
+  const standard = tabs.findIndex(tab => tab.textContent.trim().toLowerCase() === 'standard');
+  select(standard < 0 ? 0 : standard, false);
+})();
+</script>
+{% endif %}
 <script>window.PKG={title:"{{ pkg.title|escapejs }}",code:"{{ pkg.tour_code }}",wa:"{{ site.whatsapp_number }}",mail:"{{ site.email }}",url:"{{ request.build_absolute_uri }}"};</script>
 {% endblock %}
