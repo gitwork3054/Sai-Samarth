@@ -63,7 +63,7 @@ def cover_scrim(image):
     # Deep blue at the top and footer only, leaving daylight and sunset colour.
     band=Image.new("RGBA",(1,h))
     brightness=ImageStat.Stat(image.crop((0,0,w,int(h*.52))).convert("L")).mean[0]
-    extra=max(0,min(.25,(brightness-110)/320))
+    extra=max(0,min(.48,(brightness-105)/230))
     for y in range(h):
         t=y/(h-1)
         alpha=.10+.23*max(0,1-t/.48)**1.6+extra*max(0,1-abs(t-.29)/.35)+.58*max(0,(t-.78)/.22)**1.1

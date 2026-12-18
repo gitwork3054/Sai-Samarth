@@ -122,7 +122,7 @@ class CompactBrochure(Brochure):
         step = size*.94
         chosen_mask = None
         if foreground is not None:
-            for shift in (0, 18, -12, 34):
+            for shift in (0, 12, -12, 24, -24, 36, 48, 60, 72, 84, 96, 108):
                 candidate_top = top - shift
                 masks = []
                 for idx, line in enumerate(lines):
@@ -312,24 +312,37 @@ class CompactBrochure(Brochure):
         c.setStrokeColor(ORANGE)
         c.setLineWidth(1.65)
         c.line(left + 3, top - 13, left + 3, top - height + 12)
-        y = top - 13
+        dense = height < 58
+        head_style = self.compact_head
+        body_style = self.compact_body
+        if dense:
+            head_style = ParagraphStyle("dense-heading", parent=self.compact_head,
+                                        fontSize=10.3, leading=11.8)
+            body_style = ParagraphStyle("dense-body", parent=self.compact_body,
+                                        fontSize=7.5, leading=9.8)
+        y = top - (7 if dense else 11)
         c.setFillColor(ORANGE)
-        c.setFont("TripBold", 7)
+        c.setFont("TripBold", 6.6 if dense else 7)
         c.drawString(left + pad, y, txt(eyebrow).upper()[:58])
-        y -= 5
-        heading = limit_text(headline, self.compact_head, width, max(13, height * .32))
-        p = Paragraph(html.escape(heading, quote=False), self.compact_head)
+        y -= 3 if dense else 5
+        # Reserve at least one body line even on the six-row itinerary pages.
+        remaining = y - (top-height+4)
+        heading_budget = max(head_style.leading, min(head_style.leading*2,
+                             remaining-body_style.leading-3))
+        heading = limit_text(headline, head_style, width, heading_budget)
+        p = Paragraph(html.escape(heading, quote=False), head_style)
         _, hh = p.wrap(width, 9999)
         p.drawOn(c, left + pad, y - hh)
-        y -= hh + 4
-        space = max(0, y - (top - height + 10))
-        if space >= 10:
-            short = limit_text(body, self.compact_body, width, space)
+        y -= hh + (2 if dense else 4)
+        space = max(0, y - (top - height + 4))
+        if space >= body_style.leading:
+            short = limit_text(body, body_style, width, space)
             if short:
                 para = Paragraph(html.escape(short, quote=False).replace("\n", "<br/>"),
-                                 self.compact_body)
+                                 body_style)
                 _, bh = para.wrap(width, 9999)
-                para.drawOn(c, left + pad, y - bh)
+                if bh <= space:
+                    para.drawOn(c, left + pad, y - bh)
 
     def render(self):
         p, site = self.p, self.site
