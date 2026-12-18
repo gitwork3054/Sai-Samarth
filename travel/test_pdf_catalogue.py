@@ -34,6 +34,7 @@ class WholeCataloguePdfAudit(TestCase):
         incomplete_photo_pages = []
         pages_without_photo = []
         categories = {}
+        depth_effect_covers = 0
         with patch("travel.pdf_photo_picker.TourPhotoPicker._commons_photo", return_value=None), \
              patch("travel.pdf_photo_picker.fetch_trusted_photo", return_value=None):
             packages = Package.objects.filter(is_active=True).select_related("destination")
@@ -67,6 +68,7 @@ class WholeCataloguePdfAudit(TestCase):
                         original()
                     brochure.scenic_footer = capture
                     data = brochure.render()
+                    depth_effect_covers += int(brochure.cover_depth_applied)
                     missing = int(not brochure.photo) + sum(x is None for x in observed)
                     if missing:
                         pages_without_photo.append((pkg.slug, missing))
@@ -81,14 +83,14 @@ class WholeCataloguePdfAudit(TestCase):
                         resources = page["/Resources"].get_object()
                         images = resources.get("/XObject")
                         images = images.get_object() if images else {}
-                        # Footers use an actual 1050x350 raster. A logo or the
+                        # Footers use an actual 1050x510 raster. A logo or the
                         # 2-pixel cover overlay cannot satisfy this check.
                         scenic = [ref.get_object() for ref in images.values()
                                   if ref.get_object().get("/Subtype") == "/Image"
                                   and int(ref.get_object().get("/Width", 0)) >= 360
                                   and int(ref.get_object().get("/Height", 0)) >= 300]
                         if index > 1:
-                            scenic = [x for x in scenic if int(x.get("/Width", 0)) == 1050 and int(x.get("/Height", 0)) == 350]
+                            scenic = [x for x in scenic if int(x.get("/Width", 0)) == 1050 and int(x.get("/Height", 0)) == 510]
                         if not scenic:
                             problems.append(f"{pkg.slug}: no scenic raster embedded on page {index}")
                     if not (1 <= n_pages <= 15):
@@ -97,7 +99,7 @@ class WholeCataloguePdfAudit(TestCase):
                     problems.append(pkg.slug + ": " + type(exc).__name__ + ": " + str(exc)[:160])
         print("CATALOGUE_PDF_AUDIT categories=", categories, "pages_without_photo=", pages_without_photo, "packages_checked=", seen,
               "insufficient_approved_photos=", len(empty_photo_pools),
-              "render_errors=", len(problems),
+              "render_errors=", len(problems), "depth_effect_covers=", depth_effect_covers,
               "packages_needing_more_distinct_photos=", len(incomplete_photo_pages),
               "total_missing_distinct_photos=", sum(deficit for _slug, deficit in incomplete_photo_pages))
         if empty_photo_pools:
@@ -105,3 +107,25 @@ class WholeCataloguePdfAudit(TestCase):
         self.assertGreaterEqual(categories.get("group", 0), 27, "Group tours were not loaded")
         self.assertGreaterEqual(seen, 105, "Full imported tour catalogue was not loaded")
         self.assertFalse(problems, "PDF issues: " + "; ".join(problems[:20]))
+
+class PremiumCoverLayoutTests(TestCase):
+    def test_condensed_title_fits_short_and_long_names(self):
+        from travel.pdf import _fonts
+        from travel.premium_cover import register_cover_font, title_layout
+        from reportlab.pdfbase import pdfmetrics
+        _fonts()
+        font=register_cover_font()
+        for title in ("JAIPUR", "AYODHYA PRAYAGRAJ", "KULLU MANALI DALHOUSIE",
+                      "ANDAMAN PORT BLAIR HAVELOCK NEIL ISLAND"):
+            lines,size,scale=title_layout(title,396,font)
+            self.assertEqual(" ".join(lines),title)
+            self.assertLessEqual(len(lines),3)
+            for line in lines:
+                self.assertLessEqual(pdfmetrics.stringWidth(line,font,size)*scale,396.01)
+
+    def test_scenic_fade_uses_real_photo_dimensions(self):
+        from PIL import Image
+        from travel.premium_cover import scenic_photo, skyline_mask
+        sample=Image.new("RGB",(1200,700),(120,160,190))
+        self.assertEqual(scenic_photo(sample).size,(1050,510))
+        self.assertIsNone(skyline_mask(sample))

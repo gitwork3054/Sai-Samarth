@@ -18,8 +18,8 @@ from .cinematic_pdf import (
 
 MAX_PAGES = 15
 MAX_DAY_PAGES = 7
-CONTENT_TOP = 450
-CONTENT_BOTTOM = 190
+CONTENT_TOP = 490
+CONTENT_BOTTOM = 208
 CONTENT_HEIGHT = CONTENT_TOP - CONTENT_BOTTOM
 
 
@@ -65,11 +65,11 @@ class CompactBrochure(Brochure):
             )
         self.compact_body = ParagraphStyle(
             "compact-body", fontName="TripRegular",
-            fontSize=7.9, leading=11.2, textColor=WHITE
+            fontSize=8.5, leading=12.0, textColor=WHITE
         )
         self.compact_head = ParagraphStyle(
             "compact-heading", fontName="TripBold",
-            fontSize=10.8, leading=13.5, textColor=ORANGE
+            fontSize=12.2, leading=14.8, textColor=ORANGE
         )
 
     def photo_credit(self, photo, y):
@@ -88,113 +88,176 @@ class CompactBrochure(Brochure):
             self.c.linkURL(url.group(0).rstrip("."), (LEFT, y-1, RIGHT, y+7), relative=0)
 
     def cover(self):
-        """Photographic full-bleed cover based on the supplied Jaipur sample."""
-        from PIL import Image as PILImage, ImageOps
+        """Full-bleed photography with the destination title behind its skyline."""
+        from PIL import Image as PILImage, ImageStat
         from reportlab.lib.utils import ImageReader
-        from .cinematic_pdf import photo_overlay_image, photo_focal_point
+        from .cinematic_pdf import photo_focal_point
+        from .premium_cover import cover_photo, cover_scrim, skyline_mask, title_layout, register_cover_font
         c = self.c
         self.page = 1
         c.setFillColor(INK)
         c.rect(0, 0, W, H, fill=1, stroke=0)
+        background = foreground = None
         if self.photo:
             try:
                 with PILImage.open(self.photo) as raw:
-                    pic = ImageOps.exif_transpose(raw).convert("RGB")
-                    iw, ih = pic.size
-                    factor = max(W / iw, H / ih)
-                    pw, ph = iw * factor, ih * factor
-                    fx, fy = photo_focal_point(self.photo)
-                    px = min(0, max(W - pw, W / 2 - fx * pw))
-                    py = min(0, max(H - ph, H / 2 - fy * ph))
-                    c.drawImage(ImageReader(pic), px, py, width=pw, height=ph)
+                    pic = cover_photo(raw, photo_focal_point(self.photo))
+                background = cover_scrim(pic)
+                foreground = skyline_mask(pic)
+                c.drawImage(ImageReader(background), 0, 0, width=W, height=H)
             except (OSError, ValueError):
                 self.photo = None
+                background = foreground = None
         if not self.photo:
-            # The absence of an accurate photo must never fabricate scenery.
-            # Brand styling stays readable while new media is sourced.
             c.setFillColor(colors.HexColor("#40334D"))
             c.rect(0, 0, W, H, fill=1, stroke=0)
-        c.drawImage(photo_overlay_image(), 0, 0, width=W, height=H, mask="auto")
-        # The supplied brochure has the Sai Samarth logo at the top LEFT,
-        # while the state/country label sits in the top RIGHT.
+
+        destination = txt(self.p.destination.name)
+        title = txt(self.p.title) if destination.lower().endswith("packages") else destination
+        font = register_cover_font()
+        lines, size, scale = title_layout(title.upper(), W-2*LEFT, font)
+        # Try a few nearby placements. Never hide an entire word or large
+        # parts of the title just to create the effect.
+        top = H - 110
+        step = size*.94
+        chosen_mask = None
+        if foreground is not None:
+            for shift in (0, 18, -12, 34):
+                candidate_top = top - shift
+                masks = []
+                for idx, line in enumerate(lines):
+                    baseline = candidate_top - size*.81 - idx*step
+                    line_w = pdfmetrics.stringWidth(line, font, size)*scale
+                    box = (round(LEFT*2), round((H-baseline-size*.81)*2),
+                           round((LEFT+line_w)*2), round((H-baseline)*2))
+                    masks.append(ImageStat.Stat(foreground.crop(box)).mean[0]/255)
+                    # Check individual letters as well: a small aggregate
+                    # overlap must never swallow a whole ending or word.
+                    left=LEFT
+                    for letter in line:
+                        span=pdfmetrics.stringWidth(letter,font,size)*scale
+                        if letter.strip() and span>1:
+                            glyph_box=(round(left*2), box[1], round((left+span)*2), box[3])
+                            if ImageStat.Stat(foreground.crop(glyph_box)).mean[0]/255 > .48:
+                                masks.append(1)
+                        left+=span
+                if max(masks, default=0) <= .23 and max(masks, default=0) >= .014:
+                    top = candidate_top
+                    chosen_mask = foreground
+                    break
+        c.saveState()
+        c.setFillColor(colors.HexColor("#FFFFFF"))
+        for idx, line in enumerate(lines):
+            baseline = top - size*.81 - idx*step
+            text = c.beginText(LEFT, baseline)
+            text.setFont(font, size)
+            text.setHorizScale(scale*100)
+            text.textOut(line)
+            c.drawText(text)
+        c.restoreState()
+        last_baseline = top - size*.81 - (len(lines)-1)*step
+        self.cover_depth_applied = chosen_mask is not None
+        if chosen_mask is not None and background is not None:
+            # Repaint only the original foreground silhouette across the
+            # lettering. The rest of the photograph is never fabricated.
+            y0 = max(0, int((H-top-2)*2))
+            y1 = min(background.height, int((H-last_baseline+3)*2))
+            box = (0, y0, background.width, y1)
+            front = background.crop(box).convert("RGBA")
+            front.putalpha(chosen_mask.crop(box))
+            c.drawImage(ImageReader(front), 0, H-y1/2, width=W,
+                        height=(y1-y0)/2, mask="auto")
+
+        # Branding above the photograph and over the cutout, as in the sample.
         c.setFillColor(WHITE)
-        c.roundRect(LEFT, H - 79, 130, 55, 9, fill=1, stroke=0)
+        c.roundRect(LEFT, H-79, 130, 55, 8, fill=1, stroke=0)
         if self.logo:
             try:
-                c.drawImage(self.logo, LEFT + 8, H - 73, width=114, height=42,
+                c.drawImage(self.logo, LEFT+8, H-73, width=114, height=42,
                             preserveAspectRatio=True, anchor="c", mask="auto")
             except Exception:
                 c.setFillColor(INK)
                 c.setFont("TripBold", 11)
-                c.drawString(LEFT + 11, H - 57, "SAI SAMARTH")
+                c.drawString(LEFT+11, H-57, "SAI SAMARTH")
         else:
             c.setFillColor(INK)
             c.setFont("TripBold", 11)
-            c.drawString(LEFT + 11, H - 57, "SAI SAMARTH")
-        c.setFillColor(ORANGE)
-        c.setFont("TripBold", 9)
-        place_label = txt(self.p.destination.state_or_country or self.p.destination.name)
-        c.drawRightString(RIGHT, H - 38, place_label[:32].upper())
-        destination = txt(self.p.destination.name)
-        # A regional collection label is not the traveller's actual route.
-        title = txt(self.p.title) if destination.lower().endswith("packages") else destination
-        title = title.upper()
-        # Large editorial typography, wrapping only at words.
-        import textwrap
-        lines = textwrap.wrap(title.replace("-", " - "), width=14,
-                              break_long_words=False, break_on_hyphens=False)
-        if not lines:
-            lines = ["YOUR JOURNEY"]
-        if len(lines) > 3:
-            lines = lines[:2] + [" ".join(lines[2:])]
+            c.drawString(LEFT+11, H-57, "SAI SAMARTH")
+        c.setFillColor(colors.HexColor("#FFCC4D"))
+        place = txt(self.p.destination.state_or_country or destination).upper()
+        label_size = 10
+        while label_size > 6 and pdfmetrics.stringWidth(place,"TripBold",label_size)>W-180:
+            label_size -= .5
+        c.setFont("TripBold", label_size)
+        c.drawRightString(RIGHT, H-38, place)
+        info = ParagraphStyle("cover-info", fontName="TripRegular", fontSize=12,
+                              leading=17, textColor=WHITE)
+        y = last_baseline-19
+        package_title = txt(self.p.title)
+        if package_title.casefold() != title.casefold():
+            label = limit_text(package_title, info, CARD_W, 34)
+            y -= self.draw_text(label, LEFT, y, info, CARD_W)+4
+        duration = txt(self.p.duration_label)
+        if self.customization and self.customization.get("departure_city"):
+            duration += " | From " + txt(self.customization["departure_city"])
+        self.draw_text(duration, LEFT, y, info, CARD_W)
+        c.setStrokeColor(colors.HexColor("#FFCC4D"))
+        c.setLineWidth(1.2)
+        c.line(LEFT, 74, LEFT+50, 74)
         c.setFillColor(WHITE)
-        cursor = 475 if len(lines) < 3 else 510
-        for line in lines:
-            size = 76
-            while size > 26 and pdfmetrics.stringWidth(line, "TripBold", size) > W - 42:
-                size -= 2
-            c.setFont("TripBold", size)
-            c.drawString(LEFT, cursor, line)
-            cursor -= size * 1.1
-        c.setFont("TripRegular", 14)
-        c.drawString(LEFT, max(cursor - 8, 158), txt(self.p.title)[:53])
-        c.setFont("TripRegular", 11)
-        c.drawString(LEFT, max(cursor - 29, 136), txt(self.p.duration_label))
-        c.setStrokeColor(ORANGE)
-        c.setLineWidth(1.25)
-        c.line(LEFT, 97, LEFT + 55, 97)
-        c.setFont("TripRegular", 9)
-        c.drawString(LEFT, 75, "YOUR DESTINATION. YOUR STORY.")
-        c.setFont("TripBold", 8)
-        c.drawString(LEFT, 44, "SAI SAMARTH HOLIDAYS")
-        if self.photo:
-            self.photo_credit(self.photo, 30)
+        c.setFont("TripBold", 9)
+        c.drawString(LEFT, 54, "SAI SAMARTH HOLIDAYS")
         code = txt(self.p.tour_code)
         if code:
-            c.drawRightString(RIGHT, 44, code)
+            c.drawRightString(RIGHT, 54, code)
+        if self.photo:
+            self.photo_credit(self.photo, 35)
         c.showPage()
 
+    def begin_page(self, kicker, headline, subtitle, continuation=False):
+        """Reference-style navy pages flowing into colourful full-width scenery."""
+        if self.page >= 2:
+            self.c.showPage()
+        self.page += 1
+        self.section = (kicker, headline, subtitle)
+        c = self.c
+        c.setFillColor(INK)
+        c.rect(0, 0, W, H, fill=1, stroke=0)
+        self.scenic_footer()
+        self.logo_box()
+        c.setFillColor(ORANGE)
+        c.setFont("TripBold", 8.5)
+        c.drawString(LEFT, 629, kicker.upper())
+        head = ParagraphStyle("premium-heading", fontName="TripBold", fontSize=25,
+                              leading=28, textColor=WHITE)
+        sub = ParagraphStyle("premium-subtitle", fontName="TripRegular", fontSize=9,
+                             leading=13, textColor=MUTED)
+        y = 600-self.draw_text(headline,LEFT,600,head,CARD_W)-5
+        y -= self.draw_text(subtitle,LEFT,y,sub,CARD_W)
+        c.setStrokeColor(ORANGE)
+        c.setLineWidth(1.25)
+        c.line(LEFT,max(CONTENT_TOP+6,y-7),RIGHT,max(CONTENT_TOP+6,y-7))
+        c.setFillColor(WHITE)
+        c.setFont("TripRegular",7)
+        c.drawString(LEFT,21,"SAI SAMARTH HOLIDAYS  /  ITINERARY")
+        c.setFont("TripBold",7)
+        c.drawRightString(RIGHT,21,f"{self.page:02d}")
+        self.y=CONTENT_TOP
+        self._page_photo=None
+
     def scenic_footer(self):
-        # Keep the selected destination photo crisp but compact, so content
-        # can fit in at most 15 pages without covering the text.
         if not self._page_photo:
             return
-        from PIL import Image as PILImage, ImageOps
+        from PIL import Image as PILImage
         from reportlab.lib.utils import ImageReader
-        photo = self._page_photo
+        from .premium_cover import scenic_photo
+        photo=self._page_photo
         try:
             with PILImage.open(photo) as raw:
-                image = ImageOps.fit(ImageOps.exif_transpose(raw).convert("RGB"),
-                                    (1050, 350), method=PILImage.Resampling.BICUBIC)
-                self.c.drawImage(ImageReader(image), 0, 35, width=W, height=140)
-                self.c.saveState()
-                self.c.setFillColor(INK)
-                if hasattr(self.c, "setFillAlpha"):
-                    self.c.setFillAlpha(.2)
-                self.c.rect(0, 35, W, 140, stroke=0, fill=1)
-                self.c.restoreState()
-                self.photo_credit(photo, 40)
-        except (OSError, ValueError):
+                image=scenic_photo(raw)
+            self.c.drawImage(ImageReader(image),0,0,width=W,height=218.57)
+            self.photo_credit(photo,8)
+        except (OSError,ValueError):
             pass
 
     def section_page(self, section, title, subtitle, entries, photo=None):
@@ -447,3 +510,4 @@ class CompactBrochure(Brochure):
 
 def build_compact_pdf(package, site, customization=None):
     return CompactBrochure(package, site, customization).render()
+
