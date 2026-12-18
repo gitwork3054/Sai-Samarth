@@ -67,6 +67,17 @@ class CompactBrochure(Brochure):
         self.previous_cover = self.photo
         from .pdf_cover_refresh import refresh_cover
         self.photo = refresh_cover(package, self.photo, self.photos)
+        if self.photo != self.previous_cover:
+            # Reserve the refreshed cover, freeing the former cover for use
+            # on inside pages. This maintains existing unique-photo behaviour.
+            old_sig = self.photo_picker._fingerprint(self.previous_cover) if self.previous_cover else None
+            new_sig = self.photo_picker._fingerprint(self.photo) if self.photo else None
+            if old_sig:
+                self.photo_picker.used.discard(old_sig)
+                self.photo_picker.repeat_counts.pop(old_sig, None)
+            if new_sig:
+                self.photo_picker.used.add(new_sig)
+                self.photo_picker.repeat_counts[new_sig] = 1
         self._photo_attributions = []
         self.compact_body = ParagraphStyle(
             "compact-body", fontName="TripRegular",

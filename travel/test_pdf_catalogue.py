@@ -37,6 +37,11 @@ class WholeCataloguePdfAudit(TestCase):
         depth_effect_covers = 0
         refreshed_covers = 0
         retained_covers = []
+        import json
+        from pathlib import Path
+        from django.conf import settings
+        reviewed = json.loads((Path(settings.BASE_DIR) / 'travel/data/pdf_cover_reviewed.json').read_text())
+        reviewed_seen = set()
         with patch("travel.pdf_photo_picker.TourPhotoPicker._commons_photo", return_value=None), \
              patch("travel.pdf_photo_picker.fetch_trusted_photo", return_value=None):
             packages = Package.objects.filter(is_active=True).select_related("destination")
@@ -86,7 +91,10 @@ class WholeCataloguePdfAudit(TestCase):
                     reader = PdfReader(io.BytesIO(data))
                     n_pages = len(reader.pages)
                     from travel.pdf_cover_refresh import cover_index
-                    from pathlib import Path
+                    if pkg.slug in reviewed:
+                        reviewed_seen.add(pkg.slug)
+                        if not brochure.photo or Path(brochure.photo).name != reviewed[pkg.slug]["file"]:
+                            problems.append(pkg.slug + ": individually reviewed cover was not selected")
                     cover_city=cover_index().get(Path(brochure.photo).name, {}).get('city') if brochure.photo else None
                     if pkg.title.casefold() == 'kashmir with vaishnodevi' and cover_city not in ('Gulmarg','Pahalgam','Srinagar'):
                         problems.append(pkg.slug + ': Kashmir cover did not show a scenic Kashmir stop')
@@ -126,6 +134,7 @@ class WholeCataloguePdfAudit(TestCase):
             print("CATALOGUE_PDF_NEEDS_PHOTOS", ",".join(empty_photo_pools[:140]))
         self.assertGreaterEqual(categories.get("group", 0), 27, "Group tours were not loaded")
         self.assertGreaterEqual(seen, 105, "Full imported tour catalogue was not loaded")
+        self.assertEqual(reviewed_seen, set(reviewed), 'Reviewed catalogue differs from imported tours')
         self.assertFalse(problems, "PDF issues: " + "; ".join(problems[:20]))
 
 class PremiumCoverLayoutTests(TestCase):
