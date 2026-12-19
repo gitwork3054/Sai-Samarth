@@ -1,0 +1,31 @@
+name: Prepare named sightseeing photographs
+on:
+  push:
+    branches: [sightseeing-photo-review]
+    paths: ['.github/workflows/sightseeing-photo-review.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests Pillow beautifulsoup4
+      - run: python scripts/fetch_sightseeing_photos.py
+      - name: Persist licensed attraction photo catalogue
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add travel/data/sightseeing_photos.json static/img/sightseeing
+          if ! git diff --staged --quiet; then
+            git commit -m "Store licensed named sightseeing photos"
+            git push
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sightseeing-photo-coverage
+          path: sightseeing-review.json
