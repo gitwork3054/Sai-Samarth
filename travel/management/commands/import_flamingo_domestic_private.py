@@ -20,6 +20,18 @@ from travel import models as m
 from travel.curated_photos import photo_url
 
 DATA_PATH = Path(__file__).resolve().parents[2] / "data/flamingo_domestic_private_vans.json"
+HOTEL_DESCRIPTION_PATH = DATA_PATH.with_name("hotel_descriptions.json")
+HOTEL_PLACEHOLDER = "Example property from a public supplier listing, not an allocation or booking guarantee."
+
+def load_hotel_descriptions():
+    if not HOTEL_DESCRIPTION_PATH.is_file():
+        return {}
+    return json.loads(HOTEL_DESCRIPTION_PATH.read_text(encoding="utf-8"))
+
+def hotel_summary(descriptions, city, name):
+    key = f"{city[:80]}|{name[:120]}"
+    return descriptions.get(key, {}).get("description") or HOTEL_PLACEHOLDER
+
 SOURCE_HOST = "www.flamingotravels.co.in"
 DEMO_MARKER = "This is a demo description:"
 REGION_FIXES = {
@@ -194,6 +206,8 @@ class Command(BaseCommand):
             self.stdout.write(f"Verified {len(records)} private-van records ({prices} with published prices); no changes made.")
             return
 
+        hotel_descriptions = load_hotel_descriptions()
+        refreshed_hotel_descriptions = 0
         family, _ = m.Audience.objects.get_or_create(
             name="Family", defaults={"description": "Travel with family and friends"}
         )
@@ -224,6 +238,17 @@ class Command(BaseCommand):
                     package = m.Package.objects.filter(tour_code=external_code).first()
                 if (package and package.is_active and
                         (package.source_details or {}).get("sync_fingerprint") == digest):
+                    # Refresh only the original supplier placeholder, preserving
+                    # administrator-authored descriptions and all other hotel fields.
+                    changed_hotels = []
+                    for hotel in package.hotels.filter(description=HOTEL_PLACEHOLDER):
+                        description = hotel_summary(hotel_descriptions, hotel.city, hotel.name)
+                        if description != HOTEL_PLACEHOLDER:
+                            hotel.description = description
+                            changed_hotels.append(hotel)
+                    if changed_hotels:
+                        m.Hotel.objects.bulk_update(changed_hotels, ["description"])
+                        refreshed_hotel_descriptions += len(changed_hotels)
                     skipped += 1
                     continue
                 if not package:
@@ -323,7 +348,7 @@ class Command(BaseCommand):
                         city=hotel["city"][:80], nights=int(hotel["nights"]),
                         star_rating=int(hotel.get("stars") or 0),
                         room_category=("Supplier option: " + (hotel.get("category") or "Unspecified"))[:120],
-                        description="Example property from a public supplier listing, not an allocation or booking guarantee."
+                        description=hotel_summary(hotel_descriptions, hotel["city"], hotel["example"])
                     )
                     for hotel in row.get("hotel_examples", [])[:12] if hotel.get("example")
                 ])
@@ -348,7 +373,7 @@ class Command(BaseCommand):
             ).exclude(source_url__in=source_urls).update(is_active=False)
         self.stdout.write(self.style.SUCCESS(
             f"Verified domestic private-van catalogue: {len(records)} records; "
-            f"updated {updated}, unchanged {skipped}; hid {hidden} generated individual demos; "
+            f"updated {updated}, unchanged {skipped}; refreshed {refreshed_hotel_descriptions} hotel descriptions; hid {hidden} generated individual demos; "
             f"retired {retired} no-longer-listed private tours. "
             "All group, corporate, manually created and historical booking records preserved."
         ))
