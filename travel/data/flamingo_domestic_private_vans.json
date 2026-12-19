@@ -1,20 +1,20 @@
 {
   "source": "https://www.flamingotravels.co.in/india-tour-packages",
-  "retrieved_at": "2026-12-19T08:27:56.685903+00:00",
+  "retrieved_at": "2026-11-20T07:52:00.031494+00:00",
   "kind": "indian_domestic_private_van_facts",
-  "total": 75,
-  "source_catalogue_count": 75,
+  "total": 78,
+  "source_catalogue_count": 78,
   "coverage": {
-    "andaman": 5,
+    "andaman": 6,
     "delhi": 4,
     "goa": 0,
     "golden-triangle": 3,
     "gujarat": 3,
     "himachal-pradesh": 6,
     "hyderabad": 0,
-    "jammu-kashmir": 2,
+    "jammu-kashmir": 4,
     "karnataka": 12,
-    "kashmir-packages-from-ahmedabad": 2,
+    "kashmir-packages-from-ahmedabad": 4,
     "kerala": 15,
     "lakshadweep": 0,
     "leh": 0,
@@ -671,6 +671,239 @@
       "private_vehicle_mentioned": true,
       "flight_not_included": true,
       "starting_price_inr": 25500,
+      "valid_from": "2027-01-16",
+      "valid_until": "2027-03-31",
+      "price_source": "Flamingo domestic Private Van Tour catalogue",
+      "listed_states": [
+        "Andaman & Nicobar"
+      ],
+      "source_categories": [
+        "andaman"
+      ],
+      "listed_services": [
+        "Hotels",
+        "Meal",
+        "Private Transfer",
+        "Sightseeing"
+      ],
+      "detail_discrepancy": false,
+      "tags": []
+    },
+    {
+      "source_url": "https://www.flamingotravels.co.in/india-tour-packages/andaman-holiday-tour-packages/best-of-port-blair-and-havelock-4nights/f4066",
+      "supplier": "Flamingo Travels",
+      "title": "Best Of Port Blair & Havelock",
+      "tour_code_supplier": "FIT/4066",
+      "category": "andaman",
+      "region_label": "Andaman & Nicobar",
+      "type": "private_van",
+      "days": 5,
+      "nights": 4,
+      "route": [
+        {
+          "city": "Port Blair",
+          "nights": 2
+        },
+        {
+          "city": "Havelock Island",
+          "nights": 2
+        }
+      ],
+      "sightseeing": [
+        {
+          "city": "Port Blair",
+          "name": "Corbyn’s Cove Beach"
+        },
+        {
+          "city": "Port Blair",
+          "name": "Cellular Jail"
+        },
+        {
+          "city": "Port Blair",
+          "name": "The Light & Sound Show at cellular Jail"
+        },
+        {
+          "city": "Port Blair",
+          "name": "Chidiya Tapu Tour Andaman"
+        },
+        {
+          "city": "Port Blair",
+          "name": "North Bay Island"
+        },
+        {
+          "city": "Port Blair",
+          "name": "Ross Island"
+        },
+        {
+          "city": "Havelock Island",
+          "name": "Radhanagar Beach"
+        },
+        {
+          "city": "Havelock Island",
+          "name": "Elephant Beach"
+        }
+      ],
+      "hotel_examples": [
+        {
+          "city": "Port Blair",
+          "nights": 2,
+          "example": "THE PEARL, Hotel",
+          "stars": 3,
+          "category": "Budget"
+        },
+        {
+          "city": "Havelock Island",
+          "nights": 2,
+          "example": "Hotel Golden Pebble",
+          "stars": 4,
+          "category": "Budget"
+        },
+        {
+          "city": "Port Blair",
+          "nights": 2,
+          "example": "Aparupa Ambience",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Havelock Island",
+          "nights": 2,
+          "example": "De Havelock Queen",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Havelock Island",
+          "nights": 2,
+          "example": "Blue Bird Resort",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Havelock Island",
+          "nights": 2,
+          "example": "The Ocean Blue Resort",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Port Blair",
+          "nights": 2,
+          "example": "Hotel Darwin City",
+          "stars": 3,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Port Blair",
+          "nights": 2,
+          "example": "Hotel The G International",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Havelock Island",
+          "nights": 2,
+          "example": "Senses Havelock",
+          "stars": 3,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Havelock Island",
+          "nights": 2,
+          "example": "Havelock Gateway Hotel",
+          "stars": 3,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Port Blair",
+          "nights": 2,
+          "example": "Kalki",
+          "stars": 3,
+          "category": "Premium"
+        },
+        {
+          "city": "Port Blair",
+          "nights": 2,
+          "example": "Hotel Bell Elite",
+          "stars": 3,
+          "category": "Premium"
+        },
+        {
+          "city": "Havelock Island",
+          "nights": 2,
+          "example": "TSG Blue Resort",
+          "stars": 3,
+          "category": "Premium"
+        },
+        {
+          "city": "Havelock Island",
+          "nights": 2,
+          "example": "Lemon Grass Resort & Spa Havelock",
+          "stars": 5,
+          "category": "Premium"
+        },
+        {
+          "city": "Port Blair",
+          "nights": 2,
+          "example": "Lemon Tree Hotel, Port Blair",
+          "stars": 4,
+          "category": "Luxury"
+        },
+        {
+          "city": "Havelock Island",
+          "nights": 2,
+          "example": "Tilar Siro, Andamans - CGH Earth",
+          "stars": 4,
+          "category": "Luxury"
+        }
+      ],
+      "meals": {
+        "breakfast": 4,
+        "dinner": 4
+      },
+      "day_facts": [
+        {
+          "day_number": 1,
+          "route_label": "Land at Port Blair - Corbyn's Cove Beach + Cellular Jail + Sound & Light Show at Cellular Jail",
+          "meals": "Dinner",
+          "attractions": [
+            "Cellular Jail"
+          ]
+        },
+        {
+          "day_number": 2,
+          "route_label": "Port Blair - Havelock (Swaraj Dweep) - Afternoon visit to Beach No 7",
+          "meals": "Breakfast, Dinner",
+          "attractions": [
+            "Radhanagar Beach"
+          ]
+        },
+        {
+          "day_number": 3,
+          "route_label": "Havelock (Swaraj Dweep) - Elephant Beach",
+          "meals": "Breakfast, Dinner",
+          "attractions": [
+            "Elephant Beach"
+          ]
+        },
+        {
+          "day_number": 4,
+          "route_label": "Havelock (Swaraj Dweep) - Port Blair – Day at leisure",
+          "meals": "Breakfast, Dinner",
+          "attractions": [
+            "Ross Island"
+          ]
+        },
+        {
+          "day_number": 5,
+          "route_label": "Port Blair Airport",
+          "meals": "Breakfast",
+          "attractions": []
+        }
+      ],
+      "private_vehicle_mentioned": true,
+      "flight_not_included": true,
+      "starting_price_inr": 19450,
       "valid_from": "2027-01-16",
       "valid_until": "2027-03-31",
       "price_source": "Flamingo domestic Private Van Tour catalogue",
@@ -4623,6 +4856,314 @@
       "tags": []
     },
     {
+      "source_url": "https://www.flamingotravels.co.in/india-tour-packages/jammu-kashmir-holiday-tour-packages/best-of-kashmir-5nights/f2745",
+      "supplier": "Flamingo Travels",
+      "title": "Best of Kashmir",
+      "tour_code_supplier": "FIT/2745",
+      "category": "jammu-kashmir",
+      "region_label": "Jammu & Kashmir",
+      "type": "private_van",
+      "days": 6,
+      "nights": 5,
+      "route": [
+        {
+          "city": "Srinagar",
+          "nights": 1
+        },
+        {
+          "city": "Srinagar",
+          "nights": 1
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2
+        }
+      ],
+      "sightseeing": [
+        {
+          "city": "Gulmarg",
+          "name": "Gulmarg City"
+        },
+        {
+          "city": "Srinagar",
+          "name": "Srinagar City"
+        },
+        {
+          "city": "Srinagar",
+          "name": "Enjoy a Shikara Ride on Dal Lake"
+        },
+        {
+          "city": "Srinagar",
+          "name": "Shalimar Bagh Mughal Garden"
+        },
+        {
+          "city": "Srinagar",
+          "name": "Hazratbal Shrine Mosque"
+        },
+        {
+          "city": "Srinagar",
+          "name": "Chashma Shahi Garden"
+        },
+        {
+          "city": "Srinagar",
+          "name": "Nishat Bagh"
+        },
+        {
+          "city": "Pahalgam",
+          "name": "Pahalgam City"
+        },
+        {
+          "city": "Pahalgam",
+          "name": "Aru Valley / chandanwari (Car included)"
+        },
+        {
+          "city": "Pahalgam",
+          "name": "Pampore (Famous for Saffron Felid)"
+        }
+      ],
+      "hotel_examples": [
+        {
+          "city": "Srinagar",
+          "nights": 1,
+          "example": "Dastan Group of House boat",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 1,
+          "example": "Meena Group Houseboats",
+          "stars": 4,
+          "category": "Standard"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 1,
+          "example": "The Grand Kaisar",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 1,
+          "example": "Hotel Paisley Palace",
+          "stars": 4,
+          "category": "Standard"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 1,
+          "example": "Hotel Central Park",
+          "stars": 4,
+          "category": "Standard"
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1,
+          "example": "Grand Mumtaz Resorts Gulmarg",
+          "stars": 4,
+          "category": "Standard"
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1,
+          "example": "Hotel Pine Spring Gulmarg",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1,
+          "example": "Kolahoi Green Heights Gulmarg",
+          "stars": 4,
+          "category": "Standard"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "White Villa Resort",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "Asal Riverside Pahalgam",
+          "stars": 5,
+          "category": "Standard"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "Bombay Palace",
+          "stars": 4,
+          "category": "Standard"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 1,
+          "example": "Lemon Tree Hotel Srinagar",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 1,
+          "example": "Regenta Central Point Srinagar",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 1,
+          "example": "Hotel Meerz",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1,
+          "example": "Hotel Hilltop Gulmarg",
+          "stars": 3,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1,
+          "example": "Green Rooms Resort",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "Kolahoi Green Resort Pahalgam",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "Hotel Heevan",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 1,
+          "example": "Fortune Resort Heevan",
+          "stars": 4,
+          "category": "Premium"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 1,
+          "example": "Four Points by Sheraton Srinagar",
+          "stars": 4,
+          "category": "Premium"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 1,
+          "example": "Radisson Collection Hotel & Spa, Riverfront Srinagar",
+          "stars": 5,
+          "category": "Premium"
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1,
+          "example": "Hotel Heevan Retreat",
+          "stars": 4,
+          "category": "Premium"
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1,
+          "example": "Pride Resort",
+          "stars": 4,
+          "category": "Premium"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "Radisson Golf Resort Pahalgam",
+          "stars": 4,
+          "category": "Premium"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "Fortune Pahalgam - Member ITC Hotels' Group",
+          "stars": 4,
+          "category": "Premium"
+        }
+      ],
+      "meals": {
+        "breakfast": 5,
+        "dinner": 5
+      },
+      "day_facts": [
+        {
+          "day_number": 1,
+          "route_label": "Srinagar",
+          "meals": "Dinner",
+          "attractions": []
+        },
+        {
+          "day_number": 2,
+          "route_label": "Srinagar",
+          "meals": "Breakfast, Dinner",
+          "attractions": []
+        },
+        {
+          "day_number": 3,
+          "route_label": "Srinagar – Gulmarg (50 kms approx 1.5 hrs )",
+          "meals": "Breakfast, Dinner",
+          "attractions": []
+        },
+        {
+          "day_number": 4,
+          "route_label": "Gulmarg to Pahalgam (140 kms approx 4.5 hrs )",
+          "meals": "Breakfast, Dinner",
+          "attractions": []
+        },
+        {
+          "day_number": 5,
+          "route_label": "Pahalgam",
+          "meals": "Breakfast, Dinner",
+          "attractions": [
+            "Aru Valley"
+          ]
+        },
+        {
+          "day_number": 6,
+          "route_label": "Pahalgam to Srinagar (90 kms approx 2.5 hrs )",
+          "meals": "Breakfast",
+          "attractions": []
+        }
+      ],
+      "private_vehicle_mentioned": true,
+      "flight_not_included": true,
+      "starting_price_inr": 27070,
+      "valid_from": "2026-10-01",
+      "valid_until": "2026-12-15",
+      "price_source": "Flamingo domestic Private Van Tour catalogue",
+      "listed_states": [
+        "Jammu & Kashmir"
+      ],
+      "source_categories": [
+        "jammu-kashmir",
+        "kashmir-packages-from-ahmedabad"
+      ],
+      "listed_services": [],
+      "detail_discrepancy": false,
+      "tags": []
+    },
+    {
       "source_url": "https://www.flamingotravels.co.in/india-tour-packages/jammu-kashmir-holiday-tour-packages/kashmir-corridor-7nights/f2777",
       "supplier": "Flamingo Travels",
       "title": "Kashmir Corridor",
@@ -4932,8 +5473,355 @@
       "private_vehicle_mentioned": true,
       "flight_not_included": true,
       "starting_price_inr": 37110,
-      "valid_from": "2026-12-01",
-      "valid_until": "2026-12-30",
+      "valid_from": "2026-10-01",
+      "valid_until": "2026-12-15",
+      "price_source": "Flamingo domestic Private Van Tour catalogue",
+      "listed_states": [
+        "Jammu & Kashmir"
+      ],
+      "source_categories": [
+        "jammu-kashmir",
+        "kashmir-packages-from-ahmedabad"
+      ],
+      "listed_services": [
+        "Hotels",
+        "Meal",
+        "Private Transfer",
+        "Sightseeing"
+      ],
+      "detail_discrepancy": false,
+      "tags": []
+    },
+    {
+      "source_url": "https://www.flamingotravels.co.in/india-tour-packages/jammu-kashmir-holiday-tour-packages/kashmir-with-vaishnodevi-8nights/f2972",
+      "supplier": "Flamingo Travels",
+      "title": "Kashmir with Vaishnodevi",
+      "tour_code_supplier": "FIT/2972",
+      "category": "jammu-kashmir",
+      "region_label": "Jammu & Kashmir",
+      "type": "private_van",
+      "days": 9,
+      "nights": 8,
+      "route": [
+        {
+          "city": "Katra",
+          "nights": 2
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1
+        },
+        {
+          "city": "Srinagar",
+          "nights": 1
+        },
+        {
+          "city": "Srinagar",
+          "nights": 2
+        }
+      ],
+      "sightseeing": [
+        {
+          "city": "Katra",
+          "name": "Katra City Tour"
+        },
+        {
+          "city": "Katra",
+          "name": "Mata Vaishnodevi Temple"
+        },
+        {
+          "city": "Gulmarg",
+          "name": "Gulmarg City"
+        },
+        {
+          "city": "Pahalgam",
+          "name": "Pahalgam City"
+        },
+        {
+          "city": "Pahalgam",
+          "name": "Aru Valley / chandanwari (Car included)"
+        },
+        {
+          "city": "Pahalgam",
+          "name": "Pampore (Famous for Saffron Felid)"
+        },
+        {
+          "city": "Srinagar",
+          "name": "Srinagar City"
+        },
+        {
+          "city": "Srinagar",
+          "name": "Enjoy a Shikara Ride on Dal Lake"
+        },
+        {
+          "city": "Srinagar",
+          "name": "Sonmarg City"
+        },
+        {
+          "city": "Srinagar",
+          "name": "Shalimar Bagh Mughal Garden"
+        },
+        {
+          "city": "Srinagar",
+          "name": "Hazratbal Shrine Mosque"
+        },
+        {
+          "city": "Srinagar",
+          "name": "Chashma Shahi Garden"
+        },
+        {
+          "city": "Srinagar",
+          "name": "Nishat Bagh"
+        }
+      ],
+      "hotel_examples": [
+        {
+          "city": "Katra",
+          "nights": 2,
+          "example": "Hotel Bali Resorts",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Katra",
+          "nights": 2,
+          "example": "Tulip Tree Hotel",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "White Villa Resort",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "Asal Riverside Pahalgam",
+          "stars": 5,
+          "category": "Standard"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "Bombay Palace",
+          "stars": 4,
+          "category": "Standard"
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1,
+          "example": "Grand Mumtaz Resorts Gulmarg",
+          "stars": 4,
+          "category": "Standard"
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1,
+          "example": "Hotel Pine Spring Gulmarg",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1,
+          "example": "Kolahoi Green Heights Gulmarg",
+          "stars": 4,
+          "category": "Standard"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 2,
+          "example": "Dastan Group of House boat",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 2,
+          "example": "Meena Group Houseboats",
+          "stars": 4,
+          "category": "Standard"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 2,
+          "example": "The Grand Kaisar",
+          "stars": 3,
+          "category": "Standard"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 2,
+          "example": "Hotel Paisley Palace",
+          "stars": 4,
+          "category": "Standard"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 2,
+          "example": "Hotel Central Park",
+          "stars": 4,
+          "category": "Standard"
+        },
+        {
+          "city": "Katra",
+          "nights": 2,
+          "example": "The White Hotel",
+          "stars": 3,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Katra",
+          "nights": 2,
+          "example": "Fortune Park, Katra",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "Kolahoi Green Resort Pahalgam",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "Hotel Heevan",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1,
+          "example": "Hotel Hilltop Gulmarg",
+          "stars": 3,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Gulmarg",
+          "nights": 1,
+          "example": "Green Rooms Resort",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 2,
+          "example": "Lemon Tree Hotel Srinagar",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 2,
+          "example": "Regenta Central Point Srinagar",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Srinagar",
+          "nights": 2,
+          "example": "Hotel Meerz",
+          "stars": 4,
+          "category": "Deluxe"
+        },
+        {
+          "city": "Katra",
+          "nights": 2,
+          "example": "Welcomhotel By ITC Hotels, Katra",
+          "stars": 4,
+          "category": "Premium"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "Radisson Golf Resort Pahalgam",
+          "stars": 4,
+          "category": "Premium"
+        },
+        {
+          "city": "Pahalgam",
+          "nights": 2,
+          "example": "Fortune Pahalgam - Member ITC Hotels' Group",
+          "stars": 4,
+          "category": "Premium"
+        }
+      ],
+      "meals": {
+        "breakfast": 8,
+        "dinner": 8
+      },
+      "day_facts": [
+        {
+          "day_number": 1,
+          "route_label": "jammu to katra (45 kms approx 1 hr)",
+          "meals": "Dinner",
+          "attractions": []
+        },
+        {
+          "day_number": 2,
+          "route_label": "Katra",
+          "meals": "Breakfast, Dinner",
+          "attractions": []
+        },
+        {
+          "day_number": 3,
+          "route_label": "Katra - Pahalgam",
+          "meals": "Breakfast, Dinner",
+          "attractions": []
+        },
+        {
+          "day_number": 4,
+          "route_label": "Pahalgam",
+          "meals": "Breakfast, Dinner",
+          "attractions": [
+            "Aru Valley"
+          ]
+        },
+        {
+          "day_number": 5,
+          "route_label": "Pahalgam - Gulmarg (150 kms approx 4 hrs)",
+          "meals": "Breakfast, Dinner",
+          "attractions": []
+        },
+        {
+          "day_number": 6,
+          "route_label": "Gulmarg - Srinagar (55 kms approx 1.5 hrs)",
+          "meals": "Breakfast, Dinner",
+          "attractions": []
+        },
+        {
+          "day_number": 7,
+          "route_label": "Day trip to Sonamarg (80 kms approx 2.5 hrs)",
+          "meals": "Breakfast, Dinner",
+          "attractions": []
+        },
+        {
+          "day_number": 8,
+          "route_label": "Srinagar",
+          "meals": "Breakfast, Dinner",
+          "attractions": []
+        },
+        {
+          "day_number": 9,
+          "route_label": "Srinagar Onwards",
+          "meals": "Breakfast",
+          "attractions": []
+        }
+      ],
+      "private_vehicle_mentioned": true,
+      "flight_not_included": true,
+      "starting_price_inr": 40790,
+      "valid_from": "2026-10-01",
+      "valid_until": "2026-12-15",
       "price_source": "Flamingo domestic Private Van Tour catalogue",
       "listed_states": [
         "Jammu & Kashmir"
@@ -5257,8 +6145,8 @@
       "private_vehicle_mentioned": true,
       "flight_not_included": true,
       "starting_price_inr": 30970,
-      "valid_from": "2026-12-01",
-      "valid_until": "2026-12-30",
+      "valid_from": "2026-10-01",
+      "valid_until": "2026-12-15",
       "price_source": "Flamingo domestic Private Van Tour catalogue",
       "listed_states": [
         "Jammu & Kashmir"
@@ -12215,7 +13103,7 @@
         {
           "city": "Munnar",
           "nights": 2,
-          "example": "Goodland Falling Water",
+          "example": "Falling Waters",
           "stars": 3,
           "category": "Budget"
         },
@@ -12229,13 +13117,6 @@
         {
           "city": "Munnar",
           "nights": 2,
-          "example": "Abad Copper Castle Resort",
-          "stars": 3,
-          "category": "Standard"
-        },
-        {
-          "city": "Munnar",
-          "nights": 2,
           "example": "Misty Mountain Resort",
           "stars": 3,
           "category": "Standard"
@@ -12243,29 +13124,15 @@
         {
           "city": "Munnar",
           "nights": 2,
-          "example": "Tea Village",
-          "stars": 5,
+          "example": "Grand Plaza Munnar",
+          "stars": 3,
           "category": "Standard"
-        },
-        {
-          "city": "Munnar",
-          "nights": 2,
-          "example": "The Fog Munnar Resorts and Spa",
-          "stars": 5,
-          "category": "Deluxe"
         },
         {
           "city": "Munnar",
           "nights": 2,
           "example": "Fort Munnar",
           "stars": 3,
-          "category": "Deluxe"
-        },
-        {
-          "city": "Munnar",
-          "nights": 2,
-          "example": "The Leaf Munnar Resort",
-          "stars": 4,
           "category": "Deluxe"
         },
         {
@@ -12278,35 +13145,21 @@
         {
           "city": "Munnar",
           "nights": 2,
-          "example": "Broad Bean Resort And Spa - Munnar",
-          "stars": 5,
+          "example": "Abad Copper Castle",
+          "stars": 3,
           "category": "Deluxe"
         },
         {
           "city": "Munnar",
           "nights": 2,
-          "example": "Fragrant Nature Hotel & Spa",
-          "stars": 5,
-          "category": "Premium"
-        },
-        {
-          "city": "Munnar",
-          "nights": 2,
-          "example": "Blanket Hotel & Spa",
-          "stars": 5,
-          "category": "Premium"
-        },
-        {
-          "city": "Munnar",
-          "nights": 2,
-          "example": "The Tall Trees Resorts",
+          "example": "The Tall Trees",
           "stars": 4,
-          "category": "Premium"
+          "category": "Deluxe"
         },
         {
           "city": "Munnar",
           "nights": 2,
-          "example": "Amber Dale Munnar",
+          "example": "Fragrant Nature Munnar",
           "stars": 5,
           "category": "Premium"
         },
@@ -12327,14 +13180,14 @@
         {
           "city": "Munnar",
           "nights": 2,
-          "example": "Le Montfort Resort",
+          "example": "Chandys Windy Woods Resort",
           "stars": 5,
-          "category": "Premium"
+          "category": "Luxury"
         },
         {
           "city": "Munnar",
           "nights": 2,
-          "example": "Chandys Windy Woods Resort",
+          "example": "Blanket Hotel & Spa",
           "stars": 5,
           "category": "Luxury"
         },
@@ -12348,9 +13201,9 @@
         {
           "city": "Munnar",
           "nights": 2,
-          "example": "The Valle Munnar",
+          "example": "Tea Village",
           "stars": 5,
-          "category": "Luxury"
+          "category": "Standard"
         }
       ],
       "meals": {
