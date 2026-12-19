@@ -40,7 +40,9 @@ def attraction_photo(package, spot):
     original=str((package.source_details or {}).get('original_code',''))
     city=index.get((source,spot.name)) or index.get((original,spot.name)) or package.destination.name
     key=city+'|'+spot.name
-    for row in (photos.get(key),seed.get(key)):
+    priority_seed=seed.get(key, {})
+    records=(priority_seed,photos.get(key)) if priority_seed.get('override') else (photos.get(key),priority_seed)
+    for row in records:
         if not row:
             continue
         # A photograph taken FROM a fort or temple may actually depict
@@ -56,10 +58,13 @@ def attraction_photo(package, spot):
         if row is seed.get(key) and not relative and row.get('method')=='manually source-checked Wikimedia photograph':
             source=urlparse(row.get('source',''))
             if source.hostname=='commons.wikimedia.org' and source.path.startswith('/wiki/File:'):
+                explicit=urlparse(row.get('image_url',''))
+                if explicit.scheme=='https' and explicit.hostname=='thumb.wikimedia.org' and explicit.path.startswith('/wikipedia/commons/thumb/') and explicit.path.endswith('.jpg'):
+                    return {**row,'url':row['image_url']}
                 name=unquote(source.path.split('/wiki/File:',1)[1]).replace(' ','_')
                 digest=hashlib.md5(name.encode('utf-8')).hexdigest()
                 encoded=quote(name,safe='')
-                url=f'https://upload.wikimedia.org/wikipedia/commons/thumb/{digest[0]}/{digest[:2]}/{encoded}/960px-{encoded}'
+                url=f'https://thumb.wikimedia.org/wikipedia/commons/thumb/{digest[0]}/{digest[:2]}/{encoded}/960px-{encoded}'
                 return {**row,'url':url}
     # Exact curated landmark only, never the destination-wide fallback.
     from travel.curated_photos import SOURCES, photo_url
