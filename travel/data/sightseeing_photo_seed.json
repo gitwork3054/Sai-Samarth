@@ -607,5 +607,640 @@
     "city": "Gangtok",
     "name": "Tibetology & Flower Show",
     "method": "manually source-checked Wikimedia photograph"
+  },
+  "Thekkady|Enjoy The Martial Art & Cultural Show": {
+    "city": "Thekkady",
+    "name": "Enjoy The Martial Art & Cultural Show",
+    "title": "Kalari demonstration Thekkady.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kalari_demonstration_Thekkady.jpg",
+    "author": "SPat",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Kovalam|Napier Museum": {
+    "city": "Kovalam",
+    "name": "Napier Museum",
+    "title": "Napier Museum .jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Napier_Museum_.jpg",
+    "author": "Navaneeth Krishnan S",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Jaipur|City Palace Museum": {
+    "city": "Jaipur",
+    "name": "City Palace Museum",
+    "title": "City Palace, Jaipur.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:City_Palace,_Jaipur.jpg",
+    "author": "Gryffindor",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Prayagraj|Hanuman Mandir Prayagraj": {
+    "city": "Prayagraj",
+    "name": "Hanuman Mandir Prayagraj",
+    "title": "Bade Hanuman ji.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bade_Hanuman_ji.jpg",
+    "author": "Vanshiikaa",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Mysore|Mysore Zoo (Sri Chamarajendra Zoological Gardens)": {
+    "city": "Mysore",
+    "name": "Mysore Zoo (Sri Chamarajendra Zoological Gardens)",
+    "title": "Mysore Zoo 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mysore_Zoo_1.jpg",
+    "author": "Ykeluskar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Varanasi|Kashi Vishwanath Temple": {
+    "city": "Varanasi",
+    "name": "Kashi Vishwanath Temple",
+    "title": "Kashi Vishwanath Temple in Varanasi.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kashi_Vishwanath_Temple_in_Varanasi.jpg",
+    "author": "Aliva Sahoo",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Varanasi|Triveni Sangam": {
+    "city": "Varanasi",
+    "name": "Triveni Sangam",
+    "title": "Triveni Sangam Prayagraj.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Triveni_Sangam_Prayagraj.jpg",
+    "author": "M27SHRA",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph",
+    "caption": "Triveni Sangam, Prayagraj"
+  },
+  "Kodaikanal|Bryant Park": {
+    "city": "Kodaikanal",
+    "name": "Bryant Park",
+    "title": "Bryant park kodaikanal.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bryant_park_kodaikanal.jpg",
+    "author": "Challiyan at Malayalam Wikipedia",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Ranikhet|Chaubatia Orchard": {
+    "city": "Ranikhet",
+    "name": "Chaubatia Orchard",
+    "title": "Apple orchards in Chaubatia, Ranikhet, Uttarakhand.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_orchards_in_Chaubatia,_Ranikhet,_Uttarakhand.jpg",
+    "author": "Harshit SR",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Bikaner|National Research Centre on Camel": {
+    "city": "Bikaner",
+    "name": "National Research Centre on Camel",
+    "title": "Camels at Camel Research Farm, Bikaner.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Camels_at_Camel_Research_Farm,_Bikaner.jpg",
+    "author": "Sandra Cohen-Rose and Colin Rose from Montreal, Canada",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Haridwar|Ganga Aarti": {
+    "city": "Haridwar",
+    "name": "Ganga Aarti",
+    "title": "Ganga Aarti, Haridawar 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ganga_Aarti,_Haridawar_1.jpg",
+    "author": "Soap Boy 1",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Haridwar|Bharat mata temple": {
+    "city": "Haridwar",
+    "name": "Bharat mata temple",
+    "title": "Bharat mata mandir, haridwar.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bharat_mata_mandir,_haridwar.jpg",
+    "author": "Nilesh shukla",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Bikaner|Camel Research Farm": {
+    "city": "Bikaner",
+    "name": "Camel Research Farm",
+    "title": "Camels at Camel Research Farm, Bikaner.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Camels_at_Camel_Research_Farm,_Bikaner.jpg",
+    "author": "Sandra Cohen-Rose and Colin Rose from Montreal, Canada",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Shillong|Don Bosco Museum": {
+    "city": "Shillong",
+    "name": "Don Bosco Museum",
+    "title": "Don Bosco Centre for Indigenous Culture.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Don_Bosco_Centre_for_Indigenous_Culture.jpg",
+    "author": "Chinnu24",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Rameshwaram|Villoondi Theertham": {
+    "city": "Rameshwaram",
+    "name": "Villoondi Theertham",
+    "title": "Villondi Theerttham.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Villondi_Theerttham.JPG",
+    "author": "Balanagaraj",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Varanasi|Kashi Vishvanasth Temple": {
+    "city": "Varanasi",
+    "name": "Kashi Vishvanasth Temple",
+    "title": "Kashi Vishwanath Temple in Varanasi.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kashi_Vishwanath_Temple_in_Varanasi.jpg",
+    "author": "Aliva Sahoo",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Thekkady|Enjoy Kathakali Dance Show": {
+    "city": "Thekkady",
+    "name": "Enjoy Kathakali Dance Show",
+    "title": "Kathakali performance at Thekkady.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kathakali_performance_at_Thekkady.jpg",
+    "author": "Appaiah",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Corbett National Park|Corbett City": {
+    "city": "Corbett National Park",
+    "name": "Corbett City",
+    "title": "Corbett View.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Corbett_View.jpg",
+    "author": "netlancer2006 from Bangalore, India",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Puri|Pipili appliqué work": {
+    "city": "Puri",
+    "name": "Pipili appliqué work",
+    "title": "Pipli 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pipli_1.jpg",
+    "author": "Rahul Mukherjee",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Mysore|Nandi Bull ( Sri Nandi Temple )": {
+    "city": "Mysore",
+    "name": "Nandi Bull ( Sri Nandi Temple )",
+    "title": "Nandi Chamundi Mysore.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nandi_Chamundi_Mysore.jpg",
+    "author": "Sanjay Acharya",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Kovalam|Shri Padmanabhaswamy Temple": {
+    "author": "Shishirdasika",
+    "city": "Kovalam",
+    "file": "img/pdf_destinations/scenic-1adebfa0c67ddb9e90ba.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "existing licensed exact title and city",
+    "name": "Shri Padmanabhaswamy Temple",
+    "source": "https://commons.wikimedia.org/wiki/File:Padmanabhaswamy_Temple_Thiruvananthapuram.jpg",
+    "title": "Padmanabhaswamy Temple Thiruvananthapuram.jpg"
+  },
+  "Kovalam|Visit to Padmanabhaswamy Temple": {
+    "author": "Shishirdasika",
+    "city": "Kovalam",
+    "file": "img/pdf_destinations/scenic-1adebfa0c67ddb9e90ba.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "existing licensed exact title and city",
+    "name": "Visit to Padmanabhaswamy Temple",
+    "source": "https://commons.wikimedia.org/wiki/File:Padmanabhaswamy_Temple_Thiruvananthapuram.jpg",
+    "title": "Padmanabhaswamy Temple Thiruvananthapuram.jpg"
+  },
+  "Jaipur|Nahargarh Fort": {
+    "city": "Jaipur",
+    "name": "Nahargarh Fort",
+    "title": "Nahargarh Fort, Jaipur, India.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nahargarh_Fort,_Jaipur,_India.jpg",
+    "author": "ARipstra (WMF)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Ooty|Thread Garden": {
+    "city": "Ooty",
+    "name": "Thread Garden",
+    "title": "Handmade Orange Flowers.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Handmade_Orange_Flowers.jpg",
+    "author": "Deepika Govindaraj",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Tirupati|Sri Padmavati Ammavaari Temple": {
+    "city": "Tirupati",
+    "name": "Sri Padmavati Ammavaari Temple",
+    "title": "Padmavati ammavari koneru at tirucanuru. tirupati.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Padmavati_ammavari_koneru_at_tirucanuru._tirupati.JPG",
+    "author": "Bhaskaranaidu",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "method": "manually source-checked Wikimedia photograph",
+    "caption": "Temple tank at Sri Padmavati Ammavaari Temple"
+  },
+  "Jaipur|Jaipur City Palace": {
+    "city": "Jaipur",
+    "name": "Jaipur City Palace",
+    "title": "City Palace, Jaipur.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:City_Palace,_Jaipur.jpg",
+    "author": "Gryffindor",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Dalhousie|Rang Mahal": {
+    "city": "Dalhousie",
+    "name": "Rang Mahal",
+    "title": "Carved doorframe with portraits from the Rangmahal, Chamba, housed in the Bhuri Singh Museum, Chamba, Himachal Pradesh.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Carved_doorframe_with_portraits_from_the_Rangmahal,_Chamba,_housed_in_the_Bhuri_Singh_Museum,_Chamba,_Himachal_Pradesh.jpg",
+    "author": "SpeakingArch",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph",
+    "caption": "Decorated doorway from Rang Mahal, Chamba"
+  },
+  "Puri|Loknath Temple": {
+    "city": "Puri",
+    "name": "Loknath Temple",
+    "title": "Lokanath temple.jpeg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lokanath_temple.jpeg",
+    "author": "Abha S Pradhan",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Rameshwaram|Kothandaramaswamy Temple": {
+    "city": "Rameshwaram",
+    "name": "Kothandaramaswamy Temple",
+    "title": "Kothandaramar Temple, Rameswaram.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kothandaramar_Temple,_Rameswaram.jpg",
+    "author": "Drajay1976",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Ayodhya|Hanuman Garhi Mandir": {
+    "city": "Ayodhya",
+    "name": "Hanuman Garhi Mandir",
+    "title": "Hanuman Garhi Temple, a major religious site in Ayodhya utter pradesh.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hanuman_Garhi_Temple,_a_major_religious_site_in_Ayodhya_utter_pradesh.jpg",
+    "author": "Prashant Kharote",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Prayagraj|Bhardwaj Ashram": {
+    "city": "Prayagraj",
+    "name": "Bhardwaj Ashram",
+    "title": "Parikrama@BhardwajAshram,Allahabad.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Parikrama@BhardwajAshram,Allahabad.jpg",
+    "author": "मंडन महराज",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Srinagar|Nishat Bagh": {
+    "city": "Srinagar",
+    "name": "Nishat Bagh",
+    "title": "Nishat Bagh in Srinagar, Jammu and Kashmir,India.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nishat_Bagh_in_Srinagar,_Jammu_and_Kashmir,India.jpg",
+    "author": "Jyoti Chiring",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Ranikhet|Haidakhan Bababji Temple": {
+    "city": "Ranikhet",
+    "name": "Haidakhan Bababji Temple",
+    "title": "Haidakhan Temple.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Haidakhan_Temple.jpg",
+    "author": "Harshit SR",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Bhubaneswar|Konark Sun Temple": {
+    "city": "Bhubaneswar",
+    "name": "Konark Sun Temple",
+    "title": "Sun Temple of Konark.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sun_Temple_of_Konark.jpg",
+    "author": "Pkumark",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Bhubaneswar|Ramachandi Temple": {
+    "city": "Bhubaneswar",
+    "name": "Ramachandi Temple",
+    "title": "Ramchandi Temple.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ramchandi_Temple.jpg",
+    "author": "Swapnil.sahoo",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Dwarka|Gomati Ghats": {
+    "city": "Dwarka",
+    "name": "Gomati Ghats",
+    "title": "Dwarka temple Gomati ghat.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dwarka_temple_Gomati_ghat.jpg",
+    "author": "Njoy deep",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Ranthambore National Park|Trinetra Ganesh Temple": {
+    "city": "Ranthambore National Park",
+    "name": "Trinetra Ganesh Temple",
+    "title": "Ganesh Temple at Ranthambore Fort.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ganesh_Temple_at_Ranthambore_Fort.jpg",
+    "author": "Jpmeena",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Agra|Fatehpur Sikri": {
+    "city": "Agra",
+    "name": "Fatehpur Sikri",
+    "title": "Fatehpur Sikri Agra India.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fatehpur_Sikri_Agra_India.jpg",
+    "author": "Philip Nalangan",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Ranikhet|Ranikhet Golf Course": {
+    "city": "Ranikhet",
+    "name": "Ranikhet Golf Course",
+    "title": "Ranikhet12.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Ranikhet12.JPG",
+    "author": "Pjoshi260",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Manvar|Folk Dance": {
+    "city": "Manvar",
+    "name": "Folk Dance",
+    "title": "Kalbeliya Dancers.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kalbeliya_Dancers.jpg",
+    "author": "सुबोध पाठक",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph",
+    "caption": "Rajasthan folk dance (representative experience)"
+  },
+  "Dwarka|Marine National Park": {
+    "city": "Dwarka",
+    "name": "Marine National Park",
+    "title": "MarineNP.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:MarineNP.jpg",
+    "author": "Sathish.iitr",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Ooty|Tea Factory / Museum": {
+    "city": "Ooty",
+    "name": "Tea Factory / Museum",
+    "title": "Tea Factory and Tea Museum, Othagamandalam, Tamil Nadu, India.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tea_Factory_and_Tea_Museum,_Othagamandalam,_Tamil_Nadu,_India.jpg",
+    "author": "N. Vivekananthamoorthy",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Tawang|Urgelling monastery": {
+    "city": "Tawang",
+    "name": "Urgelling monastery",
+    "title": "Ugyenling monastery stone art.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ugyenling_monastery_stone_art.jpg",
+    "author": "Rohit Sharma",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Manali|Naggar Castle Art Gallery": {
+    "city": "Manali",
+    "name": "Naggar Castle Art Gallery",
+    "title": "Naggar Castle.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Naggar_Castle.jpg",
+    "author": "Kanad Sanyal",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Jaisalmer|Shop till you drop- Browse the city markets": {
+    "city": "Jaisalmer",
+    "name": "Shop till you drop- Browse the city markets",
+    "title": "Jaisalmer market.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jaisalmer_market.jpg",
+    "author": "Rakzika",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Kausani|Kausani Tea Estate": {
+    "city": "Kausani",
+    "name": "Kausani Tea Estate",
+    "title": "Tea plantation below Kausani, 11-2009 - panoramio.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tea_plantation_below_Kausani,_11-2009_-_panoramio.jpg",
+    "author": "David M.",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Dalhousie|Kalatop Wildlife Sanctuary": {
+    "city": "Dalhousie",
+    "name": "Kalatop Wildlife Sanctuary",
+    "title": "Kalatop-Khajjiar Wild Life Sanctuary.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kalatop-Khajjiar_Wild_Life_Sanctuary.jpg",
+    "author": "Vishrutpanday",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Kodaikanal|Vattakanal Water Falls": {
+    "city": "Kodaikanal",
+    "name": "Vattakanal Water Falls",
+    "title": "Liril Waterfalls.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Liril_Waterfalls.jpg",
+    "author": "JVN5871",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Amritsar|Wagah border ( Atari border )": {
+    "city": "Amritsar",
+    "name": "Wagah border ( Atari border )",
+    "title": "Wagah border.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wagah_border.jpg",
+    "author": "Noopur28",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Kodaikanal|Green Valley View Point": {
+    "city": "Kodaikanal",
+    "name": "Green Valley View Point",
+    "title": "GREEN VALLEYS IN KODAIKANAL.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:GREEN_VALLEYS_IN_KODAIKANAL.jpg",
+    "author": "JOSHEELA RANJINI P",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Bharatpur|Bharatpur Palace and Museum": {
+    "city": "Bharatpur",
+    "name": "Bharatpur Palace and Museum",
+    "title": "Bharatpur Museum.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bharatpur_Museum.jpg",
+    "author": "Yash raina",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Rameshwaram|Gandamadana Parvatam": {
+    "city": "Rameshwaram",
+    "name": "Gandamadana Parvatam",
+    "title": "Ramar Patham Temple Panorama.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ramar_Patham_Temple_Panorama.jpg",
+    "author": "Kondephy",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Kodaikanal|Pillar Rocks Viewpoint": {
+    "city": "Kodaikanal",
+    "name": "Pillar Rocks Viewpoint",
+    "title": "Pillar Rocks kodaikanal.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pillar_Rocks_kodaikanal.jpg",
+    "author": "Challiyil Eswaramangalath Vipin from Chalakudy, India",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Kausani|Baijnath Temple": {
+    "city": "Kausani",
+    "name": "Baijnath Temple",
+    "title": "Baijnath Temple 01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Baijnath_Temple_01.jpg",
+    "author": "AMITSISODIA29",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Puri|Alarnath Temple": {
+    "city": "Puri",
+    "name": "Alarnath Temple",
+    "title": "Alarnatha Mandira.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Alarnatha_Mandira.jpg",
+    "author": "Kamalakanta777",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "method": "manually source-checked Wikimedia photograph"
+  },
+  "Kovalam|Lighthouse Beach, Kovalam": {
+    "author": "P.K.Niyogi",
+    "city": "Kovalam",
+    "file": "img/pdf_destinations/scenic-494dd9897fbcc3469fba.jpg",
+    "license": "Public domain",
+    "license_url": "",
+    "method": "existing licensed exact title and city",
+    "name": "Lighthouse Beach, Kovalam",
+    "source": "https://commons.wikimedia.org/wiki/File:Kovalam_Lighthouse_Beach.JPG",
+    "title": "Kovalam Lighthouse Beach.JPG"
+  },
+  "Diu|St.Francis Church": {
+    "city": "Diu",
+    "name": "St.Francis Church",
+    "title": "Church of St. Francis of Assisi (Diu).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Church_of_St._Francis_of_Assisi_(Diu).jpg",
+    "author": "Zocdoclesson",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph",
+    "override": true
+  },
+  "Diu|INS Khukri Memorial": {
+    "city": "Diu",
+    "name": "INS Khukri Memorial",
+    "title": "Model of INS Khukri at memorial of the ship, 2012.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Model_of_INS_Khukri_at_memorial_of_the_ship,_2012.jpg",
+    "author": "Archan dave",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "method": "manually source-checked Wikimedia photograph",
+    "override": true
+  },
+  "Shillong|Living Root Bridge Mawlynnong": {
+    "city": "Shillong",
+    "name": "Living Root Bridge Mawlynnong",
+    "title": "Living Root Bridge near Mawlynnong.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Living_Root_Bridge_near_Mawlynnong.jpg",
+    "author": "Kiranjit",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph",
+    "override": true
+  },
+  "Kodaikanal|Wax Museum": {
+    "city": "Kodaikanal",
+    "name": "Wax Museum",
+    "title": "Kodai Wax Museum.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kodai_Wax_Museum.jpg",
+    "author": "Rohithriaz",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "method": "manually source-checked Wikimedia photograph",
+    "override": true
+  },
+  "Mussoorie|Bhatta Fall": {
+    "city": "Mussoorie",
+    "name": "Bhatta Fall",
+    "title": "Bhatta Falls ,Mussoorie.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Bhatta_Falls_,Mussoorie.webm",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Bhatta_Falls_%2CMussoorie.webm/960px-Bhatta_Falls_%2CMussoorie.webm.jpg",
+    "author": "Sukh1810",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph",
+    "caption": "Still frame from a video of Bhatta Falls"
+  },
+  "Mussoorie|Bhatta Fall & Rope Way": {
+    "city": "Mussoorie",
+    "name": "Bhatta Fall & Rope Way",
+    "title": "Bhatta Falls ,Mussoorie.webm",
+    "source": "https://commons.wikimedia.org/wiki/File:Bhatta_Falls_,Mussoorie.webm",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Bhatta_Falls_%2CMussoorie.webm/960px-Bhatta_Falls_%2CMussoorie.webm.jpg",
+    "author": "Sukh1810",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "manually source-checked Wikimedia photograph",
+    "caption": "Still frame from a video of Bhatta Falls"
   }
 }

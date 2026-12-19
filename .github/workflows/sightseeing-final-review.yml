@@ -1,0 +1,27 @@
+name: Final named sightseeing photo review
+on:
+  push:
+    branches: [sightseeing-photo-review]
+    paths: ['.github/workflows/sightseeing-final-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  source-photographs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sightseeing-photo-review
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests pillow beautifulsoup4
+      - run: python scripts/finalize_sightseeing_photos.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add travel/data/sightseeing_photos.json static/img/sightseeing
+          git diff --cached --quiet || git commit -m "Store final source-reviewed sightseeing photographs"
+          git push origin HEAD:sightseeing-photo-review
