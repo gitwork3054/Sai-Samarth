@@ -51,19 +51,17 @@
 #sightseeing.sight-carousel .spot p{line-height:1.55;margin:2px}
 #sightseeing.sight-carousel .spot-facts:empty{display:none}
 #sightseeing.sight-carousel .sight-credit{margin-top:auto;font-size:.67rem;color:var(--muted);line-height:1.4}
-#sightseeing.sight-carousel .sight-credit summary{cursor:pointer}
 #sightseeing.sight-carousel button:focus-visible,#sightseeing.sight-carousel .sight-track:focus-visible{outline:2px solid var(--lagoon);outline-offset:2px}
 @media(max-width:650px){#sightseeing.sight-carousel .sight-track{grid-auto-columns:min(83%,305px)}}
 </style>
 <section id="sightseeing" class="blk sight-carousel">
     <div class="sight-head"><h2>Sightseeing</h2>{% if pkg.sightseeing.all %}<div class="sight-arrows" hidden><button type="button" data-sight-prev aria-label="Previous sightseeing places">‹</button><button type="button" data-sight-next aria-label="Next sightseeing places">›</button></div>{% endif %}</div>
     <div class="spots sight-track" tabindex="0" role="region" aria-label="Sightseeing places — scroll horizontally">{% for s in pkg.sightseeing.all %}{% sightseeing_photo pkg s as photo %}<article class="spot enriched-spot">
-      {% if s.image %}<button type="button" class="spot-photo" data-photo="{{ s.image.url }}" data-caption="{{ s.name }}"><img src="{{ s.image.url }}" alt="{{ s.name }}" loading="lazy"></button>{% elif s.image_url %}<button type="button" class="spot-photo" data-photo="{{ s.image_url }}" data-caption="{{ s.name }}"><img src="{{ s.image_url }}" alt="{{ s.name }}" loading="lazy"></button>{% elif photo.url %}<button type="button" class="spot-photo" data-photo="{{ photo.url }}" data-caption="{{ s.name }}"><img src="{{ photo.url }}" alt="{{ s.name }}" loading="lazy" decoding="async"></button>{% endif %}
+      {% if s.image %}<button type="button" class="spot-photo" data-photo="{{ s.image.url }}" data-caption="{{ s.name }}"><img src="{{ s.image.url }}" alt="{{ s.name }}" loading="lazy"></button>{% elif s.image_url %}<button type="button" class="spot-photo" data-photo="{{ s.image_url }}" data-caption="{{ s.name }}"><img src="{{ s.image_url }}" alt="{{ s.name }}" loading="lazy"></button>{% elif photo.url %}<button type="button" class="spot-photo" data-photo="{{ photo.url }}" data-caption="{{ s.name }}"{% if photo.source %} data-credit-source="{{ photo.source }}" data-credit-author="{{ photo.author|default:"Wikimedia Commons" }}"{% if photo.license %} data-credit-license="{{ photo.license }}" data-credit-license-url="{{ photo.license_url }}"{% endif %}{% if photo.caption %} data-credit-caption="{{ photo.caption }}"{% endif %}{% endif %}><img src="{{ photo.url }}" alt="{{ s.name }}" loading="lazy" decoding="async"></button>{% endif %}
       <h3>{{ s.name }}</h3>{% if s.description and s.description != 'A place listed in the published sightseeing overview. Confirm timing and ticket arrangements.' %}<p data-readmore>{{ s.description|linebreaksbr }}</p>{% endif %}<dl class="spot-facts">{% if s.visiting_hours %}<dt>Visiting hours</dt><dd>{{ s.visiting_hours }}</dd>{% endif %}{% if s.closed_days %}<dt>Closed</dt><dd>{{ s.closed_days }}</dd>{% endif %}{% if s.admission %}<dt>Tickets</dt><dd>{{ s.admission }}</dd>{% endif %}{% if s.best_time %}<dt>Best time</dt><dd>{{ s.best_time }}</dd>{% endif %}</dl>
       {% if s.website %}<a href="{{ s.website }}" target="_blank" rel="noopener">Official information ↗</a>{% endif %}{% if s.youtube_id %}<div class="lazy-video" data-youtube="{{ s.youtube_id }}"><button type="button">▶ Preview {{ s.name }} video</button></div>{% endif %}
       {% for question, answer in s.faq_list %}<details class="spot-faq"><summary>{{ question }}</summary><p>{{ answer }}</p></details>{% endfor %}
     {% if photo.caption and not s.image and not s.image_url %}<small class="sight-credit">{{ photo.caption }}</small>{% endif %}
-    {% if photo.source and not s.image and not s.image_url %}<details class="sight-credit"><summary>Photo credit</summary><a href="{{ photo.source }}" target="_blank" rel="noopener">{{ photo.author|default:"Wikimedia Commons" }}</a>{% if photo.license %} · <a href="{{ photo.license_url }}" target="_blank" rel="noopener">{{ photo.license }}</a>{% endif %}</details>{% endif %}
     </article>{% empty %}<p class="muted">Sightseeing details will be added soon.</p>{% endfor %}</div>
   </section>
 
@@ -192,7 +190,26 @@
     <div id="enq-done" hidden><div class="done-ic">✓</div><h3>Inquiry sent</h3><p>Reference <b id="enq-ref"></b>. We've emailed and WhatsApped you the details. Our travel expert will call you shortly.</p><button class="btn btn-ghost" data-close>Keep browsing</button></div>
   </div>
 </div>
-<div class="lightbox" id="lb" hidden><button class="x" data-close aria-label="Close">×</button><img alt=""><p></p></div>
+<div class="lightbox" id="lb" hidden><button class="x" data-close aria-label="Close">×</button><img alt=""><div style="text-align:center;color:#fff"><p></p><small id="lb-image-source" hidden style="font-size:.75rem"><a data-image-author target="_blank" rel="noopener" style="color:#fff;text-decoration:underline"></a><span data-license-separator hidden> · </span><a data-image-license target="_blank" rel="noopener" style="color:#fff;text-decoration:underline"></a><span data-image-caption></span></small></div></div>
+<script>
+(() => {
+  const source = document.getElementById('lb-image-source');
+  if (!source) return;
+  const author=source.querySelector('[data-image-author]'), license=source.querySelector('[data-image-license]'), separator=source.querySelector('[data-license-separator]'), caption=source.querySelector('[data-image-caption]');
+  document.addEventListener('click', event => {
+    const button=event.target.closest('[data-photo], [data-full]');
+    if (!button) return;
+    const d=button.dataset;
+    source.hidden=!d.creditSource;
+    author.textContent=d.creditAuthor||'';
+    if (d.creditSource) author.href=d.creditSource; else author.removeAttribute('href');
+    license.textContent=d.creditLicense||'';
+    if (d.creditLicenseUrl) license.href=d.creditLicenseUrl; else license.removeAttribute('href');
+    separator.hidden=!d.creditLicense;
+    caption.textContent=d.creditCaption?' · '+d.creditCaption:'';
+  },true);
+})();
+</script>
 
 <section class="wrap sec">
   {% if similar %}<div class="sec-head"><div><h2>More like this</h2><p>Similar trips travellers also love.</p></div></div><div class="grid four">{% for p in similar %}{% include "travel/_card.html" %}{% endfor %}</div>{% endif %}
