@@ -1,14 +1,14 @@
 {
   "Agra|Agra Fort": {
-    "author": "Dgp4004",
+    "author": "VISHWARK",
     "city": "Agra",
-    "file": "img/pdf_destinations/scenic-1c776ca09b3fa41d3661.jpg",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "method": "existing licensed exact title and city",
+    "file": "img/sightseeing/a9a7be0140fe264c8eff.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Agra Fort",
-    "source": "https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_viewed_from_Agra_Fort.jpg",
-    "title": "The Taj Mahal viewed from Agra Fort.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:AGRA_FORT,_AGRA.jpg",
+    "title": "File:AGRA FORT, AGRA.jpg"
   },
   "Agra|Mehtab Bagh": {
     "author": "Prabhat xlr8",
@@ -55,15 +55,15 @@
     "title": "File:Cenotaphs and the interior of the tomb of Itimad-ud-Daulah.jpg"
   },
   "Ahmedabad|Adalaj StepWell": {
-    "author": "Gitartha.bordoloi",
+    "author": "Yann Forget",
     "city": "Ahmedabad",
-    "file": "img/sightseeing/1fdae6847af7fdbccc57.jpg",
+    "file": "img/sightseeing/ff1a8fdae1dc5633e227.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Adalaj StepWell",
-    "source": "https://commons.wikimedia.org/wiki/File:A_pigeon_at_Adalaj_stepwell,_Ahmedabad.jpg",
-    "title": "File:A pigeon at Adalaj stepwell, Ahmedabad.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Adalaj_step-well.jpg",
+    "title": "File:Adalaj step-well.jpg"
   },
   "Ahmedabad|Jhulta Minara": {
     "author": "TheTravelFilm",
@@ -99,15 +99,15 @@
     "title": "File:Statue of Gandhi at Sabarmati Ashram.jpg"
   },
   "Ahmedabad|Sidi Saiyyed Mosque": {
-    "author": "Snehrashmi",
+    "author": "Bernard Gagnon",
     "city": "Ahmedabad",
-    "file": "img/sightseeing/24b78f01cc471515d87a.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "file": "img/sightseeing/40c127f8e98a26820172.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Sidi Saiyyed Mosque",
-    "source": "https://commons.wikimedia.org/wiki/File:Plaque_at_Sidi_Saiyyed_Mosque,_Ahmedabad.jpg",
-    "title": "File:Plaque at Sidi Saiyyed Mosque, Ahmedabad.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Sidi_Saiyyed_Mosque,_Ahmedabad.jpg",
+    "title": "File:Sidi Saiyyed Mosque, Ahmedabad.jpg"
   },
   "Amritsar|Amritsar City Tour": {
     "author": "Benison P Baby",
@@ -121,15 +121,15 @@
     "title": "Golden Temple Amritsar Panorama.jpg"
   },
   "Amritsar|Gobindgarh Fort": {
-    "author": "Harvinder Chandigarh",
+    "author": "Gobindgarhfort",
     "city": "Amritsar",
-    "file": "img/sightseeing/ddd70b58d15980329f79.jpg",
+    "file": "img/sightseeing/e90e3fce65345efba8ca.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Gobindgarh Fort",
-    "source": "https://commons.wikimedia.org/wiki/File:Description_about_possession_of_Gobindgarh_fort,_Amritsar,Punjab.jpg",
-    "title": "File:Description about possession of Gobindgarh fort, Amritsar,Punjab.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Gobindgarh_Fort,_Amritsar.jpg",
+    "title": "File:Gobindgarh Fort, Amritsar.jpg"
   },
   "Amritsar|Golden Temple (Sri Harmandir Sahib)": {
     "author": "Benison P Baby",
@@ -209,15 +209,15 @@
     "title": "File:Bull Temple, Bangalore, India.jpg"
   },
   "Bangalore|Cubbon Park": {
-    "author": "Yercaud-elango",
+    "author": "Vasudev T.R.",
     "city": "Bangalore",
-    "file": "img/sightseeing/bdc7543510c27787ecfc.jpg",
+    "file": "img/sightseeing/78e09bb5c194a1d61d65.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Cubbon Park",
-    "source": "https://commons.wikimedia.org/wiki/File:Tabebuia_impetiginosa-3-cubbon_park-Bangalore-India.jpg",
-    "title": "File:Tabebuia impetiginosa-3-cubbon park-Bangalore-India.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Cubbon_Park.jpg",
+    "title": "File:Cubbon Park.jpg"
   },
   "Bangalore|HAL Heritage Centre and Aerospace Museum": {
     "author": "Ank Kumar",
@@ -231,15 +231,26 @@
     "title": "File:HAL Heritage Centre and Aerospace Museum, Bengaluru, India (Ank Kumar) 01.jpg"
   },
   "Bangalore|ISKCON Temple Bangalore": {
-    "author": "Subhashish Panigrahi",
+    "author": "Svpdasa",
     "city": "Bangalore",
-    "file": "img/sightseeing/9f7ed176effe84abc1fc.jpg",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "file": "img/sightseeing/cc81415a875150200813.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "ISKCON Temple Bangalore",
-    "source": "https://commons.wikimedia.org/wiki/File:Clothes_for_drying_in_Iskcon_temple,_Bangalore.JPG",
-    "title": "File:Clothes for drying in Iskcon temple, Bangalore.JPG"
+    "source": "https://commons.wikimedia.org/wiki/File:ISKCON_Bangalore_Temple.jpg",
+    "title": "File:ISKCON Bangalore Temple.jpg"
+  },
+  "Bangalore|Indira Gandhi Musical Fountain Park": {
+    "author": "Gpkp",
+    "city": "Bangalore",
+    "file": "img/sightseeing/da8c28eb5601106da761.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Indira Gandhi Musical Fountain Park",
+    "source": "https://commons.wikimedia.org/wiki/File:National_Military_Memorial_and_Indira_Gandhi_Musical_Fountain_01.jpg",
+    "title": "File:National Military Memorial and Indira Gandhi Musical Fountain 01.jpg"
   },
   "Bangalore|Lalbagh Botanical Garden": {
     "author": "Kaartic",
@@ -317,6 +328,39 @@
     "name": "Brahmeswara Temple",
     "source": "https://commons.wikimedia.org/wiki/File:Brahmeswara_temple_Bhubaneswar_(16).jpg",
     "title": "File:Brahmeswara temple Bhubaneswar (16).jpg"
+  },
+  "Bhubaneswar|Chandrabhaga beach": {
+    "author": "Tanbatra",
+    "city": "Bhubaneswar",
+    "file": "img/sightseeing/639a55829a57fb42e927.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "Commons exact attraction title and locality metadata",
+    "name": "Chandrabhaga beach",
+    "source": "https://commons.wikimedia.org/wiki/File:Chandrabhaga_Beach_Orrisa.jpg",
+    "title": "File:Chandrabhaga Beach Orrisa.jpg"
+  },
+  "Bhubaneswar|Kala Bhoomi": {
+    "author": "Subhashish Panigrahi",
+    "city": "Bhubaneswar",
+    "file": "img/sightseeing/b37951b72b8d149010e5.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Kala Bhoomi",
+    "source": "https://commons.wikimedia.org/wiki/File:Papier-m%C3%A2ch%C3%A9_mask_at_Odisha_Crafts_Museum,_Bhubaneswar,_Odisha,_India.jpg",
+    "title": "File:Papier-mâché mask at Odisha Crafts Museum, Bhubaneswar, Odisha, India.jpg"
+  },
+  "Bhubaneswar|Kedar Gouri Temple": {
+    "author": "VK1983",
+    "city": "Bhubaneswar",
+    "file": "img/sightseeing/7de84c82b310922678d4.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Kedar Gouri Temple",
+    "source": "https://commons.wikimedia.org/wiki/File:Kedar_Gauri_Temple_1111.jpg",
+    "title": "File:Kedar Gauri Temple 1111.jpg"
   },
   "Bhubaneswar|Lingaraj Temple": {
     "author": "Athulvis",
@@ -407,15 +451,15 @@
     "title": "Sunset view at Sukhna lake Chandigarh, India.JPG"
   },
   "Chandigarh|Rock Garden": {
-    "author": "Subhrajyoti07",
+    "author": "JitendraSharma009",
     "city": "Chandigarh",
-    "file": "img/sightseeing/308577dda2d29b27edf6.jpg",
+    "file": "img/sightseeing/c4a8339a678211bd30e8.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Rock Garden",
-    "source": "https://commons.wikimedia.org/wiki/File:Rock_Garden_Memory_Stone,_Chandigarh,_India.jpg",
-    "title": "File:Rock Garden Memory Stone, Chandigarh, India.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Rock_Garden,_Chandigarh,_Punjab,_India.jpg",
+    "title": "File:Rock Garden, Chandigarh, Punjab, India.jpg"
   },
   "Chennai|Kapaleeshwarar Temple": {
     "author": "Rainer Halama",
@@ -451,15 +495,15 @@
     "title": "File:San Thome Basilica, Mylapore in Chennai 16.jpg"
   },
   "Chennai|St. George": {
-    "author": "N. Vivekananthamoorthy",
+    "author": "Jan Van Ryne (1712–60); Publisher: Robert Sayer",
     "city": "Chennai",
-    "file": "img/sightseeing/db6d4a319d9326bc46ee.jpg",
-    "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "file": "img/sightseeing/3948698fdb050382de74.jpg",
+    "license": "Public domain",
+    "license_url": "",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "St. George",
-    "source": "https://commons.wikimedia.org/wiki/File:Fort-St-George-Chennai-India-a-Model.jpg",
-    "title": "File:Fort-St-George-Chennai-India-a-Model.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Fort_St._George,_Chennai.jpg",
+    "title": "File:Fort St. George, Chennai.jpg"
   },
   "Cochin|Chinese Fishing Nets": {
     "author": "Vis M",
@@ -526,6 +570,17 @@
     "name": "Abbey Falls",
     "source": "https://commons.wikimedia.org/wiki/File:Abbey_falls_-_Madikeri.jpg",
     "title": "File:Abbey falls - Madikeri.jpg"
+  },
+  "Coorg|Cauvery Nisargdhama": {
+    "author": "MilindRuparel89",
+    "city": "Coorg",
+    "file": "img/sightseeing/a27ee3dfb853bedfec75.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Cauvery Nisargdhama",
+    "source": "https://commons.wikimedia.org/wiki/File:Nisargadhama.jpg",
+    "title": "File:Nisargadhama.jpg"
   },
   "Coorg|Dubare Elephant Camp": {
     "author": "BHARATHESHA ALASANDEMAJALU",
@@ -649,15 +704,15 @@
     "title": "File:Dainkund Peak.jpg"
   },
   "Dalhousie|St. John's Church": {
-    "author": "DeepanjanGhosh",
+    "author": "Kanad Sanyal",
     "city": "Dalhousie",
-    "file": "img/sightseeing/c1ef98a8d180d0561ce2.jpg",
+    "file": "img/sightseeing/9d58f5e8a4e58b8bf86b.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "St. John's Church",
-    "source": "https://commons.wikimedia.org/wiki/File:St._John%27s_Church,_Dalhousie_Square,_Kolkata.jpg",
-    "title": "File:St. John's Church, Dalhousie Square, Kolkata.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:St_John%27s_Church,_Dalhousie.jpg",
+    "title": "File:St John's Church, Dalhousie.jpg"
   },
   "Darjeeling|Japanese Temple and Peace Pagoda Darjeeling": {
     "author": "Sumitsurai",
@@ -680,6 +735,17 @@
     "name": "Padmaja Naidu Himalayan Zoological Park",
     "source": "https://commons.wikimedia.org/wiki/File:Padmaja_Naidu_Himalayan_Zoological_Park,_Darjeeling_Zoo.jpg",
     "title": "File:Padmaja Naidu Himalayan Zoological Park, Darjeeling Zoo.jpg"
+  },
+  "Darjeeling|Panaromic View Of Tea Estate": {
+    "author": "Tanmoy281",
+    "city": "Darjeeling",
+    "file": "img/sightseeing/320d3e7b3712094fa6c8.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Panaromic View Of Tea Estate",
+    "source": "https://commons.wikimedia.org/wiki/File:Darjeeling-tea-plantation.jpg",
+    "title": "File:Darjeeling-tea-plantation.jpg"
   },
   "Darjeeling|Tenzing & Gombu Rock": {
     "author": "Sumitsurai",
@@ -704,26 +770,26 @@
     "title": "File:2024-03-14 The Road to Tiger Hill, Darjeeling 1.jpg"
   },
   "Darjeeling|Visit the Himalayan Mountaineering Institute": {
-    "author": "flowcomm",
+    "author": "Nomad Tales",
     "city": "Darjeeling",
-    "file": "img/sightseeing/d5e870838abf021358a8.jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "method": "Commons exact attraction title and locality metadata",
-    "name": "Visit the Himalayan Mountaineering Institute",
-    "source": "https://commons.wikimedia.org/wiki/File:Sign_to_Himalayan_Mountaineering_Institute,_Darjeeling_(8084016277).jpg",
-    "title": "File:Sign to Himalayan Mountaineering Institute, Darjeeling (8084016277).jpg"
-  },
-  "Dharamshala|Dal Lake": {
-    "author": "Adam Jones from Kelowna, BC, Canada",
-    "city": "Dharamshala",
-    "file": "img/sightseeing/7e78b1455707a21542ed.jpg",
+    "file": "img/sightseeing/16d1e9990d44183eae15.jpg",
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Visit the Himalayan Mountaineering Institute",
+    "source": "https://commons.wikimedia.org/wiki/File:Himalayan_Mountaineering_Institute,_Darjeeling.jpg",
+    "title": "File:Himalayan Mountaineering Institute, Darjeeling.jpg"
+  },
+  "Dharamshala|Dal Lake": {
+    "author": "Tanisha",
+    "city": "Dharamshala",
+    "file": "img/sightseeing/cabd7649377f83bc8d3f.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Dal Lake",
-    "source": "https://commons.wikimedia.org/wiki/File:Woman_at_Dal_Lake_-_Himachal_Pradesh_-_India_(26207044723).jpg",
-    "title": "File:Woman at Dal Lake - Himachal Pradesh - India (26207044723).jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Dal_lake,_Dharmshala.jpg",
+    "title": "File:Dal lake, Dharmshala.jpg"
   },
   "Dharamshala|Dharamshala City": {
     "author": "Harvinder Chandigarh",
@@ -792,15 +858,15 @@
     "title": "File:Dirang Monastery Panorama.jpg"
   },
   "Dirang|Sangti Valley": {
-    "author": "Soumil Mukhopadhyay",
+    "author": "Prajnyaaa",
     "city": "Dirang",
-    "file": "img/sightseeing/325dbb857e8339e672a3.jpg",
-    "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "file": "img/sightseeing/57b7e36c5808de45808d.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Sangti Valley",
-    "source": "https://commons.wikimedia.org/wiki/File:Brown_Dipper_in_Sangti_Valley,_Arunachal_Pradesh,_India.jpg",
-    "title": "File:Brown Dipper in Sangti Valley, Arunachal Pradesh, India.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Sangti_Valley.jpg",
+    "title": "File:Sangti Valley.jpg"
   },
   "Diu|Diu Fort": {
     "author": "Aditya Mahar",
@@ -823,6 +889,17 @@
     "name": "Gangeshwar Temple",
     "source": "https://commons.wikimedia.org/wiki/File:Gangeshwar_Temple,Diu.jpg",
     "title": "File:Gangeshwar Temple,Diu.jpg"
+  },
+  "Diu|INS Khukri Memorial": {
+    "author": "Shambhavivats",
+    "city": "Diu",
+    "file": "img/sightseeing/ccbc2d934c89c64ae28d.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "INS Khukri Memorial",
+    "source": "https://commons.wikimedia.org/wiki/File:INS_Khukri_2026.jpg",
+    "title": "File:INS Khukri 2026.jpg"
   },
   "Diu|Panikotha": {
     "author": "MumukshuDesai",
@@ -868,6 +945,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Bet_Dwarka_during_Dwaraka_DWARASPDB_2015_(32).jpg",
     "title": "File:Bet Dwarka during Dwaraka DWARASPDB 2015 (32).jpg"
   },
+  "Dwarka|Gopi Talav": {
+    "author": "बृहस्पति",
+    "city": "Dwarka",
+    "file": "img/sightseeing/c08faad94181b5e95386.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Gopi Talav",
+    "source": "https://commons.wikimedia.org/wiki/File:Gopi_Talav.jpg",
+    "title": "File:Gopi Talav.jpg"
+  },
   "Dwarka|Mangal Aarti Darshan Dwarka": {
     "author": "Vinayaraj",
     "city": "Dwarka",
@@ -902,15 +990,15 @@
     "title": "File:Rukmini Devi Temple, Dwarka during Dwaraka DWARASPDB 2015 (1).jpg"
   },
   "Dwarka|Sudama Setu": {
-    "author": "VasuVR",
+    "author": "Iamvrt46",
     "city": "Dwarka",
-    "file": "img/sightseeing/ccf8dee8b6e057464c7c.jpg",
+    "file": "img/sightseeing/cca13e14f4e07af1dda8.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Sudama Setu",
-    "source": "https://commons.wikimedia.org/wiki/File:G21D01_Dwarkadhish_Temple_from_Sudama_Setu_3D.jpg",
-    "title": "File:G21D01 Dwarkadhish Temple from Sudama Setu 3D.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Sudhama_setu.jpg",
+    "title": "File:Sudhama setu.jpg"
   },
   "Gangtok|Baba Mandir": {
     "author": "Indrajit Das",
@@ -923,27 +1011,16 @@
     "source": "https://commons.wikimedia.org/wiki/File:Baba_Mandir_-_View_Outside.jpg",
     "title": "File:Baba Mandir - View Outside.jpg"
   },
-  "Gangtok|Banjhakri Falls": {
-    "author": "Kuldeepburjbhalaike",
-    "city": "Gangtok",
-    "file": "img/sightseeing/57898793367cc0356010.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
-    "name": "Banjhakri Falls",
-    "source": "https://commons.wikimedia.org/wiki/File:A_structure_near_the_Banjhakri_Falls,_Gangtok.jpg",
-    "title": "File:A structure near the Banjhakri Falls, Gangtok.jpg"
-  },
   "Gangtok|Nathula Pass – The most mesmerizing spot of Sikkim": {
-    "author": "Jailohana",
+    "author": "Abhishek Dey",
     "city": "Gangtok",
-    "file": "img/sightseeing/44bbd7dc157d3e4aa381.jpg",
+    "file": "img/sightseeing/5b5d15794fbcfde5f8ca.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Nathula Pass – The most mesmerizing spot of Sikkim",
-    "source": "https://commons.wikimedia.org/wiki/File:Gangtok_to_Nathu_La_pass.jpg",
-    "title": "File:Gangtok to Nathu La pass.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:The_Nathula_pass.jpg",
+    "title": "File:The Nathula pass.jpg"
   },
   "Gangtok|Research institute of tibetology": {
     "author": "Subhrajyoti07",
@@ -989,6 +1066,28 @@
     "source": "https://commons.wikimedia.org/wiki/File:Gopalpur_beach,Brahmapur,Ganjam,Odisha.jpg",
     "title": "File:Gopalpur beach,Brahmapur,Ganjam,Odisha.jpg"
   },
+  "Gopalpur|Shri Taratarini Shaktipeeth": {
+    "author": "SANTOSH.NAHAK12",
+    "city": "Gopalpur",
+    "file": "img/sightseeing/dc8872525aad64c012ce.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Shri Taratarini Shaktipeeth",
+    "source": "https://commons.wikimedia.org/wiki/File:Taratarini_Temple.jpg",
+    "title": "File:Taratarini Temple.jpg"
+  },
+  "Gopalpur|Taptapani": {
+    "author": "Krupasindhu Muduli",
+    "city": "Gopalpur",
+    "file": "img/sightseeing/c75e1f3e7a3129b96786.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Taptapani",
+    "source": "https://commons.wikimedia.org/wiki/File:Tapta_Pani_(Hot_Spring),_Odisha_(3).jpg",
+    "title": "File:Tapta Pani (Hot Spring), Odisha (3).jpg"
+  },
   "Gulmarg|Gulmarg City": {
     "author": "Ramanathan",
     "city": "Gulmarg",
@@ -1021,6 +1120,17 @@
     "name": "Sankardev Kalakshetra",
     "source": "https://commons.wikimedia.org/wiki/File:Hiranyakasipu_at_Srimanta_Sankaradeva_Kalakshetra,Guwahati,Assam,India.jpg",
     "title": "File:Hiranyakasipu at Srimanta Sankaradeva Kalakshetra,Guwahati,Assam,India.jpg"
+  },
+  "Guwahati|Science Museum": {
+    "author": "Beingsofiqul",
+    "city": "Guwahati",
+    "file": "img/sightseeing/891ea161bbf7e779690c.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Science Museum",
+    "source": "https://commons.wikimedia.org/wiki/File:Science_Museum,_Guwahati.jpg",
+    "title": "File:Science Museum, Guwahati.jpg"
   },
   "Guwahati|Umananda Temple": {
     "author": "Pinakpani",
@@ -1110,6 +1220,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Radhanagar_Beach_Havelock_Andaman.jpg",
     "title": "Radhanagar Beach Havelock Andaman.jpg"
   },
+  "Jaipur|Bapu Bazaar": {
+    "author": "Jakub Hałun",
+    "city": "Jaipur",
+    "file": "img/sightseeing/e04689d3fd8674ecc86b.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Bapu Bazaar",
+    "source": "https://commons.wikimedia.org/wiki/File:Bapu_Bazar,_Jaipur,_20191218_1853_9472.jpg",
+    "title": "File:Bapu Bazar, Jaipur, 20191218 1853 9472.jpg"
+  },
   "Jaipur|Birla Mandir": {
     "author": "Daniel VILLAFRUELA",
     "city": "Jaipur",
@@ -1120,17 +1241,6 @@
     "name": "Birla Mandir",
     "source": "https://commons.wikimedia.org/wiki/File:Jaipur-Birla_Mandir-Torana-20131016.jpg",
     "title": "File:Jaipur-Birla Mandir-Torana-20131016.jpg"
-  },
-  "Jaipur|City Palace Museum": {
-    "author": "Jakub Hałun",
-    "city": "Jaipur",
-    "file": "img/sightseeing/a019b576e10e0a9422c5.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
-    "name": "City Palace Museum",
-    "source": "https://commons.wikimedia.org/wiki/File:Temple_near_City_Palace,_Jaipur,_20191218_1029_9074.jpg",
-    "title": "File:Temple near City Palace, Jaipur, 20191218 1029 9074.jpg"
   },
   "Jaipur|Go Crazy Shopping at Johari Bazar, Tripolia Bazar and Chandpole Bazar": {
     "author": "TuckDB Postcards",
@@ -1165,17 +1275,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Jaigarh_fort_in_Jaipur,_Rajasthan,_India.jpg",
     "title": "File:Jaigarh fort in Jaipur, Rajasthan, India.jpg"
   },
-  "Jaipur|Jaipur City Palace": {
-    "author": "Jakub Hałun",
-    "city": "Jaipur",
-    "file": "img/sightseeing/a019b576e10e0a9422c5.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
-    "name": "Jaipur City Palace",
-    "source": "https://commons.wikimedia.org/wiki/File:Temple_near_City_Palace,_Jaipur,_20191218_1029_9074.jpg",
-    "title": "File:Temple near City Palace, Jaipur, 20191218 1029 9074.jpg"
-  },
   "Jaipur|Jantar Mantar": {
     "author": "Jakub Hałun",
     "city": "Jaipur",
@@ -1208,17 +1307,6 @@
     "name": "Laxmi Narayan Temple Jaipur",
     "source": "https://commons.wikimedia.org/wiki/File:Birla_Mandir,_Jaipur.jpg",
     "title": "File:Birla Mandir, Jaipur.jpg"
-  },
-  "Jaipur|Nahargarh Fort": {
-    "author": "Jakub Hałun",
-    "city": "Jaipur",
-    "file": "img/sightseeing/28908574edb900587897.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
-    "name": "Nahargarh Fort",
-    "source": "https://commons.wikimedia.org/wiki/File:View_from_Nahargarh_Fort,_Jaipur,_20191218_1510_9281.jpg",
-    "title": "File:View from Nahargarh Fort, Jaipur, 20191218 1510 9281.jpg"
   },
   "Jaipur|Nehru bazaar": {
     "author": "Mike from Vancouver, Canada",
@@ -1363,6 +1451,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Umaid_bhawan_palace_-.jpg",
     "title": "File:Umaid bhawan palace -.jpg"
   },
+  "Kabini|Coracle Ride": {
+    "author": "Gnissah",
+    "city": "Kabini",
+    "file": "img/sightseeing/3c0841ef88ad6d3a25f6.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Coracle Ride",
+    "source": "https://commons.wikimedia.org/wiki/File:Indian_coracle.jpg",
+    "title": "File:Indian coracle.jpg"
+  },
   "Kabini|Kabini Dam": {
     "author": "Kiranmadhu.e",
     "city": "Kabini",
@@ -1384,6 +1483,29 @@
     "name": "Nagarahole National Park And Tiger Reserve",
     "source": "https://commons.wikimedia.org/wiki/File:Sunset_at_Kabini_River,_overlooking_Nagarhole_National_Park.jpg",
     "title": "File:Sunset at Kabini River, overlooking Nagarhole National Park.jpg"
+  },
+  "Kalimpong|Best Paragliding experience at - Deolo Hill": {
+    "author": "Nichalp",
+    "caption": "Deolo Hill, Kalimpong",
+    "city": "Kalimpong",
+    "file": "img/sightseeing/0da073c2948224607667.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Best Paragliding experience at - Deolo Hill",
+    "source": "https://commons.wikimedia.org/wiki/File:Deolo.jpg",
+    "title": "File:Deolo.jpg"
+  },
+  "Kalimpong|Flower Nurseries": {
+    "author": "Sumit Surai",
+    "city": "Kalimpong",
+    "file": "img/sightseeing/a8ea385b088a4a7f570c.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Flower Nurseries",
+    "source": "https://commons.wikimedia.org/wiki/File:Pine_View_Nursery_-_Cactus_-_18.jpg",
+    "title": "File:Pine View Nursery - Cactus - 18.jpg"
   },
   "Kalimpong|Jang-Dong-Palriffo Brang and Durbin Dara Hill": {
     "author": "Amitabha Gupta",
@@ -1451,6 +1573,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Shri_Mata_Vaishno_Devi_Temple_at_Night.jpg",
     "title": "File:Shri Mata Vaishno Devi Temple at Night.jpg"
   },
+  "Kausani|Anasakti Ashram": {
+    "author": "sushanta mohanta sin…",
+    "city": "Kausani",
+    "file": "img/sightseeing/300ddc09dc8e73199e93.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Anasakti Ashram",
+    "source": "https://commons.wikimedia.org/wiki/File:Anashakti_ashram_kausani_-_panoramio.jpg",
+    "title": "File:Anashakti ashram kausani - panoramio.jpg"
+  },
   "Kausani|Kasauni City Tour": {
     "author": "Gaurav Agrawal from Delhi, India",
     "city": "Kausani",
@@ -1462,6 +1595,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_the_Himalayas_from_Kausani%2C_Uttarakhand.jpg",
     "title": "Panoramic view of the Himalayas from Kausani, Uttarakhand.jpg"
   },
+  "Kausani|Kot Bhramari Temple": {
+    "author": "Vinod Gariya",
+    "city": "Kausani",
+    "file": "img/sightseeing/281a4b62d2b01294cd1a.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Kot Bhramari Temple",
+    "source": "https://commons.wikimedia.org/wiki/File:Kot-bhramari-garud-bageshwar.jpg",
+    "title": "File:Kot-bhramari-garud-bageshwar.jpg"
+  },
   "Kaziranga|Kaziranga National Park Elephant Safari": {
     "author": "SeethaG",
     "city": "Kaziranga",
@@ -1472,6 +1616,28 @@
     "name": "Kaziranga National Park Elephant Safari",
     "source": "https://commons.wikimedia.org/wiki/File:Kaziranga_Elephant_Safari.jpg",
     "title": "File:Kaziranga Elephant Safari.jpg"
+  },
+  "Kaziranga|Kaziranga National Park Jeep Safari": {
+    "author": "Rangan Datta Wiki",
+    "city": "Kaziranga",
+    "file": "img/sightseeing/3957390e8dc107896b4b.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Kaziranga National Park Jeep Safari",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeep_Safari_Kaziranga,_Central_Zone_(Kohara).jpg",
+    "title": "File:Jeep Safari Kaziranga, Central Zone (Kohara).jpg"
+  },
+  "Kodaikanal|Anna Salai Market": {
+    "author": "Marcus334",
+    "city": "Kodaikanal",
+    "file": "img/sightseeing/9efaf1ab565b1d702768.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Anna Salai Market",
+    "source": "https://commons.wikimedia.org/wiki/File:Anna_Salai,_Kodaikanal.JPG",
+    "title": "File:Anna Salai, Kodaikanal.JPG"
   },
   "Kodaikanal|Coakers Walk": {
     "author": "Rainer Halama",
@@ -1549,17 +1715,6 @@
     "name": "Upper Lake View",
     "source": "https://commons.wikimedia.org/wiki/File:%27Kodaikanal%27_Upper_Lake_View_Rural_Tamil_Nadu_India_November_2013.jpg",
     "title": "File:'Kodaikanal' Upper Lake View Rural Tamil Nadu India November 2013.jpg"
-  },
-  "Kodaikanal|Wax Museum": {
-    "author": "Rohithriaz",
-    "city": "Kodaikanal",
-    "file": "img/sightseeing/04d4cc05e884b94562bd.jpg",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "method": "Commons exact attraction title and locality metadata",
-    "name": "Wax Museum",
-    "source": "https://commons.wikimedia.org/wiki/File:Wax_Museum_Drugs_model.jpg",
-    "title": "File:Wax Museum Drugs model.jpg"
   },
   "Kovalam|Hawa Beach": {
     "author": "Akhilan",
@@ -1803,6 +1958,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Solang_Valley%2C_Manali.jpg",
     "title": "Solang Valley, Manali.jpg"
   },
+  "Manali|Tibetan Monastery at Manali": {
+    "author": "Miya.m",
+    "city": "Manali",
+    "file": "img/sightseeing/351ee08249bedbacd406.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Tibetan Monastery at Manali",
+    "source": "https://commons.wikimedia.org/wiki/File:Tibetan_temple_at_Manali.jpg",
+    "title": "File:Tibetan temple at Manali.jpg"
+  },
   "Manali|Vashisht Temple & Hot Water Springs": {
     "author": "Sharvipul",
     "city": "Manali",
@@ -1825,6 +1991,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:HPTDC_Bus_Terminus_-_Mall_Road_-_Manali_2014-05-11_2627.JPG",
     "title": "File:HPTDC Bus Terminus - Mall Road - Manali 2014-05-11 2627.JPG"
   },
+  "Manvar|Camel Ride": {
+    "author": "Tonyystarcreations",
+    "caption": "Camel riding in the Thar Desert (representative experience)",
+    "city": "Manvar",
+    "file": "img/sightseeing/d36ec1a746f528a95a02.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Camel Ride",
+    "source": "https://commons.wikimedia.org/wiki/File:Camel_rides_in_Thar_desert.jpg",
+    "title": "File:Camel rides in Thar desert.jpg"
+  },
   "Mathura|Shri Krishna Janmasthan Temple, Mathura": {
     "author": "Aliva Sahoo",
     "city": "Mathura",
@@ -1835,6 +2013,17 @@
     "name": "Shri Krishna Janmasthan Temple, Mathura",
     "source": "https://commons.wikimedia.org/wiki/File:Krishna_Janmasthan_Temple.jpg",
     "title": "File:Krishna Janmasthan Temple.jpg"
+  },
+  "Munnar|Blossom Park": {
+    "author": "Nikhilb239",
+    "city": "Munnar",
+    "file": "img/sightseeing/06e1679d808caa0bb59c.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Blossom Park",
+    "source": "https://commons.wikimedia.org/wiki/File:Flower_park,_Munnar-Oct_2009.jpg",
+    "title": "File:Flower park, Munnar-Oct 2009.jpg"
   },
   "Munnar|Carmelagiri Elephant Park": {
     "author": "Kaitha Poo Manam",
@@ -1913,6 +2102,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Bhadraj_Temple.jpg",
     "title": "File:Bhadraj Temple.jpg"
   },
+  "Mussoorie|Gun Hill": {
+    "author": "paddyc29",
+    "city": "Mussoorie",
+    "file": "img/sightseeing/9863cc86d9929344da0d.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Gun Hill",
+    "source": "https://commons.wikimedia.org/wiki/File:Gun_Hill_in_Mussoorie_-_panoramio.jpg",
+    "title": "File:Gun Hill in Mussoorie - panoramio.jpg"
+  },
   "Mussoorie|Gun Hill Point & Rope Way": {
     "author": "Harshanh",
     "city": "Mussoorie",
@@ -1945,6 +2145,17 @@
     "name": "Lake Mussoorie",
     "source": "https://commons.wikimedia.org/wiki/File:Mussoorie_Lake.jpg",
     "title": "File:Mussoorie Lake.jpg"
+  },
+  "Mussoorie|Lal Tibba": {
+    "author": "Shubhamnitj24",
+    "city": "Mussoorie",
+    "file": "img/sightseeing/480e4f01688645f81dfa.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Lal Tibba",
+    "source": "https://commons.wikimedia.org/wiki/File:View_from_laal_tibba_1.jpg",
+    "title": "File:View from laal tibba 1.jpg"
   },
   "Mussoorie|Mall Road Mussoorie": {
     "author": "Harshanh",
@@ -2022,17 +2233,6 @@
     "name": "Mysore Palace illumination and Sound Light Show",
     "source": "https://commons.wikimedia.org/wiki/File:Mysore_Palace_Panorama.jpg",
     "title": "Mysore Palace Panorama.jpg"
-  },
-  "Mysore|Mysore Zoo (Sri Chamarajendra Zoological Gardens)": {
-    "author": "This Photo was taken by Timothy A. Gonsalves .  Feel free to use my photos, but please mention me as the author.  I would much appreciate if you send me an email tagooty@yahoo.com or write on my talk page , for my information.  Please contact me before commercial use. Please do not upload an edited image here without consulting me.  I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved. Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract .",
-    "city": "Mysore",
-    "file": "img/sightseeing/911b757c76cedc57aeba.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
-    "name": "Mysore Zoo (Sri Chamarajendra Zoological Gardens)",
-    "source": "https://commons.wikimedia.org/wiki/File:Buffalo_Sculpture_Mysore_Zoo_Karnataka_Dec23_A7C_08225.jpg",
-    "title": "File:Buffalo Sculpture Mysore Zoo Karnataka Dec23 A7C 08225.jpg"
   },
   "Mysore|Mysuru Rail Museum": {
     "author": "Ingo Mehling",
@@ -2166,6 +2366,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Raj_Bhawan.jpg",
     "title": "File:Raj Bhawan.jpg"
   },
+  "Nainital|Sat Tal": {
+    "author": "Krishan09",
+    "city": "Nainital",
+    "file": "img/sightseeing/280c3360a1baabed0a29.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Sat Tal",
+    "source": "https://commons.wikimedia.org/wiki/File:Sattal,_Nainital.jpg",
+    "title": "File:Sattal, Nainital.jpg"
+  },
   "Nainital|Tiffin Top": {
     "author": "Tanbatra",
     "city": "Nainital",
@@ -2243,6 +2454,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:India_Gate_at_sunset.jpg",
     "title": "India Gate at sunset.jpg"
   },
+  "New Delhi|Parliament House": {
+    "author": "Nikhilb239",
+    "city": "New Delhi",
+    "file": "img/sightseeing/3976bd539ed542d32602.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Parliament House",
+    "source": "https://commons.wikimedia.org/wiki/File:Parliament_House,_Delhi.jpg",
+    "title": "File:Parliament House, Delhi.jpg"
+  },
   "New Delhi|Presidential House (Rastrapati Bhawan)": {
     "author": "Harvinder Chandigarh",
     "city": "New Delhi",
@@ -2266,15 +2488,15 @@
     "title": "File:PXL 20231126 133805177 Qutb Minar Complex Mehrauli, New Delhi 01.jpg"
   },
   "New Delhi|Raj Ghat": {
-    "author": "Press Information Department",
+    "author": "NehalDaveND",
     "city": "New Delhi",
-    "file": "img/sightseeing/5ba28feab909f0edd82f.jpg",
-    "license": "Public domain",
-    "license_url": "",
-    "method": "Commons exact attraction title and locality metadata",
+    "file": "img/sightseeing/c9c34267afa07dda642a.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Raj Ghat",
-    "source": "https://commons.wikimedia.org/wiki/File:Sheikh_Hasina_at_Mahatma_Gandhi_Samadhi_Raj_Ghat_New_Delhi_2022-09-06_(PID-0021257).jpg",
-    "title": "File:Sheikh Hasina at Mahatma Gandhi Samadhi Raj Ghat New Delhi 2022-09-06 (PID-0021257).jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Raj_Ghat.jpg",
+    "title": "File:Raj Ghat.jpg"
   },
   "New Delhi|Red Fort": {
     "author": "Vyacheslav Argenberg",
@@ -2288,26 +2510,26 @@
     "title": "File:Delhi, India, Red Fort.jpg"
   },
   "New Delhi|Sound & Light Show At Red Fort": {
-    "author": "Ghulam 'Ali Khan (fl.1817-1852)",
+    "author": "Pankajksharma92",
     "city": "New Delhi",
-    "file": "img/sightseeing/032053212bb90b5d5bb4.jpg",
-    "license": "Public domain",
-    "license_url": "",
-    "method": "Commons exact attraction title and locality metadata",
+    "file": "img/sightseeing/5547545615271ff15c98.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Sound & Light Show At Red Fort",
-    "source": "https://commons.wikimedia.org/wiki/File:Diwan-i-Khas,_Red_Fort,_Delhi_with_red_awnings_or_shamianas,_in_1817.jpg",
-    "title": "File:Diwan-i-Khas, Red Fort, Delhi with red awnings or shamianas, in 1817.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Fort,_Delhi_India.jpg",
+    "title": "File:Red Fort, Delhi India.jpg"
   },
   "Ooty|Coonoor": {
-    "author": "Yercaud-elango",
+    "author": "Saviola Gomes",
     "city": "Ooty",
-    "file": "img/sightseeing/760ff3c99a52ad813add.jpg",
+    "file": "img/sightseeing/109a2547b71e888fb0dc.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Coonoor",
-    "source": "https://commons.wikimedia.org/wiki/File:Cupressus_lusitanica-2-sims_park-coonoor-ooty-India.jpg",
-    "title": "File:Cupressus lusitanica-2-sims park-coonoor-ooty-India.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Coonoor-Ooty.jpg",
+    "title": "File:Coonoor-Ooty.jpg"
   },
   "Ooty|Doddabetta Peak": {
     "author": "KARTY JazZ",
@@ -2319,6 +2541,28 @@
     "name": "Doddabetta Peak",
     "source": "https://commons.wikimedia.org/wiki/File:Doddabetta_Peak_View_Point_in_Ooty,Tamil_Nadu.JPG",
     "title": "File:Doddabetta Peak View Point in Ooty,Tamil Nadu.JPG"
+  },
+  "Ooty|Dolphin Nose": {
+    "author": "N. Vivekananthamoorthy",
+    "city": "Ooty",
+    "file": "img/sightseeing/9079a034eebd7cd60c55.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Dolphin Nose",
+    "source": "https://commons.wikimedia.org/wiki/File:Dolphin%27s_Nose,_Coonoor,_Nilgiris_District,_Tamil_Nadu,_India.jpg",
+    "title": "File:Dolphin's Nose, Coonoor, Nilgiris District, Tamil Nadu, India.jpg"
+  },
+  "Ooty|Government Botanical Garden": {
+    "author": "Shefali mithra",
+    "city": "Ooty",
+    "file": "img/sightseeing/6de57f4b0a31b1fe8363.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Government Botanical Garden",
+    "source": "https://commons.wikimedia.org/wiki/File:Ooty_Government_Botanical_garden.jpg",
+    "title": "File:Ooty Government Botanical garden.jpg"
   },
   "Ooty|Government Museum": {
     "author": "PJeganathan",
@@ -2408,6 +2652,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Lidder_river_in_pahalgam.jpg",
     "title": "Lidder river in pahalgam.jpg"
   },
+  "Pahalgam|Pampore (Famous for Saffron Felid)": {
+    "author": "Umarsami",
+    "city": "Pahalgam",
+    "file": "img/sightseeing/c909edcf2baea5cad082.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Pampore (Famous for Saffron Felid)",
+    "source": "https://commons.wikimedia.org/wiki/File:Saffron_From_Pampore.jpg",
+    "title": "File:Saffron From Pampore.jpg"
+  },
   "Pelling|Chenrezig Statue & Skywalk": {
     "author": "Srijitdutta.10",
     "city": "Pelling",
@@ -2440,6 +2695,17 @@
     "name": "Rimbi Water falls",
     "source": "https://commons.wikimedia.org/wiki/File:Rimbi_Waterfall_Sikkim.jpg",
     "title": "File:Rimbi Waterfall Sikkim.jpg"
+  },
+  "Pondicherry|French Quarter": {
+    "author": "Richard Mortel from Riyadh, Saudi Arabia",
+    "city": "Pondicherry",
+    "file": "img/sightseeing/26a4f48f8f6eab105709.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "French Quarter",
+    "source": "https://commons.wikimedia.org/wiki/File:French_Quarter_in_Pondicherry_(1)_(36804239394).jpg",
+    "title": "File:French Quarter in Pondicherry (1) (36804239394).jpg"
   },
   "Pondicherry|French War Memorial": {
     "author": "Rainer Halama",
@@ -2572,6 +2838,17 @@
     "name": "The Light & Sound Show at cellular Jail",
     "source": "https://commons.wikimedia.org/wiki/File:Cellular_Jail,_Port_Blair,_India,_night_view,_March_2016.jpg",
     "title": "File:Cellular Jail, Port Blair, India, night view, March 2016.jpg"
+  },
+  "Prayagraj|Anand Bhawan Museum": {
+    "author": "Gurpreet Singh",
+    "city": "Prayagraj",
+    "file": "img/sightseeing/eb4f09d406fe7a919661.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Anand Bhawan Museum",
+    "source": "https://commons.wikimedia.org/wiki/File:ANAND_BHAWAN.JPG",
+    "title": "File:ANAND BHAWAN.JPG"
   },
   "Prayagraj|Khusro Bagh": {
     "author": "Ayush m416",
@@ -2838,26 +3115,15 @@
     "title": "Gir National Park Landscape.jpg"
   },
   "Shillong|Arwah Cave": {
-    "author": "VasuVR",
+    "author": "Wann Majaw",
     "city": "Shillong",
-    "file": "img/sightseeing/5881364061330acb7fa8.jpg",
-    "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "file": "img/sightseeing/0fc5a7fe041bd9ff8ff5.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Arwah Cave",
-    "source": "https://commons.wikimedia.org/wiki/File:SKG24-22-Orchids_Arwah_Cave_path-Coelogyne_nitida_3597.jpg",
-    "title": "File:SKG24-22-Orchids Arwah Cave path-Coelogyne nitida 3597.jpg"
-  },
-  "Shillong|Don Bosco Museum": {
-    "author": "Arindambasu2",
-    "city": "Shillong",
-    "file": "img/sightseeing/6a173f29330a8d7572ff.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "method": "Commons exact attraction title and locality metadata",
-    "name": "Don Bosco Museum",
-    "source": "https://commons.wikimedia.org/wiki/File:Shillong_City_from_Don_Bosco_Museum.jpg",
-    "title": "File:Shillong City from Don Bosco Museum.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Arwah_Cave.jpg",
+    "title": "File:Arwah Cave.jpg"
   },
   "Shillong|Elephant Falls": {
     "author": "Prasanta Kr Dutta",
@@ -2880,6 +3146,17 @@
     "name": "Garden Of Caves",
     "source": "https://commons.wikimedia.org/wiki/File:Garden_of_Caves.jpg",
     "title": "File:Garden of Caves.jpg"
+  },
+  "Shillong|Living Root Bridge Mawlynnong": {
+    "author": "BibhutiBLara",
+    "city": "Shillong",
+    "file": "img/sightseeing/3b10f8ef72c6add4e0f9.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Living Root Bridge Mawlynnong",
+    "source": "https://commons.wikimedia.org/wiki/File:LivingRootBridge.jpg",
+    "title": "File:LivingRootBridge.jpg"
   },
   "Shillong|Mawsmai Cave": {
     "author": "Sujan Bandyopadhyay",
@@ -2959,15 +3236,15 @@
     "title": "File:Top view from Living Root Bridge in Mawlynnong.jpg"
   },
   "Shimla|Jakhoo Hill and Temple": {
-    "author": "Adam Jones from Kelowna, BC, Canada",
+    "author": "Skp098",
     "city": "Shimla",
-    "file": "img/sightseeing/9ca6044c81eddadbda2b.jpg",
-    "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "method": "Commons exact attraction title and locality metadata",
+    "file": "img/sightseeing/cc0537244c049a69487d.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
     "name": "Jakhoo Hill and Temple",
-    "source": "https://commons.wikimedia.org/wiki/File:Monkey_with_Temple_Statue_-_Jakhu_Temple_-_Shimla_-_Himachal_Pradesh_-_India_(26541044265).jpg",
-    "title": "File:Monkey with Temple Statue - Jakhu Temple - Shimla - Himachal Pradesh - India (26541044265).jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Jakhu-Temple.jpg",
+    "title": "File:Jakhu-Temple.jpg"
   },
   "Shimla|Kufri Valley": {
     "author": "Jeyasree S.B",
@@ -3078,17 +3355,6 @@
     "name": "Hazratbal Shrine Mosque",
     "source": "https://commons.wikimedia.org/wiki/File:%E2%81%A0_Dargah_Hazratbal_Shrine,_Srinagar_%E2%80%93_Upper_Dome_and_Minaret_02_%E2%81%A0.jpg",
     "title": "File:⁠ Dargah Hazratbal Shrine, Srinagar – Upper Dome and Minaret 02 ⁠.jpg"
-  },
-  "Srinagar|Nishat Bagh": {
-    "author": "Adam Jones from Kelowna, BC, Canada",
-    "city": "Srinagar",
-    "file": "img/sightseeing/f43fe92bfce914b06026.jpg",
-    "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "method": "Commons exact attraction title and locality metadata",
-    "name": "Nishat Bagh",
-    "source": "https://commons.wikimedia.org/wiki/File:Woman_in_Nishat_Bagh_Garden_-_Srinagar_-_Jammu_%26_Kashmir_-_India_(26775374031).jpg",
-    "title": "File:Woman in Nishat Bagh Garden - Srinagar - Jammu & Kashmir - India (26775374031).jpg"
   },
   "Srinagar|Shalimar Bagh Mughal Garden": {
     "author": "Pradeepkjoshi",
@@ -3266,6 +3532,17 @@
     "source": "https://commons.wikimedia.org/wiki/File:Kapila_theertham.jpg",
     "title": "File:Kapila theertham.jpg"
   },
+  "Tirupati|Tirumala Venkateswara Temple": {
+    "author": "daimalu",
+    "city": "Tirupati",
+    "file": "img/sightseeing/e911234c3c28bebef726.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Tirumala Venkateswara Temple",
+    "source": "https://commons.wikimedia.org/wiki/File:Venkateshwara_Tirupati_Temple.jpg",
+    "title": "File:Venkateshwara Tirupati Temple.jpg"
+  },
   "Trivandrum|Kuthiramalika Palace": {
     "author": "SpeakingArch",
     "city": "Trivandrum",
@@ -3409,28 +3686,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Ganga_Aarti_at_Ghat,_Varanasi.jpg",
     "title": "File:Ganga Aarti at Ghat, Varanasi.jpg"
   },
-  "Varanasi|Kashi Vishvanasth Temple": {
-    "author": "Mrbhuian",
-    "city": "Varanasi",
-    "file": "img/sightseeing/102638e0e54083bf675d.jpg",
-    "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0",
-    "method": "Commons exact attraction title and locality metadata",
-    "name": "Kashi Vishvanasth Temple",
-    "source": "https://commons.wikimedia.org/wiki/File:Shree_Kashi_Vishwanath_Temple_Situated_in_Banaras_Hindu_University_Varanasi_Uttar_Pradesh_India.jpg",
-    "title": "File:Shree Kashi Vishwanath Temple Situated in Banaras Hindu University Varanasi Uttar Pradesh India.jpg"
-  },
-  "Varanasi|Kashi Vishwanath Temple": {
-    "author": "Mrbhuian",
-    "city": "Varanasi",
-    "file": "img/sightseeing/102638e0e54083bf675d.jpg",
-    "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0",
-    "method": "Commons exact attraction title and locality metadata",
-    "name": "Kashi Vishwanath Temple",
-    "source": "https://commons.wikimedia.org/wiki/File:Shree_Kashi_Vishwanath_Temple_Situated_in_Banaras_Hindu_University_Varanasi_Uttar_Pradesh_India.jpg",
-    "title": "File:Shree Kashi Vishwanath Temple Situated in Banaras Hindu University Varanasi Uttar Pradesh India.jpg"
-  },
   "Varanasi|Sankat Mochan Hanuman Mandir": {
     "author": "Aparna singh2430",
     "city": "Varanasi",
@@ -3452,6 +3707,17 @@
     "name": "Sarnath Museum",
     "source": "https://commons.wikimedia.org/wiki/File:2018-10-22_0109_Indien,_Varanasi,_Sarnath-Museum,_Schirm_aus_Stein.jpg",
     "title": "File:2018-10-22 0109 Indien, Varanasi, Sarnath-Museum, Schirm aus Stein.jpg"
+  },
+  "Varanasi|Shree Annapurna Mandir": {
+    "author": "Sonalyadav1234",
+    "city": "Varanasi",
+    "file": "img/sightseeing/6aa28c481b77ee79a2a8.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "method": "manually source-checked Wikimedia photograph",
+    "name": "Shree Annapurna Mandir",
+    "source": "https://commons.wikimedia.org/wiki/File:Annapurna_Devi_Mandir.jpg",
+    "title": "File:Annapurna Devi Mandir.jpg"
   },
   "Varanasi|Shri Satyanarayan Tulsi Manas Mandir": {
     "author": "juggadery",
