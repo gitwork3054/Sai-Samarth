@@ -35,12 +35,34 @@
     {% empty %}<p class="muted">Itinerary coming soon. Send an inquiry and we'll share it.</p>{% endfor %}</div>
   </section>
 
-  <section id="sightseeing" class="blk"><h2>Sightseeing</h2>
-    <div class="spots">{% for s in pkg.sightseeing.all %}{% curated_photo_url pkg.destination.name s.name as fallback_photo %}<article class="spot enriched-spot">
-      {% if s.image %}<button type="button" class="spot-photo" data-photo="{{ s.image.url }}" data-caption="{{ s.name }}"><img src="{{ s.image.url }}" alt="{{ s.name }}" loading="lazy"></button>{% elif s.image_url %}<button type="button" class="spot-photo" data-photo="{{ s.image_url }}" data-caption="{{ s.name }}"><img src="{{ s.image_url }}" alt="{{ s.name }}" loading="lazy"></button>{% elif fallback_photo %}<div class="spot-img" style="background:url('{{ fallback_photo }}') center/cover"></div>{% endif %}
-      <h3>{{ s.name }}</h3><p data-readmore>{{ s.description|linebreaksbr }}</p><dl class="spot-facts">{% if s.visiting_hours %}<dt>Visiting hours</dt><dd>{{ s.visiting_hours }}</dd>{% endif %}{% if s.closed_days %}<dt>Closed</dt><dd>{{ s.closed_days }}</dd>{% endif %}{% if s.admission %}<dt>Tickets</dt><dd>{{ s.admission }}</dd>{% endif %}{% if s.best_time %}<dt>Best time</dt><dd>{{ s.best_time }}</dd>{% endif %}</dl>
+  <style>
+.d-main{min-width:0}
+#sightseeing.sight-carousel .sight-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#sightseeing.sight-carousel .sight-head h2{margin:0}
+#sightseeing.sight-carousel .sight-arrows{display:flex;gap:8px}
+#sightseeing.sight-carousel .sight-arrows[hidden]{display:none}
+#sightseeing.sight-carousel .sight-arrows button{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:white;color:var(--ink);font:600 1.5rem/1 var(--body);cursor:pointer}
+#sightseeing.sight-carousel .sight-arrows button:disabled{opacity:.34;cursor:default}
+#sightseeing.sight-carousel .sight-track{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(220px,43%,306px);gap:14px;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#b7b8ab transparent;min-width:0;padding:2px 2px 12px}
+#sightseeing.sight-carousel .sight-track .spot{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--sand);scroll-snap-align:start;overflow-wrap:anywhere}
+#sightseeing.sight-carousel .spot-photo{border-radius:9px;aspect-ratio:16/10;background:none;height:auto}
+#sightseeing.sight-carousel .spot-photo img{width:100%;height:100%;object-fit:cover;display:block}
+#sightseeing.sight-carousel .spot h3{font-size:1rem;line-height:1.35;margin:4px 2px 0}
+#sightseeing.sight-carousel .spot p{line-height:1.55;margin:2px}
+#sightseeing.sight-carousel .spot-facts:empty{display:none}
+#sightseeing.sight-carousel .sight-credit{margin-top:auto;font-size:.67rem;color:var(--muted);line-height:1.4}
+#sightseeing.sight-carousel .sight-credit summary{cursor:pointer}
+#sightseeing.sight-carousel button:focus-visible,#sightseeing.sight-carousel .sight-track:focus-visible{outline:2px solid var(--lagoon);outline-offset:2px}
+@media(max-width:650px){#sightseeing.sight-carousel .sight-track{grid-auto-columns:min(83%,305px)}}
+</style>
+<section id="sightseeing" class="blk sight-carousel">
+    <div class="sight-head"><h2>Sightseeing</h2>{% if pkg.sightseeing.all %}<div class="sight-arrows" hidden><button type="button" data-sight-prev aria-label="Previous sightseeing places">‹</button><button type="button" data-sight-next aria-label="Next sightseeing places">›</button></div>{% endif %}</div>
+    <div class="spots sight-track" tabindex="0" role="region" aria-label="Sightseeing places — scroll horizontally">{% for s in pkg.sightseeing.all %}{% sightseeing_photo pkg s as photo %}<article class="spot enriched-spot">
+      {% if s.image %}<button type="button" class="spot-photo" data-photo="{{ s.image.url }}" data-caption="{{ s.name }}"><img src="{{ s.image.url }}" alt="{{ s.name }}" loading="lazy"></button>{% elif s.image_url %}<button type="button" class="spot-photo" data-photo="{{ s.image_url }}" data-caption="{{ s.name }}"><img src="{{ s.image_url }}" alt="{{ s.name }}" loading="lazy"></button>{% elif photo.url %}<button type="button" class="spot-photo" data-photo="{{ photo.url }}" data-caption="{{ s.name }}"><img src="{{ photo.url }}" alt="{{ s.name }}" loading="lazy" decoding="async"></button>{% endif %}
+      <h3>{{ s.name }}</h3>{% if s.description and s.description != 'A place listed in the published sightseeing overview. Confirm timing and ticket arrangements.' %}<p data-readmore>{{ s.description|linebreaksbr }}</p>{% endif %}<dl class="spot-facts">{% if s.visiting_hours %}<dt>Visiting hours</dt><dd>{{ s.visiting_hours }}</dd>{% endif %}{% if s.closed_days %}<dt>Closed</dt><dd>{{ s.closed_days }}</dd>{% endif %}{% if s.admission %}<dt>Tickets</dt><dd>{{ s.admission }}</dd>{% endif %}{% if s.best_time %}<dt>Best time</dt><dd>{{ s.best_time }}</dd>{% endif %}</dl>
       {% if s.website %}<a href="{{ s.website }}" target="_blank" rel="noopener">Official information ↗</a>{% endif %}{% if s.youtube_id %}<div class="lazy-video" data-youtube="{{ s.youtube_id }}"><button type="button">▶ Preview {{ s.name }} video</button></div>{% endif %}
       {% for question, answer in s.faq_list %}<details class="spot-faq"><summary>{{ question }}</summary><p>{{ answer }}</p></details>{% endfor %}
+    {% if photo.source and not s.image and not s.image_url %}<details class="sight-credit"><summary>Photo credit</summary><a href="{{ photo.source }}" target="_blank" rel="noopener">{{ photo.author|default:"Wikimedia Commons" }}</a>{% if photo.license %} · <a href="{{ photo.license_url }}" target="_blank" rel="noopener">{{ photo.license }}</a>{% endif %}</details>{% endif %}
     </article>{% empty %}<p class="muted">Sightseeing details will be added soon.</p>{% endfor %}</div>
   </section>
 
@@ -235,5 +257,23 @@
 })();
 </script>
 {% endif %}
+<script>
+(() => {
+  const root = document.querySelector('#sightseeing.sight-carousel');
+  if (!root) return;
+  const row=root.querySelector('.sight-track'), controls=root.querySelector('.sight-arrows');
+  if (!row || !controls) return;
+  const prev=controls.querySelector('[data-sight-prev]'), next=controls.querySelector('[data-sight-next]');
+  const update=()=>{prev.disabled=row.scrollLeft<=2; next.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-2;};
+  function move(direction) {
+    const card=row.querySelector('.spot');
+    const step=card?card.getBoundingClientRect().width+parseFloat(getComputedStyle(row).columnGap||0):row.clientWidth;
+    row.scrollBy({left:direction*step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }
+  prev.addEventListener('click',()=>move(-1)); next.addEventListener('click',()=>move(1));
+  row.addEventListener('scroll',update,{passive:true}); window.addEventListener('resize',update,{passive:true});
+  controls.hidden=false; requestAnimationFrame(update);
+})();
+</script>
 <script>window.PKG={title:"{{ pkg.title|escapejs }}",code:"{{ pkg.tour_code }}",wa:"{{ site.whatsapp_number }}",mail:"{{ site.email }}",url:"{{ request.build_absolute_uri }}"};</script>
 {% endblock %}

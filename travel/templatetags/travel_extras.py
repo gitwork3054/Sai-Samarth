@@ -39,3 +39,9 @@ def is_saved(context, pkg):
 @register.simple_tag
 def curated_photo_url(destination, spot=""):
     return photo_url(destination, spot)
+
+
+@register.simple_tag
+def sightseeing_photo(package, spot):
+    from travel.sightseeing_photos import attraction_photo
+    return attraction_photo(package, spot)
