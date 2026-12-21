@@ -76,6 +76,12 @@ class WholeCataloguePdfAudit(TestCase):
                         original()
                     brochure.scenic_footer = capture
                     data = brochure.render()
+                    import os
+                    review_output = os.environ.get("PDF_REVIEW_OUTPUT")
+                    if review_output:
+                        output = Path(review_output)
+                        output.mkdir(parents=True, exist_ok=True)
+                        (output / (pkg.slug + ".pdf")).write_bytes(data)
                     if str(brochure.photo) != str(brochure.previous_cover):
                         refreshed_covers += 1
                     else:
