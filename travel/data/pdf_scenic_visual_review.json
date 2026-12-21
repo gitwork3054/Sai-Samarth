@@ -1,6 +1,6 @@
 {
   "review_date": "2026-12-21",
-  "scope": "Visual thumbnail review of every committed base destination photo; -1 excluded, 0 fallback-only, 2 scenic, twilight denotes visible golden-hour or evening lighting, not necessarily sunset time. Also includes visual contact-sheet decisions for 368 staged candidates; excluded non-scenic, wrong-location, crowd or near-identical photographs.",
+  "scope": "Visual thumbnail review of every committed base destination photo; -1 excluded, 0 fallback-only, 2 scenic, twilight denotes visible golden-hour or evening lighting, not necessarily sunset time. Also includes visual contact-sheet decisions for 368 staged candidates; excluded non-scenic, wrong-location, crowd or near-identical photographs. Includes individual visual review of 103 second-stage route-specific candidates; rejected erroneous Port Dalhousie (Canada), paintings, subjects dominated by people, duplicates and weak views.",
   "photos": {
     "scenic-7c42896f5abccc83509f.jpg": {
       "tier": 2,
@@ -3937,6 +3937,624 @@
       "twilight": false,
       "title": "Landscape on the way from Yumthang Valley to Yumsedong Zero point, North Sikkim 37.jpg",
       "city": "Yumthang Valley"
+    },
+    "scenic-060b75f68c5929f4e6f9.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Golden Temple (Harmandir Sahib) at night, Amritsar, Punjab, India (2017) 1.jpg",
+      "city": "Amritsar"
+    },
+    "scenic-05e366d35ca4eabbac30.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Golden Temple - Amritsar India.jpg",
+      "city": "Amritsar"
+    },
+    "scenic-35af315db7d41400fb98.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Golden Temple and the Silver Moon.jpg",
+      "city": "Amritsar"
+    },
+    "scenic-292e50810838654d7206.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Golden Temple at sunset.jpg",
+      "city": "Amritsar"
+    },
+    "scenic-1b9984c008bdccf14df5.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Harmandir Sahib Illuminated at Night, Amritsar, Punjab, India.jpg",
+      "city": "Amritsar"
+    },
+    "scenic-7437c42ca6912893f258.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Harmandir Sahib Reflected in the Amrit Sarovar at Amrit Vela, Amritsar, Punjab, India.jpg",
+      "city": "Amritsar"
+    },
+    "scenic-00b16225d5852d6d644b.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "The Golden Temple,Amritsar.JPG",
+      "city": "Amritsar"
+    },
+    "scenic-68ae8c03db7e2a4f93db.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Costal dunes of Lakeside Park Beach, Port Dalhousie (2).jpg",
+      "city": "Dalhousie"
+    },
+    "scenic-6f61f0e2ae29162f33f0.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Costal dunes of Lakeside Park Beach, Port Dalhousie (3).jpg",
+      "city": "Dalhousie"
+    },
+    "scenic-11f7bda580ed853b1a30.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Costal dunes of Lakeside Park Beach, Port Dalhousie (4).jpg",
+      "city": "Dalhousie"
+    },
+    "scenic-a3d25a14d0f911a272d5.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Costal dunes of Lakeside Park Beach, Port Dalhousie (5).jpg",
+      "city": "Dalhousie"
+    },
+    "scenic-8fba8d97e34ffb534ea5.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Dalhousie 2.jpg",
+      "city": "Dalhousie"
+    },
+    "scenic-1f6f904f823aae9b6fee.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Dalhousie Dainkund 01.jpg",
+      "city": "Dalhousie"
+    },
+    "scenic-39ba97f87292485e0b7c.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Khajjiar Dalhousie.jpg",
+      "city": "Dalhousie"
+    },
+    "scenic-5f125eba9ef86998e8ba.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Darjeeling, India, Darjeeling city center with mountains backdrop after sunset.jpg",
+      "city": "Darjeeling"
+    },
+    "scenic-5f50d1c913644a9b5dbb.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Kanchenjunga from Tiger Hill at dawn.jpg",
+      "city": "Darjeeling"
+    },
+    "scenic-61bf626dc22fd0cc9e72.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Kangchenjunga at Sunrise.jpg",
+      "city": "Darjeeling"
+    },
+    "scenic-969fdb45ced981659827.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "View of Sunrise from Tiger hill, DARJEELING, India.jpg",
+      "city": "Darjeeling"
+    },
+    "scenic-900b123018d08ad5291b.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Gompa Palace (Tsuklakhang, Chogyal Palace, Gangtok, Sikkim,1.jpg",
+      "city": "Gangtok"
+    },
+    "scenic-fd9dd26d581d26733efa.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Hanuman Tok Temple Complex in Gangtok District, East Sikkim 02.jpg",
+      "city": "Gangtok"
+    },
+    "scenic-c06be14f39502601918f.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Hanuman Tok Temple Complex in Gangtok District, East Sikkim 05.jpg",
+      "city": "Gangtok"
+    },
+    "scenic-c2c23a7e969cba430241.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Hanuman Tok Temple Complex in Gangtok District, East Sikkim 06.jpg",
+      "city": "Gangtok"
+    },
+    "scenic-c580b4e485efdb36861d.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Hanuman Tok Temple Complex in Gangtok District, East Sikkim 07.jpg",
+      "city": "Gangtok"
+    },
+    "scenic-059e00ed509aa0d87838.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Hanuman Tok Temple Complex in Gangtok District, East Sikkim 08.jpg",
+      "city": "Gangtok"
+    },
+    "scenic-9bb34c279327ec2f4f4c.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Hanuman Tok Temple Complex in Gangtok District, East Sikkim 09.jpg",
+      "city": "Gangtok"
+    },
+    "scenic-2881bf2d5f3ecec294bf.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Sunset from Sikkim (18001761232).jpg",
+      "city": "Gangtok"
+    },
+    "scenic-f0bac7652713c8e667ce.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "The Sunrise of the Mountains.jpg",
+      "city": "Gangtok"
+    },
+    "scenic-9d0a9faa04f53b9bc628.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "(1) Puja by a woman at sunset, Rishikesh Haridwar India.jpg",
+      "city": "Haridwar"
+    },
+    "scenic-2e797dda961f25e1d080.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Ganga Ghat at evening in the Haridwar, Uttarakhand- 2013-09-25 22-23.JPG",
+      "city": "Haridwar"
+    },
+    "scenic-1a50acd0953d383e9873.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Ganga river in haridwar.jpg",
+      "city": "Haridwar"
+    },
+    "scenic-de5e36dd0759544c5dc5.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Haridwar from Mansa Devi temple.jpg",
+      "city": "Haridwar"
+    },
+    "scenic-8c8a11aa8b4f4f577edb.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Sunrise view of the main bathing ghat at Har-ki-pauri, Haridwar.jpg",
+      "city": "Haridwar"
+    },
+    "scenic-fe5c52851fec31e45fd3.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Evening view of Jaisalmer Fort.jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-2ab3021f2f78308b162d.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Jaisalmer Fort (Sonar Qila or Golden Fort) Viewed from the North at Sunrise.jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-aad75fceaf476faf34a3.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Jaisalmer Fort Illuminated - Jaisalmer - Rajasthan - DSC 2918.jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-af8c2930c5bf7dea8906.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Jaisalmer Fort Illuminated - Jaisalmer - Rajasthan - DSC 2919.jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-3c7bf949ff11db6d59fc.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Jaisalmer Fort illuminated -Jaisalmer -Rajasthan -Seal Sum 02.jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-35fee6deedc2de3cd18d.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Jaisalmer Sam Sand Dunes.jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-482d98be571357e32af5.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Jaisalmer fort at night from far off (zoomed in).jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-d42f03ecd238960419f5.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Scenic sunset.jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-c42f1d2515c036a1aef2.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Sunrise at sams sand dunes.JPG",
+      "city": "Jaisalmer"
+    },
+    "scenic-9b6bbc03f3cc2a8c363a.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Sunrise over Sand Dunes - Jaisalmer.jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-963703527c4b18459d24.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Sunrise over Sand Dunes.jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-f290dba6677f28b8004c.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Sunset Jaisalmer.jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-fbf8f7debce2da079f3d.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Sunset Sand Dunes Jaisalmer Dec14 DSC 6540.jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-401e770f219f15cd40ad.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Sunset in desert of jaisalmer.jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-f803c706f4fd23caf775.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Sunset over sand dunes of Jaisalmer.jpg",
+      "city": "Jaisalmer"
+    },
+    "scenic-a2d20f975cfe3ac6429f.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Jodhpur - Sonnenuntergang 1.jpg",
+      "city": "Jodhpur"
+    },
+    "scenic-0d549e74a7e55a60721d.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "MEHRANGARH FORT JODHPUR RAJASTHAN-IC4-perfect symmetry.jpg",
+      "city": "Jodhpur"
+    },
+    "scenic-dd10f7776c503aa63fd2.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Mandore Gardens - Jodhpur district - Rajasthan - DSC 3450.jpg",
+      "city": "Jodhpur"
+    },
+    "scenic-8db821422fe99c1fe8d1.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Mehrangarh Fort Jodhpur at Sunset Rajasthan India.jpg",
+      "city": "Jodhpur"
+    },
+    "scenic-bb59460622eb46a47ead.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Mehrangarh Fort at night over the Blue City, Jodhpur.jpg",
+      "city": "Jodhpur"
+    },
+    "scenic-f5f6553072f2d9ad5985.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Mehrangarh Fort in Jodhpur at night, 20191209 2007 7732.jpg",
+      "city": "Jodhpur"
+    },
+    "scenic-d8f9aa06c941d64c3954.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Mehrangarh fort and Jodhpur City at night.jpg",
+      "city": "Jodhpur"
+    },
+    "scenic-1dae5f404448d179e99f.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Mehrangarh fort jodhpur fort.jpg",
+      "city": "Jodhpur"
+    },
+    "scenic-95198a168ba47a23c03f.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Sand Dunes Camp, Osiyan, Jodhpur 06.jpg",
+      "city": "Jodhpur"
+    },
+    "scenic-d3c8be3e3ed34c00a35a.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "View of Jodhpur City at night from Mehrangarh Fort.jpg",
+      "city": "Jodhpur"
+    },
+    "scenic-dd02d351c9c7f1671e04.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "A view from the Covalam Light House during sunset, Kerala.jpg",
+      "city": "Kovalam"
+    },
+    "scenic-3bc9bc5e5d4710476947.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Beach kovalam.jpg",
+      "city": "Kovalam"
+    },
+    "scenic-3e7dcd319a74d9697b48.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Fluvial action in the beach kovalam.jpg",
+      "city": "Kovalam"
+    },
+    "scenic-a82c6557166f0344ab68.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Kovalam Beach 2017 01.jpg",
+      "city": "Kovalam"
+    },
+    "scenic-2988bc4de617568f35b4.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Kovalam Beach 2017 02.jpg",
+      "city": "Kovalam"
+    },
+    "scenic-3daf16ec980872e8ecf8.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Kovalam Beach 2017 04.jpg",
+      "city": "Kovalam"
+    },
+    "scenic-55dd9c90622bc387efb1.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Kovalam Beach, Lighthouse.jpg",
+      "city": "Kovalam"
+    },
+    "scenic-1ba3154466b5492b0ec7.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Kovalam beach 01.JPG",
+      "city": "Kovalam"
+    },
+    "scenic-77540a8aa94dc3b9a93b.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Kovalam beach sunset in april.jpg",
+      "city": "Kovalam"
+    },
+    "scenic-9c5bf3635b7e8936a77e.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Kovalam beach(1).jpg",
+      "city": "Kovalam"
+    },
+    "scenic-6648f84cf2a669fc3cf3.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Kovalam lighthouse.JPG",
+      "city": "Kovalam"
+    },
+    "scenic-ff2ea0d0b1ab0e1eaddf.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Lighthouse Kovalam.jpg",
+      "city": "Kovalam"
+    },
+    "scenic-7d0f38fab061bebf0fa2.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Bhim Nala Waterfall.jpg",
+      "city": "Lachung"
+    },
+    "scenic-d7932aac52d1594c44dd.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Lachung river, lachung, sikkim, India.jpg",
+      "city": "Lachung"
+    },
+    "scenic-db183966e7c99f7178bf.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Yumthang Valley, Lachung Sikkim.jpg",
+      "city": "Lachung"
+    },
+    "scenic-15f210bc3d476aa292c9.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Himalayas at dusk from Mussoorie, Uttarakhand.jpg",
+      "city": "Mussoorie"
+    },
+    "scenic-71ed6122f57591fdc4a6.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Mussoorie at night.jpg",
+      "city": "Mussoorie"
+    },
+    "scenic-d7033e43ff6cb75f6832.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Mussoorie to doon valley.jpg",
+      "city": "Mussoorie"
+    },
+    "scenic-5a4abec01c55b52187eb.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Queen of Mountains, Mussoorie.jpg",
+      "city": "Mussoorie"
+    },
+    "scenic-45fd9eb7e16113006208.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Sunset at Queen of Hills.JPG",
+      "city": "Mussoorie"
+    },
+    "scenic-84f7694405e668a0900c.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Aukusti Uotila - Landscape - Wiasholmen in the Pelling Islands - A-1994-227 - Finnish National Gallery.jpg",
+      "city": "Pelling"
+    },
+    "scenic-7186bec069c6065f0cbf.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Inexplicable Pelling.jpg",
+      "city": "Pelling"
+    },
+    "scenic-fc5d00220aad485b18f5.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Kanchenjunga Peak as viewed from Pelling, Sikkim.jpg",
+      "city": "Pelling"
+    },
+    "scenic-f1f5795f7d513b4ffc16.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Kanchenjunga from Pelling.jpg",
+      "city": "Pelling"
+    },
+    "scenic-8cc984ba752949b68b08.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "King's palace at pelling.jpg",
+      "city": "Pelling"
+    },
+    "scenic-3ada1057d0723573d459.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Kunchenjunga.jpg",
+      "city": "Pelling"
+    },
+    "scenic-7887947ba00adea2ca0f.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Lower Pelling, West Sikkim...A Living Monument to Kanchenjunga.jpg",
+      "city": "Pelling"
+    },
+    "scenic-124ef5ead618798eca68.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Singshore Bridge,pelling.jpg",
+      "city": "Pelling"
+    },
+    "scenic-ec3a9a28ff27c90c8a61.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "A temple on the east banks of Ganges, Rishikesh.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-9df2b568148a299e188d.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "A temple situated on the banks of river Ganga at Rishikesh, India.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-b397d6fc0342a268fbfe.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Bairaj lake river Ganges Near aiims Rishikesh.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-4df22d72245cb9578472.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Bank of ganga river showing the holy beauty rishikesh temple.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-d4e35c2ca0422c80e095.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "Ganga ( bairaj lake), rishikesh.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-7321f5527b9105f4bd4d.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Ganga at Rishikesh.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-5bd2516ae5cdb51c2832.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Ganga beach, Rishikesh.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-dc2d56aa2498a14402b1.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Ganga flowing through the mountains entering Rishikesh.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-0c57fca83ac8b7abaf94.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Ganges river in Rishikesh.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-a9989f6d867c4f0bdc09.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Lakshman temple, Rishikesh.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-2032a8d71485f66792fb.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Laxman jhulaa.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-d8f98e6bec424ab24cd2.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "LaxmanJhoola.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-1327feb0fc0fbe58f333.jpg": {
+      "tier": 2,
+      "twilight": true,
+      "title": "Rishikesh Ghat and Ram Jhulla.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-eed193ce072b6357425b.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Rishikesh, Lakshman Jhula.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-3356301dff2505a963dd.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Rishikesh-Lakshman Jhula by Kaustubh Nayyar.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-7bf15dab9bc8d2d70e3b.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Scenic View of Rishikesh with Ganga River and Hills in Background.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-0989b483c6c039157467.jpg": {
+      "tier": 2,
+      "twilight": false,
+      "title": "Tryambakeshwar temple - Rishikesh.jpg",
+      "city": "Rishikesh"
+    },
+    "scenic-1023f5706f4cc84ba890.jpg": {
+      "tier": -1,
+      "twilight": false,
+      "title": "View of rishikesh from beach.jpg",
+      "city": "Rishikesh"
     }
   }
 }
