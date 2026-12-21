@@ -44,7 +44,44 @@ jobs:
           git add travel/data/pdf_scenic_generated.json static/img/pdf_destinations/scenic-*.jpg
           if ! git diff --staged --quiet; then
             git commit -m "Stage additional licensed sunset photographs pending visual review"
+            git pull --rebase origin fix/itinerary-unique-photo-gate
             git push origin HEAD:fix/itinerary-unique-photo-gate
           fi
       - name: Check all 105 itineraries for missing or repeated actual embedded photo
+        env:
+          PDF_REVIEW_OUTPUT: pdf-rendered/
         run: python manage.py test travel.test_pdf_manager travel.test_pdf_catalogue --verbosity 1
+      - name: Create one visual page sheet per itinerary
+        if: always()
+        run: |
+          python -m pip install pymupdf
+          python - <<'PY'
+          from pathlib import Path
+          import fitz
+          from PIL import Image, ImageDraw, ImageOps
+          import math
+          output = Path("pdf-rendered-sheets")
+          output.mkdir(exist_ok=True)
+          for pdf in sorted(Path("pdf-rendered").glob("*.pdf")):
+              doc = fitz.open(pdf)
+              sheet = Image.new("RGB", (4*260, math.ceil(len(doc)/4)*390+44), "#182133")
+              draw = ImageDraw.Draw(sheet)
+              draw.text((12,12),pdf.stem,fill="white")
+              for i,page in enumerate(doc):
+                  pix = page.get_pixmap(matrix=fitz.Matrix(.65,.65),alpha=False)
+                  image = Image.frombytes("RGB",(pix.width,pix.height),pix.samples)
+                  image.thumbnail((248,355))
+                  x,y = (i%4)*260+6,(i//4)*390+44
+                  sheet.paste(image,(x+(248-image.width)//2,y))
+                  draw.text((x+6,y+360),f"Page {i+1}",fill="white")
+              sheet.save(output/(pdf.stem+".jpg"),quality=90)
+          print("Rendered individual page sheets:",len(list(output.glob("*.jpg"))))
+          PY
+      - name: Upload entire catalogue audit for individual visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: individual-pdf-page-sheets
+          path: pdf-rendered-sheets/
+          retention-days: 14
+
