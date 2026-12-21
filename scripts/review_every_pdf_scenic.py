@@ -1,7 +1,9 @@
 """Generate actual photo-bearing page previews of every imported itinerary."""
 import os
+import sys
 import json
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from unittest.mock import patch
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 # Use manage.py's settings module, not an assumed name.
@@ -27,7 +29,7 @@ call_command("import_group_tours", verbosity=0)
 site = SiteSettings.get()
 packages = list(Package.objects.filter(is_active=True).select_related("destination").order_by("tour_type", "slug"))
 index = cover_index()
-font = ImageFont.load_default()
+font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 11)
 records = []
 sheets = []
 def save_sheet():
