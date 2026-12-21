@@ -79,6 +79,10 @@ def refresh_cover(package, previous, eligible):
     if package.pdf_cover_verified and package.pdf_cover_image:
         return previous
     index=cover_index()
+    from .pdf_photo_picker import visually_reviewed_photos
+    reviews=visually_reviewed_photos()
+    def permitted(path):
+        return path is not None and reviews.get(Path(path).name, {}).get("tier") != -1
     # Explicitly reviewed portrait crops for every currently published itinerary.
     # The live route-approved pool remains authoritative: never use a stale or
     # unrelated image when an administrator changes a tour's route.
@@ -88,7 +92,7 @@ def refresh_cover(package, previous, eligible):
         reviewed=None
     if reviewed:
         for path,_credit in eligible:
-            if Path(path).name == reviewed["file"] and Path(path).name in index:
+            if permitted(path) and Path(path).name == reviewed["file"] and Path(path).name in index:
                 return path
     title=str(package.title or "").casefold()
     destination=str(package.destination.name or "").casefold()
@@ -99,7 +103,7 @@ def refresh_cover(package, previous, eligible):
     overnight=" ".join(str(getattr(d,"stay","") or "") for d in days).casefold()
     ranked=[]
     for path,_credit in eligible:
-        if str(path)==str(previous):
+        if not permitted(path) or str(path)==str(previous):
             continue
         row=index.get(Path(path).name)
         if not row:
@@ -122,4 +126,4 @@ def refresh_cover(package, previous, eligible):
             if any(w in title for w in ("wildlife","safari")):
                 score+=20
         ranked.append((score,str(path),path))
-    return max(ranked)[2] if ranked else previous
+    return max(ranked)[2] if ranked else (previous if permitted(previous) else None)

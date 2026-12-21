@@ -537,7 +537,7 @@
       "city": "Dharamshala"
     },
     "scenic-662cd42af3aa1049c2d9.jpg": {
-      "tier": 0,
+      "tier": -1,
       "twilight": false,
       "title": "Diu Fort Sea View.JPG",
       "city": "Diu"
@@ -1245,7 +1245,7 @@
       "city": "Rishikesh"
     },
     "scenic-abdc0e964ac927579577.jpg": {
-      "tier": 0,
+      "tier": -1,
       "twilight": false,
       "title": "Gir National Park Landscape.jpg",
       "city": "Sasan Gir"
@@ -1521,7 +1521,7 @@
       "city": "Delhi / Agra / Rajasthan"
     },
     "diu.jpg": {
-      "tier": 2,
+      "tier": -1,
       "twilight": false,
       "title": "Diu_fort,_India.JPG",
       "city": "Diu"
@@ -1551,8 +1551,8 @@
       "city": "Guwahati"
     },
     "jaisalmer.jpg": {
-      "tier": 2,
-      "twilight": true,
+      "tier": -1,
+      "twilight": false,
       "title": "Jaisalmer Fort in the afternoon sun.jpg",
       "city": "Jaisalmer"
     },
@@ -1599,7 +1599,7 @@
       "city": "Lakshadweep"
     },
     "mahabalipuram.jpg": {
-      "tier": 2,
+      "tier": -1,
       "twilight": false,
       "title": "Shore_Temple_at_Mahabalipuram_Tamilnadu.jpg",
       "city": "Mahabalipuram"
@@ -1732,4 +1732,3 @@
     }
   }
 }
-
