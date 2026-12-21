@@ -81,6 +81,14 @@ class WholeCataloguePdfAudit(TestCase):
                     else:
                         retained_covers.append(pkg.slug)
                     depth_effect_covers += int(brochure.cover_depth_applied)
+                    # Weak urban panoramas must never fill interior pages when
+                    # a better verified route photo is available, even on repeats.
+                    tiers = {str(c["path"]): c.get("scenic_tier", 1)
+                             for c in brochure.photo_picker.candidates}
+                    if any(tier > 0 for tier in tiers.values()):
+                        for path in observed:
+                            if tiers.get(str(path)) == 0:
+                                problems.append(pkg.slug + ": generic city panorama used instead of scenic photograph")
                     missing = int(not brochure.photo) + sum(x is None for x in observed)
                     if missing:
                         pages_without_photo.append((pkg.slug, missing))
@@ -212,3 +220,31 @@ class PremiumCoverLayoutTests(TestCase):
         c.showPage()
         c.save()
         self.assertEqual(len(PdfReader(io.BytesIO(buf.getvalue())).pages), 1)
+
+
+class ScenicSelectionTests(TestCase):
+    def test_generic_city_panorama_does_not_displace_actual_landmark(self):
+        from pathlib import Path
+        from travel.pdf_photo_picker import scenic_tier, TourPhotoPicker
+        subjects = [
+            ("city", "View from Jaisalmer fort.jpg"),
+            ("city2", "Jodhpur city view from Meherangarh Fort.jpg"),
+            ("fort", "Jaisalmer Fort Panorama.jpg"),
+            ("lake", "City Palace by lake Pichola, Udaipur.jpg"),
+        ]
+        picker = TourPhotoPicker.__new__(TourPhotoPicker)
+        picker.candidates = [
+            dict(path=Path(key), sig=key, kind="destination", label="Rajasthan",
+                 title=title, scenic_tier=scenic_tier(title))
+            for key, title in subjects
+        ]
+        picker.repeat_counts = {}
+        picker.used = set()
+        self.assertEqual(scenic_tier("File:Kochi_Skyline.jpg"), 0)
+        self.assertEqual(scenic_tier("View of Jaipur city from Hawa Mahal.jpg"), 0)
+        self.assertEqual(scenic_tier("Panorama of Nainital town and lake.jpg"), 2)
+        self.assertEqual(scenic_tier("Diu Fort Sea View.JPG"), 2)
+        for _ in range(2):
+            self.assertIn(picker.select("Rajasthan"), (Path("fort"), Path("lake")))
+        self.assertIsNone(picker.select("Rajasthan"))
+        self.assertIn(picker.select("Rajasthan", allow_repeat=True), (Path("fort"), Path("lake")))

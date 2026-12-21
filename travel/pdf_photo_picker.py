@@ -36,6 +36,59 @@ SCENIC = re.compile(
     r"haveli|cenotaph|mausoleum|thada|clock tower)\b", re.I
 )
 
+# Specific scene labels, not just city names, determine editorial suitability.
+# These known file titles describe views *from* landmarks over dense buildings,
+# not the landmarks themselves. They remain in the verified library for other
+# uses, but must not displace attractive itinerary photographs.
+GENERIC_URBAN = {
+    "view of jaipur city from hawa mahal",
+    "view from jaisalmer fort",
+    "bluecityviewfrommehrangarhfort",
+    "jodhpur city view from meherangarh fort",
+    "view from mehrangarh fort",
+    "mehrangarh fort overlooking the blue city",
+    "gangtok city",
+    "gangtok panoramic view",
+    "guwahati city 02",
+    "jammu city",
+    "skyline of kathmandu",
+    "kathmandu nepal",
+    "the image of tirupati city from the hill of tirumala andhra pradesh",
+    "kochi skyline",
+}
+SCENIC_SUBJECT = re.compile(
+    r"\b(?:fort|palace|mahal|temple|mandir|shrine|mosque|church|monastery|dzong|"
+    r"memorial|tomb|cenotaph|gopuram|ghat|ghats|lake|river|sea|beach|waterfall|"
+    r"mountains?|himalaya|himalayas|valley|meadows?|tea gardens?|tea plantations?|"
+    r"wetlands?|forest|backwaters?|bridge|lighthouse|island|gardens?|hills?|"
+    r"desert|dunes|fishing nets|national park|landscape|sunset|sunrise)\b",
+    re.I,
+)
+GOLDEN_HOUR = re.compile(r"\b(?:sunset|sunrise|evening|golden hour|dusk|twilight)\b", re.I)
+
+
+def scene_title(value):
+    value = urllib.parse.unquote(str(value or ""))
+    value = re.sub(r"^File:", "", value, flags=re.I)
+    value = re.sub(r"\.(?:jpe?g|png|webp)$", "", value, flags=re.I)
+    return " ".join(re.findall(r"[a-z0-9]+", value.casefold()))
+
+
+def scenic_tier(title):
+    """0 = avoid dense generic urban views; 1 = other verified scenes;
+    2 = recognisable landmarks or natural scenery.
+    """
+    name = scene_title(title)
+    if name in GENERIC_URBAN or re.search(
+            r"\b(?:city view from|view of .+ city from|cityscape|city skyline)\b", name):
+        # Distinctive coastal and water-based city scenes remain eligible.
+        if not re.search(r"\b(?:marine drive|sea|lake|river|waterfront|bridge)\b", name):
+            return 0
+    if SCENIC_SUBJECT.search(name):
+        return 2
+    return 1
+
+
 from .cinematic_pdf import safe_local, fetch_trusted_photo
 from .curated_photos import SOURCES, photo_url
 
@@ -78,7 +131,7 @@ class TourPhotoPicker:
         except (OSError, ValueError):
             return None
 
-    def add(self, path, label, kind="destination"):
+    def add(self, path, label, kind="destination", source_title=""):
         if not path:
             return
         path = Path(path)
@@ -94,7 +147,9 @@ class TourPhotoPicker:
         self.seen.add(sig)
         if visual is not None:
             self.seen_visual.append(visual)
-        self.candidates.append(dict(path=path, label=str(label or ""), kind=kind, sig=sig))
+        title = str(source_title or label or "")
+        self.candidates.append(dict(path=path, label=str(label or ""), kind=kind, sig=sig,
+                                    title=title, scenic_tier=scenic_tier(title)))
 
     @staticmethod
     def _commons_photo(page_url):
@@ -143,10 +198,17 @@ class TourPhotoPicker:
         and generic Commons search hits have not been visually approved for
         PDF use. Never silently promote those to print publication.
         """
+        from .pdf_cover_refresh import cover_index
+        index = cover_index()
         for image, credit in approved_route_photos:
             label = str(credit).split(": ", 1)[0] if Path(image).stem.startswith("scenic-") else Path(image).stem.replace("-", " ")
+            row = index.get(Path(image).name, {})
+            source = str(row.get("title") or "")
+            if not source:
+                match = re.search(r"commons\.wikimedia\.org/wiki/File:([^\s]+)", str(credit))
+                source = match.group(1).rstrip(".") if match else label
             before = len(self.candidates)
-            self.add(image, label, "destination")
+            self.add(image, label, "destination", source_title=source)
             if credit and len(self.candidates) > before:
                 self.credits.append(str(credit))
                 self.credit_by_path[str(image)] = str(credit)
@@ -297,16 +359,20 @@ class TourPhotoPicker:
                    for c in self.candidates)
 
     def select(self, context="", kind="", allow_repeat=False):
-        available = [c for c in self.candidates if c["sig"] not in self.used
-                     and (kind != "hotel" or c["kind"] == "hotel")]
+        pool = [c for c in self.candidates
+                if (c["kind"] == "hotel") == (kind == "hotel")]
         if kind != "hotel":
-            available = [c for c in available if c["kind"] != "hotel"]
+            # Do not fill spare pages with dense city views simply to obtain
+            # a unique image. Reuse a verified attractive route photograph
+            # when the suitable pool is exhausted. If none exists at all,
+            # retain the valid route fallback rather than invent a photo.
+            preferred = [c for c in pool if c.get("scenic_tier", 1) > 0]
+            if preferred:
+                pool = preferred
+        available = [c for c in pool if c["sig"] not in self.used]
         repeating = False
         if not available and allow_repeat:
-            # Exhaust unique, correct photos first. If the verified pool is
-            # smaller than the brochure, reuse a real route photograph rather
-            # than substitute another destination or leave pages empty.
-            available = [c for c in self.candidates if c["kind"] != "hotel"]
+            available = pool
             repeating = True
         if not available:
             return None
@@ -315,12 +381,15 @@ class TourPhotoPicker:
         from .premium_cover import strip_native_width
         def score(c):
             name = c["label"].lower().strip()
-            words = [word for word in re.findall(r"[a-z]{4,}", name)
+            subject = scene_title(c.get("title", name))
+            words = [word for word in re.findall(r"[a-z]{4,}", name + " " + subject)
                      if word not in {"hotel", "photo", "image", "view", "travel", "india"}]
             exact = bool(name and name in context)
-            matches = sum(word in context for word in words)
+            matches = sum(word in context for word in set(words))
             bonus = 4 if kind == c["kind"] else 0
-            return (int(exact) * 50 + matches * 9 + bonus,
+            return (c.get("scenic_tier", 1),
+                    int(exact) * 50 + matches * 9 + bonus,
+                    int(bool(GOLDEN_HOUR.search(subject))),
                     1 if c["kind"] == "sightseeing" else 0,
                     strip_native_width(str(c['path'])))
         if repeating:
@@ -331,3 +400,4 @@ class TourPhotoPicker:
         if hasattr(self, "repeat_counts"):
             self.repeat_counts[selected["sig"]] = self.repeat_counts.get(selected["sig"], 0) + 1
         return selected["path"]
+
