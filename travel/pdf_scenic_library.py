@@ -32,6 +32,10 @@ def route_context(package):
     return " ".join(str(x or "") for x in parts).casefold()
 
 def place_in_route(place, context):
+    # Bharatpur Beach on Neil Island is not Bharatpur/Keoladeo in Rajasthan.
+    if place == "Bharatpur" and re.search(r"\bandaman\b|\bneil island\b|\bhavelock\b|\bport blair\b", context):
+        if not re.search(r"\brajasthan\b|\bkeoladeo\b", context):
+            return False
     return any(re.search(r"(?<![a-z])" + re.escape(x.casefold()) + r"(?![a-z])", context)
                for x in (place,) + ALIASES.get(place, ()) if x)
 
