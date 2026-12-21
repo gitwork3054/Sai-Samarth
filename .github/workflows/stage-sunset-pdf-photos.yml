@@ -1,0 +1,50 @@
+name: Stage new sunset PDF photography
+on:
+  push:
+    branches: ["fix/itinerary-unique-photo-gate"]
+    paths:
+      - "scripts/expand_pdf_sunset_library.py"
+      - ".github/workflows/stage-sunset-pdf-photos.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: staged-sunset-photos
+  cancel-in-progress: false
+jobs:
+  source-review-candidates:
+    if: github.ref_name == 'fix/itinerary-unique-photo-gate'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt pypdf
+      - name: Source licensed route-specific sunset photography
+        run: |
+          for attempt in 1 2 3; do
+            python scripts/expand_pdf_sunset_library.py
+            if [ ! -f .pdf-photo-retry ] || [ "$attempt" = 3 ]; then break; fi
+            retry=$(cat .pdf-photo-retry)
+            if [ "$retry" -gt 300 ]; then break; fi
+            sleep "$retry"
+          done
+      - name: Save contact sheets for visual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: sunset-photo-candidates
+          path: pdf-sunset-review/
+          retention-days: 14
+      - name: Persist only to the draft review branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add travel/data/pdf_scenic_generated.json static/img/pdf_destinations/scenic-*.jpg
+          if ! git diff --staged --quiet; then
+            git commit -m "Stage additional licensed sunset photographs pending visual review"
+            git push origin HEAD:fix/itinerary-unique-photo-gate
+          fi
+      - name: Check all 105 itineraries for missing or repeated actual embedded photo
+        run: python manage.py test travel.test_pdf_manager travel.test_pdf_catalogue --verbosity 1
