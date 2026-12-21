@@ -121,6 +121,12 @@ class TourPhotoPicker:
     def _fingerprint(path):
         try:
             with Image.open(path) as image:
+                image.verify()
+            # A small base thumbnail may have a verified, larger version of
+            # the same photograph. Assess the pixels actually printed, but
+            # use the original checksum for deduplication and route approval.
+            from .premium_cover import quality_source
+            with Image.open(quality_source(path)) as image:
                 if min(image.size) < 360:
                     return None
                 image.verify()
