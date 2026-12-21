@@ -179,3 +179,36 @@ class PremiumCoverLayoutTests(TestCase):
             for photo in (cover,strip):
                 self.assertLessEqual(photo.width,size[0])
                 self.assertLessEqual(photo.height,size[1])
+
+
+    def test_sunset_grade_warms_photo_without_changing_geometry(self):
+        from PIL import Image
+        from travel.premium_cover import sunset_grade
+        source = Image.new("RGB", (640, 480), (120, 150, 190))
+        result = sunset_grade(source)
+        self.assertEqual(result.size, source.size)
+        self.assertGreater(result.getpixel((0, 0))[0], 120)
+        self.assertLess(result.getpixel((0, 0))[2], 190)
+        self.assertEqual(source.getpixel((0, 0)), (120, 150, 190))
+
+    def test_reference_row_icons_are_semantic_and_render_as_vectors(self):
+        from reportlab.pdfgen import canvas
+        from travel.compact_pdf import row_icon, draw_row_icon
+        checks = [
+            ("02 / DAY-WISE JOURNEY", "DAY 01", "Arrival", "suitcase"),
+            ("02 / DAY-WISE JOURNEY", "DAY 02", "Visit Amber Fort", "landmark"),
+            ("02 / DAY-WISE JOURNEY", "DAY 03", "Departure", "plane"),
+            ("03 / STAY COLLECTION", "DELUXE", "Hotel", "bed"),
+            ("04 / SIGHTSEEING", "SIGHTSEEING", "Museum", "camera"),
+            ("05 / PACKAGE SCOPE", "PACKAGE SCOPE", "Not included", "minus"),
+            ("05 / PACKAGE SCOPE", "MEAL PLAN", "Breakfast", "meal"),
+            ("06 / PRICING", "ESTIMATED PRICE", "Total", "wallet"),
+        ]
+        buf = io.BytesIO()
+        c = canvas.Canvas(buf)
+        for i, (section, eyebrow, headline, expected) in enumerate(checks):
+            self.assertEqual(row_icon(section, eyebrow, headline), expected)
+            draw_row_icon(c, expected, 30, 30 + i * 30, 12)
+        c.showPage()
+        c.save()
+        self.assertEqual(len(PdfReader(io.BytesIO(buf.getvalue())).pages), 1)

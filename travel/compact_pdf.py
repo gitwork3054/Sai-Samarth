@@ -6,6 +6,7 @@ a very long source field cannot fit on a finite-size page.
 """
 import html
 import math
+import re
 from reportlab.lib import colors
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph
@@ -46,6 +47,149 @@ def limit_text(value, style, width, height):
         else:
             high = mid - 1
     return best or "See the full itinerary online."
+
+
+def row_icon(section, eyebrow, headline):
+    """Choose icons from the actual section and row, never invent activities."""
+    section, eyebrow, headline = (txt(v).casefold() for v in (section, eyebrow, headline))
+    if eyebrow.startswith("day"):
+        if re.search(r"\b(departure|depart|check out|check-out|return home|fly home)\b", headline):
+            return "plane"
+        if re.search(r"\b(arrival|arrive|check in|check-in|pickup|pick up)\b", headline):
+            return "suitcase"
+        if re.search(r"\b(transfer|drive|journey|travel|road trip)\b", headline):
+            return "route"
+        if re.search(r"\b(temple|palace|fort|heritage|monastery|museum)\b", headline):
+            return "landmark"
+        if re.search(r"\b(beach|lake|mountain|valley|waterfall|forest|hill)\b", headline):
+            return "mountain"
+        return "camera"
+    if "stay collection" in section or "hotel" in eyebrow:
+        return "bed"
+    if "sightseeing" in section:
+        return "camera"
+    if "not included" in headline:
+        return "minus"
+    if "included" in headline:
+        return "check"
+    if "meal" in eyebrow or "meal" in headline:
+        return "meal"
+    if "pricing" in section or "price" in eyebrow or "estimate" in eyebrow:
+        return "wallet"
+    if "payment" in eyebrow:
+        return "shield"
+    if "booking" in eyebrow or "terms" in headline:
+        return "document"
+    if "route" in eyebrow:
+        return "route"
+    if "duration" in eyebrow:
+        return "calendar"
+    if "website" in eyebrow:
+        return "globe"
+    if "get in touch" in headline or "plan your trip" in eyebrow:
+        return "phone"
+    if "experience" in eyebrow or "tour style" in eyebrow:
+        return "compass"
+    if "tour" in eyebrow:
+        return "suitcase"
+    return "info"
+
+
+def draw_row_icon(c, kind, x, y, radius):
+    """Resolution-independent copper pictograms in reference-style circles."""
+    c.saveState()
+    c.translate(x, y)
+    c.scale(radius / 12, radius / 12)
+    c.setStrokeColor(ORANGE)
+    c.setFillColor(ORANGE)
+    c.setLineWidth(.85)
+    c.setFillColor(INK)
+    c.circle(0, 0, 12, fill=1, stroke=1)
+    c.setFillColor(ORANGE)
+    c.setLineWidth(1.25)
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    def stroke(points, close=False, fill=False):
+        path = c.beginPath()
+        path.moveTo(*points[0])
+        for point in points[1:]:
+            path.lineTo(*point)
+        if close:
+            path.close()
+        c.drawPath(path, stroke=not fill, fill=fill)
+    if kind == "suitcase":
+        c.roundRect(-6,-5,12,9,1.2,fill=1,stroke=0)
+        c.roundRect(-2,4,4,3,.6,fill=0,stroke=1)
+    elif kind == "plane":
+        stroke([(-7,-1),(-4,0),(-6,4),(-4,4),(0,1),(5,5),(7,4),(3,0),(7,-4),(5,-5),(0,-2),(-4,-4),(-5,-3),(-2,-1)],True,True)
+    elif kind == "landmark":
+        stroke([(-7,-5),(-7,2),(-4,2),(-4,5),(0,8),(4,5),(4,2),(7,2),(7,-5)],True,True)
+        c.setFillColor(INK)
+        c.roundRect(-2,-5,4,6,2,stroke=0,fill=1)
+    elif kind == "mountain":
+        stroke([(-8,-5),(-2,6),(2,0),(5,4),(8,-5)],True)
+        c.circle(5,7,1,stroke=0,fill=1)
+    elif kind == "camera":
+        c.roundRect(-7,-5,14,10,2,fill=0,stroke=1)
+        stroke([(-4,5),(-2,7),(2,7),(4,5)])
+        c.circle(0,0,3,stroke=1,fill=0)
+        c.circle(4.5,2.5,.65,stroke=0,fill=1)
+    elif kind == "bed":
+        stroke([(-7,-5),(-7,5)])
+        stroke([(-7,-1),(7,-1),(7,-5)])
+        c.roundRect(-4,0,3,3,.6,fill=1,stroke=0)
+        c.roundRect(0,0,7,3,.6,fill=1,stroke=0)
+        c.line(-7,-3,7,-3)
+    elif kind == "route":
+        c.circle(-5,5,2,stroke=1,fill=0)
+        c.circle(5,-5,2,stroke=1,fill=0)
+        stroke([(-3,5),(5,5),(5,1),(-5,1),(-5,-5),(3,-5)])
+    elif kind == "meal":
+        for a in (-6,-4,-2):
+            c.line(a,6,a,2)
+        stroke([(-6,2),(-6,0),(-2,0),(-2,2)])
+        c.line(-4,0,-4,-7)
+        stroke([(5,7),(2,2),(2,-1),(5,-1),(5,-7)])
+    elif kind == "check":
+        stroke([(-6,0),(-2,-4),(7,5)])
+    elif kind == "minus":
+        c.line(-6,0,6,0)
+    elif kind == "wallet":
+        c.roundRect(-7,-5,14,10,1.5,fill=0,stroke=1)
+        c.roundRect(2,-2,5,4,1,fill=0,stroke=1)
+        c.circle(4.5,0,.7,fill=1,stroke=0)
+        c.line(-5,5,4,7)
+    elif kind == "shield":
+        stroke([(-6,6),(0,8),(6,6),(6,0),(4,-4),(0,-7),(-4,-4),(-6,0)],True)
+        stroke([(-3,0),(-1,-2),(3,3)])
+    elif kind == "document":
+        stroke([(-5,-7),(-5,7),(2,7),(6,3),(6,-7)],True)
+        stroke([(2,7),(2,3),(6,3)])
+        c.line(-2,0,3,0)
+        c.line(-2,-3,3,-3)
+    elif kind == "calendar":
+        c.roundRect(-6,-6,12,12,1.4,fill=0,stroke=1)
+        c.line(-6,2,6,2)
+        for a in (-3,3):
+            c.line(a,4,a,8)
+        for a in (-3,0,3):
+            c.circle(a,-1,.7,fill=1,stroke=0)
+            c.circle(a,-4,.7,fill=1,stroke=0)
+    elif kind == "globe":
+        c.circle(0,0,7,fill=0,stroke=1)
+        c.ellipse(-3,-7,3,7,fill=0,stroke=1)
+        c.line(-7,0,7,0)
+        c.line(-5.8,4,5.8,4)
+        c.line(-5.8,-4,5.8,-4)
+    elif kind == "phone":
+        stroke([(-6,6),(-3,7),(-1,3),(-3,1),(1,-3),(3,-1),(7,-3),(6,-6),(3,-7),(-2,-4),(-6,1)],True,True)
+    elif kind == "compass":
+        c.circle(0,0,7,fill=0,stroke=1)
+        stroke([(-4,-4),(-1,2),(4,4),(1,-2)],True,True)
+    else:
+        c.circle(0,5,1,fill=1,stroke=0)
+        c.line(0,1,0,-6)
+    c.restoreState()
 
 
 class CompactBrochure(Brochure):
@@ -289,21 +433,30 @@ class CompactBrochure(Brochure):
         count = len(entries)
         height = (CONTENT_HEIGHT - gap * (count - 1)) / count
         top = CONTENT_TOP
-        for eyebrow, headline, body in (entries[:-1] if hide_last else entries):
+        visible = entries[:-1] if hide_last else entries
+        if "DAY-WISE" in section and len(visible) > 1:
+            # The dotted timeline joins the circles behind each day's icon.
+            c = self.c
+            c.saveState()
+            c.setStrokeColor(ORANGE)
+            c.setLineWidth(.65)
+            c.setDash(1.5, 2)
+            c.line(LEFT+13, top-18, LEFT+13, top-18-(len(visible)-1)*(height+gap))
+            c.restoreState()
+        for eyebrow, headline, body in visible:
             self.panel(top, height, eyebrow, headline, body)
             top -= height + gap
 
     def panel(self, top, height, eyebrow, headline, body):
         c = self.c
         left = LEFT
-        # Reference brochure's editorial rows: orange vertical accent,
-        # spacious text, photographic footer, not generic outlined cards.
-        pad = 15
-        width = CARD_W - 2 * pad
-        c.setStrokeColor(ORANGE)
-        c.setLineWidth(1.65)
-        c.line(left + 3, top - 13, left + 3, top - height + 12)
+        # The icon column is separate from the bounded text region.
+        # Copper line-art stays sharp on printed and zoomed PDF pages.
         dense = height < 58
+        pad = 36
+        width = CARD_W - pad - 3
+        draw_row_icon(c, row_icon(self.section[0], eyebrow, headline),
+                      left + 13, top - 18, 10.5 if dense else 12)
         head_style = self.compact_head
         body_style = self.compact_body
         if dense:
@@ -529,4 +682,5 @@ class CompactBrochure(Brochure):
 
 def build_compact_pdf(package, site, customization=None):
     return CompactBrochure(package, site, customization).render()
+
 

@@ -68,8 +68,25 @@ def colourful(image):
     # Restrained local contrast; no AI enlargement or artificial detail.
     return image.filter(ImageFilter.UnsharpMask(radius=.65,percent=38,threshold=4))
 
+def sunset_grade(image):
+    """Golden-hour editorial grade; retain geographic detail and native pixels.
+
+    Warm highlights and peach midtones are balanced with plum-blue shadows.
+    No sky replacement, generated scenery or geometric manipulation.
+    """
+    image = colourful(image)
+    r, g, b = image.split()
+    r = r.point([min(255, round(v * 1.035 + 15 * (1-v/255))) for v in range(256)])
+    g = g.point([round(v * .965) for v in range(256)])
+    b = b.point([round(v * .89 + 8 * (1-v/255)) for v in range(256)])
+    warmed = Image.merge("RGB", (r, g, b))
+    tones = ImageOps.colorize(image.convert("L"), black="#252039",
+                              mid="#D48A76", white="#FFF0CA", midpoint=142)
+    return Image.blend(warmed, tones, .23)
+
+
 def cover_photo(raw, focus=(.5,.5)):
-    return colourful(native_fit(raw,(2,3),COVER_SIZE,(focus[0],1-focus[1])))
+    return sunset_grade(native_fit(raw,(2,3),COVER_SIZE,(focus[0],1-focus[1])))
 
 @lru_cache(maxsize=1)
 def _reviewed_contours():
@@ -136,7 +153,7 @@ def cover_scrim(image):
     return Image.alpha_composite(image.convert("RGBA"),band.resize(image.size)).convert("RGB")
 
 def scenic_photo(raw):
-    image=colourful(native_fit(raw,(35,17),SCENIC_SIZE))
+    image=sunset_grade(native_fit(raw,(35,17),SCENIC_SIZE))
     band=Image.new("RGBA",(1,image.height))
     for y in range(image.height):
         t=y/(image.height-1)
@@ -235,3 +252,4 @@ def register_cover_font():
     if "TripCover" not in pdfmetrics.getRegisteredFontNames():
         pdfmetrics.registerFont(TTFont("TripCover",str(Path(settings.BASE_DIR)/"static/fonts/Oswald-Bold.ttf")))
     return "TripCover"
+
