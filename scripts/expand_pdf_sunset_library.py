@@ -258,8 +258,72 @@ for city, titles in {
   ]
 }.items():
     SEEDS.setdefault(city, []).extend(titles)
-FOCUS = {"Ayodhya":17,"Varanasi":17,"Prayagraj":9,"Port Blair":8,"Havelock Island":12,"Diu":9,"Sasan Gir":9,"Corbett National Park":10,"Chennai":9,"Pondicherry":8,"Mahabalipuram":7,"Coorg":8,"Kabini":10,"Bharatpur":7,"Ranthambore National Park":8,"Mathura":6,"Kalimpong":6,"Bhimashankar":7,"Grishneshwar":7,"Trimbakeshwar":7,"Shirdi":7,"Pandharpur":7}
-BUDGET = 195
+# Final gaps: named pilgrimage landmarks and scenic replacements for rejected assets.
+for city, titles in {
+  "Mathura": [
+    "Vishram Ghat.jpg",
+    "Yamuna at Mathura.jpg"
+  ],
+  "Ayodhya": [
+    "Kanak bhawan Ayodhya.jpg",
+    "Kanak Bhawan.jpg",
+    "Hanuman Mandir , Ayodhya.jpg",
+    "Ram Mandir Ayodhya.png",
+    "Ram Mandir, Ayodhya.png",
+    "Hanuman Garhi Temple, a major religious site in Ayodhya utter pradesh.jpg"
+  ],
+  "Aundha Nagnath": [
+    "Aundha Nagnath Temple.jpg",
+    "Aundha Nagnath.jpg",
+    "Aundha nagnath temple.jpg",
+    "Aundha nagnath.jpg",
+    "Nagnath Temple at Aundha, District Hingoli.jpg",
+    "Aundha Nagnath Temple, an ancient Shiva temple located at Aundha Nagnath in Hingoli district of Maharashtra state in India.jpg",
+    "Nagnath Temple Aundha Nagnath 1.jpg",
+    "Aundha Nagnath Shiva Temple Maharashtra India.jpg",
+    "Aundha nagnath Shiv temple, hingoli, maharastra, India.jpg"
+  ],
+  "Parli Vaijnath": [
+    "Parli Vaidyanath.jpg"
+  ],
+  "Ellora": [
+    "Kailasa Temple, Ellora.jpg",
+    "Kailasha Temple, Ellora.jpg",
+    "Ellora , Kailas mandir from top ,Aurangabad,India.jpg",
+    "TOP VIEW OF KAILASH TEMPLE ELLORA.jpg",
+    "Kailasa Ellora.jpg",
+    "Ellora, Aurangabad, Maharashtra.jpg",
+    "Kailasa temple Ellora.jpg",
+    "Panoramic view of Kailash Temple Ellora.jpg",
+    "Ellora Caves, India, Kailasanatha Temple.jpg",
+    "Ellora Caves, India, Kailash Temple.jpg",
+    "The Legend of Kailasa Temple, Ellora.jpg",
+    "Ellora Caves, India, Majestic Kailasa Temple.jpg"
+  ],
+  "Havelock Island": [
+    "Kalapathar Beach.jpg",
+    "Andaman Havelok Kalapathar Beach.jpg",
+    "Kaala Patthar Beach, Havelock Island, Andaman 1.jpg",
+    "Kala Patthar beach in Havelock. Andaman and Nicobar Islands.jpg",
+    "Kalapathar Beach (50667938).jpeg",
+    "Kala Patthar Beach.jpg"
+  ],
+  "Sasan Gir": [
+    "Kamleshwar dam reservoir, Gir Gujarat.jpg",
+    "Sunrise at kamleshwar dam reservoir Gir gujarat.jpg",
+    "Sunrise at kamleshwar dam.jpg",
+    "Dawn at kamleshwar dam.jpg"
+  ],
+  "Prayagraj": [
+    "Sunrise, Sangam Allahabad.jpg",
+    "Prayag Sangam, Allahabad.JPG",
+    "Prayagraj Sunrise.jpg",
+    "The Golden Hour at Sangam Ghat Prayagraj.jpg"
+  ]
+}.items():
+    SEEDS.setdefault(city, []).extend(titles)
+FOCUS = {"Mathura":7,"Ayodhya":15,"Aundha Nagnath":6,"Parli Vaijnath":3,"Ellora":9,"Havelock Island":14,"Sasan Gir":11,"Prayagraj":8,"Chennai":10,"Kabini":12,"Coorg":9,"Bharatpur":7}
+BUDGET = 90
 
 def plain_words(value):
     return " ".join(re.findall(r"[a-z0-9]+", str(value or "").casefold()))
