@@ -60,7 +60,109 @@ SEEDS = {
     "Bhimashankar": ["Bhimashankar temple front.jpg", "Bhimashankar temple.JPG"],
     "Grishneshwar": ["Grishneshwar Temple Shiva Jyotirlinga Maharashtra India.jpg"],
 }
-BUDGET = 420
+# Exact destination-specific source pages for the seven coverage failures.
+for city, titles in {
+  "Rishikesh": [
+    "LaxmanJhoola.jpg",
+    "Rishikesh, Lakshman Jhula.jpg",
+    "Rishikesh-Lakshman Jhula by Kaustubh Nayyar.jpg",
+    "Ganges at Rishikesh from Lakshman Jhula.jpg",
+    "Rishikesh Ghat and Ram Jhulla.jpg",
+    "Ganga at Rishikesh.jpg",
+    "Ram Jhula over the Ganges, Rishikesh, August 2024.jpg",
+    "Ganges river in Rishikesh.jpg",
+    "Laxman jhulaa.jpg"
+  ],
+  "Mussoorie": [
+    "Sunset at Queen of Hills.JPG",
+    "Queen of Mountains, Mussoorie.jpg"
+  ],
+  "Amritsar": [
+    "Golden Temple (Harmandir Sahib) at night, Amritsar, Punjab, India (2017) 1.jpg",
+    "Amritsar Golden Temple Night.jpg",
+    "Golden Temple at sunset.jpg",
+    "Golden Temple - Amritsar India.jpg",
+    "The Golden Temple,Amritsar.JPG",
+    "Harmandir Sahib Illuminated at Night, Amritsar, Punjab, India.jpg",
+    "Harmandir Sahib Reflected in the Amrit Sarovar at Amrit Vela, Amritsar, Punjab, India.jpg",
+    "Golden Temple and the Silver Moon.jpg"
+  ],
+  "Dalhousie": [
+    "Dalhousie sunset from the hills.jpg",
+    "Khajjiar Dalhousie.jpg",
+    "Dainkund Peak Panoramic view.jpg",
+    "Dalhousie 2.jpg",
+    "Khajjiar, Dalhousie.jpg",
+    "Dalhousie Dainkund 01.jpg"
+  ],
+  "Kovalam": [
+    "Kovalam kerala.jpg",
+    "Kovalam Lighthouse Beach.JPG",
+    "Kovalam lighthouse.JPG",
+    "Kovalam Beach , Kerala.jpg",
+    "Lighthouse at Kovalam Beach, Thiruvananthapuram.jpg",
+    "Kovalam beach 01.JPG",
+    "Lighthouse Kovalam.jpg",
+    "Thiruvananthapuram Kovalam Beach.jpg",
+    "Sunset at Kovalam beach.2.jpg",
+    "Kovalam beach(1).jpg",
+    "Kovalam Hawa Beach Evening.jpg",
+    "Kovalam Beach, Lighthouse.jpg"
+  ],
+  "Jodhpur": [
+    "Mandore Gardens - Jodhpur district - Rajasthan - DSC 3450.jpg",
+    "Jaswant Thada.jpg",
+    "Jaswant Thada (Jodhpur).jpg",
+    "Jaswant thada ,Jodhpur.jpg",
+    "Jaswant Thada, Jodhpur,.jpg",
+    "Umaid Bhawan, Jodhpur.jpg",
+    "Jaswat Thada, Jodhpur, Rajasthan.jpg"
+  ],
+  "Jaisalmer": [
+    "Gadisar Lake, Jaisalamer.jpg",
+    "Gadisar Lake - Jaisalmer.jpg",
+    "Gadisar lake jaiselmer.jpg",
+    "Gadisar Lake Jaisalmer.jpg",
+    "Gadisar Lake in Jaisalmer.jpg",
+    "JAISLMER GADISAGAR LAKE.jpg",
+    "Jaisalmer Sam Sand Dunes.jpg",
+    "Sunset over sand dunes of Jaisalmer.jpg",
+    "Sunrise over Sand Dunes.jpg",
+    "Jaisalmer - sunset over the sand dunes (5317864884).jpg",
+    "Sunset Sand Dunes Jaisalmer Dec14 DSC 6540.jpg",
+    "Scenic sunset.jpg",
+    "Sunset Jaisalmer.jpg",
+    "Sunrise over Sand Dunes - Jaisalmer.jpg",
+    "Sunset in desert of jaisalmer.jpg",
+    "The Sunset At The Desert.jpg",
+    "Sunrise at sams sand dunes.JPG",
+    "Jaisalmer sunset.jpg"
+  ],
+  "Lachung": [
+    "Yumthang Valley, Lachung Sikkim.jpg",
+    "Bhim Nala Waterfall.jpg",
+    "Lachung river, lachung, sikkim, India.jpg",
+    "A small River near Zero Point, Sikkim.png",
+    "Yumthang valley, Lachung Sikkim India 2012.jpg"
+  ],
+  "Pelling": [
+    "Sunrise over Kangchenjunga.jpg",
+    "Kunchenjunga.jpg",
+    "Kanchenjunga from Pelling.jpg",
+    "Kanchenjunga Peak as viewed from Pelling, Sikkim.jpg"
+  ],
+  "Gangtok": [
+    "The Sunrise of the Mountains.jpg",
+    "Sunset from Sikkim (18001761232).jpg"
+  ],
+  "Darjeeling": [
+    "Kangchenjunga at Sunrise.jpg",
+    "Kanchenjunga from Tiger Hill at dawn.jpg"
+  ]
+}.items():
+    SEEDS.setdefault(city, []).extend(titles)
+FOCUS = {"Rishikesh": 18, "Kovalam": 16, "Amritsar": 10, "Dalhousie": 10, "Jodhpur": 12, "Jaisalmer": 16, "Mussoorie": 10, "Haridwar": 8, "Lachung": 8, "Pelling": 10, "Gangtok": 10, "Darjeeling": 10}
+BUDGET = 155
 
 def plain_words(value):
     return " ".join(re.findall(r"[a-z0-9]+", str(value or "").casefold()))
@@ -112,7 +214,7 @@ def valid_metadata(city, title, info, seed=False):
     # appear in the metadata unless separately checked by the seed mapping.
     if not seed and not location_matches(city, source):
         return None
-    if BAD.search(title + " " + desc) or not SCENIC.search(title + " " + desc):
+    if BAD.search(title) or (not seed and (BAD.search(desc) or not SCENIC.search(title + " " + desc))):
         return None
     if min(info.get("width", 0), info.get("height", 0)) < 900:
         return None
@@ -233,7 +335,8 @@ def main():
     # Prefer cities needed by many tours and locations with the fewest useful
     # scenic photographs. Candidates are reused across different tours, never
     # on multiple pages of the same brochure.
-    cities = sorted(targets, key=lambda city: (-(targets[city]-counts[city]) * (frequency[city] + 1), city))
+    targets.update(FOCUS)
+    cities = sorted(FOCUS, key=lambda city: (-(targets[city]-counts[city]) * (frequency[city] + 1), city))
     new = []
     for city in cities:
         need = max(0, targets[city] - counts[city])
@@ -269,7 +372,7 @@ def main():
                 break
         print(f"SUNSET_CITY {city}: added={accepted} target={targets[city]} pool={counts[city]}", flush=True)
     # Include previous staging candidates so reviewers see the whole queue.
-    pending = [x for x in current + new if x.get("candidate_review") == "metadata_and_pixel_screened_pending_visual_review"]
+    pending = [x for x in current + new if x.get("candidate_review") == "metadata_and_pixel_screened_pending_visual_review" and Path(x["file"]).name not in reviewed]
     sheets(pending)
     print(f"SUNSET_CANDIDATE_TOTAL newly_downloaded={len(new)} pending_visual_review={len(pending)}", flush=True)
 
