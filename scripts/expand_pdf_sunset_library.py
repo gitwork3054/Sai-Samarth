@@ -161,8 +161,105 @@ for city, titles in {
   ]
 }.items():
     SEEDS.setdefault(city, []).extend(titles)
-FOCUS = {"Rishikesh": 18, "Kovalam": 16, "Amritsar": 10, "Dalhousie": 10, "Jodhpur": 12, "Jaisalmer": 16, "Mussoorie": 10, "Haridwar": 8, "Lachung": 8, "Pelling": 10, "Gangtok": 10, "Darjeeling": 10}
-BUDGET = 155
+# Fill coverage gaps found after strict visual screening across all 105 PDFs.
+for city, titles in {
+  "Ayodhya": [
+    "Sarayu River night view, Ayodhya 001.jpg",
+    "Ram ki Paidi.jpg",
+    "Ram Paidi Ayodhya.jpg",
+    "Ayodhya city at night.jpg",
+    "Saryu.JPG"
+  ],
+  "Varanasi": [
+    "Varanasi, India, Sunset in Varanasi, Sacred and mystical Ganges.jpg",
+    "Sunset over the Ganges ghats, Varanasi, India - October 2014.jpg",
+    "Ganges Varanasi at sunset.JPG",
+    "Varanasi, India, Sunset in Varanasi on sacred and mystical Ganges.jpg",
+    "Varanasi, India, Sunset in Varanasi.jpg",
+    "A ghat at Ganga Varanasi.jpg",
+    "Varanasi Ganga Ghat.jpg",
+    "Varanasi Sunrise.jpg",
+    "View of Banaras Ghats from Ganga.jpg",
+    "Sunrise at the Ganges near Varanasi.JPG",
+    "View of the ghats at Varanasi.jpg",
+    "Sunise ganga river from ghats of varanasi.jpg"
+  ],
+  "Prayagraj": [
+    "Sunset at Sangam.jpg",
+    "Allahabad (Prayag Sangam).jpg"
+  ],
+  "Chennai": [
+    "Sunrise, Marina Beach.jpg",
+    "Sunrise at Chennai Marina beach.jpg",
+    "Sunrise at Marina.jpg",
+    "Sunset at Marina beach, chennai.JPG",
+    "Sunset at Marina beach, chennai1.JPG",
+    "Sunset at Marina beach, chennai2.JPG",
+    "Sunset at Marina beach, chennai3.JPG",
+    "Sunset seen from Marina Beach 1.JPG",
+    "Marina beach, Chennai aerial view.jpg",
+    "Marina Beach dusk panorama.jpg"
+  ],
+  "Pondicherry": [
+    "Sunrise at Bay of Bengal form Promenade Beach, Puducherry.jpg",
+    "Sunrise in pondicherry.jpg",
+    "Sunrise of Poducherry.jpg",
+    "Sunrise at the Pondicherry shore of happiness,.jpg",
+    "Beach Promenade, Pondicherry, India.jpg",
+    "Pondicherry Early Morning.jpg"
+  ],
+  "Diu": [
+    "Nagoa beach 1 DIU.jpg",
+    "Nagoa Beach 2 DIU.jpg"
+  ],
+  "Sasan Gir": [
+    "Gir National Park 3.jpg",
+    "Sunrise over Gir National Park1.jpg",
+    "Gir National Park Landscape.jpg",
+    "Sunrise over Gir National Park3.jpg",
+    "Sunrise over Gir National Park2.jpg",
+    "Sunrise over Kamleshwar Reservoir - Gir National Park.jpg",
+    "Lions of Gir Forest.jpg"
+  ],
+  "Corbett National Park": [
+    "Grasslands of jim corbett national park.jpg",
+    "Jim Corbett National Park River.jpg",
+    "Corbett NP 2.JPG",
+    "River in Corbett National Park.jpg",
+    "Jim corbett national park river 01.jpg",
+    "Bengal Tiger resting on river bed in dawn at Jim Corbett National Park.jpg",
+    "Water Stream Jim Corbett National Park.jpg",
+    "Sun Rays at Jim Corbett National Park.jpg",
+    "Sunrise in Jim Corbett.jpg",
+    "Sunset at dhikala.jpg",
+    "Ramganga.jpg",
+    "Elephants - Jim Corbett National Park.jpg",
+    "The River Kosi In Corbett National Park.jpg"
+  ],
+  "Havelock Island": [
+    "Havelock Island, Radhanagar Beach at sunset, Andaman Islands.jpg",
+    "Havelock Island, Radhanagar Beach sunset, Andaman Islands.jpg",
+    "Havelock Island, Sunset at the beach, Andamans.jpg",
+    "Havelock Island, Radhanagar Beach before sunset, Andaman Islands.jpg",
+    "Sunset at Radhanagar Beach, Havelock Island Andaman, India.jpg",
+    "Havelock Sunset.jpg",
+    "Sunrise at Radhanagar Beach.jpg",
+    "Radha Nagar beach, Havelock Island, Andamn, India- Sun set view.jpg",
+    "Havelock Island, Sunset at the beach, Andaman Islands.jpg",
+    "SunsetAtRadhanagarBeach.jpg",
+    "Sunrise at Havelock Island 2016-06-29 2.jpg",
+    "Havelock Island, Bay, Andaman Islands.jpg",
+    "Sunset view at Radhanagar beach.jpg",
+    "Beautiful sunset at radhanagar beach.jpg"
+  ],
+  "Kabini": [
+    "Sunset Kabini.jpg",
+    "Sunset Tree Kabini Reservoir Nagarhole Dec21 D72 21461.jpg"
+  ]
+}.items():
+    SEEDS.setdefault(city, []).extend(titles)
+FOCUS = {"Ayodhya":17,"Varanasi":17,"Prayagraj":9,"Port Blair":8,"Havelock Island":12,"Diu":9,"Sasan Gir":9,"Corbett National Park":10,"Chennai":9,"Pondicherry":8,"Mahabalipuram":7,"Coorg":8,"Kabini":10,"Bharatpur":7,"Ranthambore National Park":8,"Mathura":6,"Kalimpong":6,"Bhimashankar":7,"Grishneshwar":7,"Trimbakeshwar":7,"Shirdi":7,"Pandharpur":7}
+BUDGET = 195
 
 def plain_words(value):
     return " ".join(re.findall(r"[a-z0-9]+", str(value or "").casefold()))
