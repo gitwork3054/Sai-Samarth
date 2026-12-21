@@ -89,6 +89,17 @@ class WholeCataloguePdfAudit(TestCase):
                         for path in observed:
                             if tiers.get(str(path)) == 0:
                                 problems.append(pkg.slug + ": generic city panorama used instead of scenic photograph")
+                    from travel.pdf_photo_picker import visually_reviewed_photos
+                    visual_reviews = visually_reviewed_photos()
+                    actual_photos = [brochure.photo, *observed]
+                    for page_no, path in enumerate(actual_photos, 1):
+                        if path and visual_reviews.get(Path(path).name, {}).get("tier") == -1:
+                            problems.append(f"{pkg.slug}: rejected photograph on page {page_no}")
+                    # One explicit line per actual rendered PDF, including every
+                    # selected source file, for visual review and traceability.
+                    print("SCENIC_PDF_REVIEW", pkg.slug,
+                          "pages=", len(actual_photos),
+                          "sources=", ",".join(Path(p).name if p else "MISSING" for p in actual_photos))
                     missing = int(not brochure.photo) + sum(x is None for x in observed)
                     if missing:
                         pages_without_photo.append((pkg.slug, missing))

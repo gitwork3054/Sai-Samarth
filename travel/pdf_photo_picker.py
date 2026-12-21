@@ -14,6 +14,7 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from functools import lru_cache
 
 from PIL import Image, ImageOps, ImageStat
 
@@ -72,6 +73,17 @@ def scene_title(value):
     value = re.sub(r"^File:", "", value, flags=re.I)
     value = re.sub(r"\.(?:jpe?g|png|webp)$", "", value, flags=re.I)
     return " ".join(re.findall(r"[a-z0-9]+", value.casefold()))
+
+
+@lru_cache(maxsize=1)
+def visually_reviewed_photos():
+    """Exact base-photo review; the HQ variant is checksum-linked to it."""
+    from django.conf import settings
+    try:
+        path = Path(settings.BASE_DIR) / "travel/data/pdf_scenic_visual_review.json"
+        return json.loads(path.read_text(encoding="utf-8")).get("photos", {})
+    except (OSError, ValueError, TypeError):
+        return {}
 
 
 def scenic_tier(title):
@@ -137,6 +149,9 @@ class TourPhotoPicker:
         path = Path(path)
         if NON_SCENIC.search(str(label or "")) or NON_SCENIC.search(path.stem):
             return
+        reviewed = visually_reviewed_photos().get(path.name, {})
+        if reviewed.get("tier") == -1:
+            return
         sig = self._fingerprint(path)
         if not sig or sig in self.seen:
             return
@@ -149,7 +164,9 @@ class TourPhotoPicker:
             self.seen_visual.append(visual)
         title = str(source_title or label or "")
         self.candidates.append(dict(path=path, label=str(label or ""), kind=kind, sig=sig,
-                                    title=title, scenic_tier=scenic_tier(title)))
+                                    title=title,
+                                    scenic_tier=reviewed.get("tier", scenic_tier(title)),
+                                    twilight=bool(reviewed.get("twilight", GOLDEN_HOUR.search(scene_title(title))))))
 
     @staticmethod
     def _commons_photo(page_url):
@@ -378,6 +395,9 @@ class TourPhotoPicker:
             return None
 
         context = (context or "").lower()
+        # On general information pages a real sunset/evening scene takes
+        # precedence. Detailed day and attraction pages still favour relevance.
+        detailed = "day-wise" in context or "sightseeing" in context
         from .premium_cover import strip_native_width
         def score(c):
             name = c["label"].lower().strip()
@@ -387,9 +407,10 @@ class TourPhotoPicker:
             exact = bool(name and name in context)
             matches = sum(word in context for word in set(words))
             bonus = 4 if kind == c["kind"] else 0
-            return (c.get("scenic_tier", 1),
-                    int(exact) * 50 + matches * 9 + bonus,
-                    int(bool(GOLDEN_HOUR.search(subject))),
+            twilight = int(bool(c.get("twilight", GOLDEN_HOUR.search(subject))))
+            relevance = int(exact) * 50 + matches * 9 + bonus
+            order = (relevance, twilight) if detailed else (twilight, relevance)
+            return (c.get("scenic_tier", 1), *order,
                     1 if c["kind"] == "sightseeing" else 0,
                     strip_native_width(str(c['path'])))
         if repeating:
