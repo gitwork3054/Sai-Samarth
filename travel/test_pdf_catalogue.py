@@ -100,6 +100,25 @@ class WholeCataloguePdfAudit(TestCase):
                     print("SCENIC_PDF_REVIEW", pkg.slug,
                           "pages=", len(actual_photos),
                           "sources=", ",".join(Path(p).name if p else "MISSING" for p in actual_photos))
+                    # Require a different source photograph on every page,
+                    # even where the prior audit accepted a repeated photo.
+                    signatures = set()
+                    visual_signatures = []
+                    for page_no, photo_path in enumerate(actual_photos, 1):
+                        if not photo_path:
+                            continue
+                        sig = picker._fingerprint(photo_path)
+                        visual = picker._visual_signature(photo_path)
+                        same_visual = visual is not None and any(
+                            (visual ^ previous).bit_count() <= 4
+                            for previous in visual_signatures
+                        )
+                        if (sig and sig in signatures) or same_visual:
+                            problems.append(f"{pkg.slug}: repeated photograph on page {page_no}")
+                        if sig:
+                            signatures.add(sig)
+                        if visual is not None:
+                            visual_signatures.append(visual)
                     missing = int(not brochure.photo) + sum(x is None for x in observed)
                     if missing:
                         pages_without_photo.append((pkg.slug, missing))
@@ -126,6 +145,8 @@ class WholeCataloguePdfAudit(TestCase):
                         problems.append(pkg.slug + ': attribution attachment missing')
                     if any('DESTINATION PHOTO CREDITS' in (page.extract_text() or '') or 'Licensed photography' in (page.extract_text() or '') for page in reader.pages):
                         problems.append(pkg.slug + ': visible attribution block remains')
+                    embedded_photo_hashes = set()
+                    import hashlib
                     for index, page in enumerate(reader.pages, 1):
                         resources = page["/Resources"].get_object()
                         images = resources.get("/XObject")
@@ -140,6 +161,13 @@ class WholeCataloguePdfAudit(TestCase):
                         if not scenic:
                             problems.append(f"{pkg.slug}: no aspect-correct scenic raster embedded on page {index}")
                         else:
+                            for image_object in scenic:
+                                # Verify the actual PDF raster, not just the paths
+                                # requested by the image-selection code.
+                                key = hashlib.sha256(image_object.get_data()).hexdigest()
+                                if key in embedded_photo_hashes:
+                                    problems.append(f"{pkg.slug}: repeated embedded scenic image on page {index}")
+                                embedded_photo_hashes.add(key)
                             width=max(int(x.get("/Width",0)) for x in scenic)
                             if width < 750:
                                 lower_density.append((pkg.slug,index,width))
@@ -259,3 +287,24 @@ class ScenicSelectionTests(TestCase):
             self.assertIn(picker.select("Rajasthan"), (Path("fort"), Path("lake")))
         self.assertIsNone(picker.select("Rajasthan"))
         self.assertIn(picker.select("Rajasthan", allow_repeat=True), (Path("fort"), Path("lake")))
+
+
+class UniqueCoverReservationTests(TestCase):
+    def test_final_cover_reserves_visual_duplicates(self):
+        from pathlib import Path
+        from travel.pdf_photo_picker import TourPhotoPicker
+        picker = TourPhotoPicker.__new__(TourPhotoPicker)
+        picker.used = {"old"}
+        picker.repeat_counts = {"old": 1}
+        picker.candidates = [
+            {"path": Path("encoded-cover"), "sig": "duplicate"},
+            {"path": Path("other"), "sig": "other"},
+        ]
+        with patch.object(picker, "_fingerprint", return_value="cover"), \
+             patch.object(picker, "_visual_signature", side_effect=lambda path: {
+                 "cover": 0b10101010, "encoded-cover": 0b10101011,
+                 "other": 0b1111111111111111,
+             }[str(path)]):
+            picker.reserve_cover(Path("cover"))
+        self.assertEqual(picker.used, {"cover", "duplicate"})
+        self.assertEqual(picker.repeat_counts, {"cover": 1, "duplicate": 1})
