@@ -1,0 +1,32 @@
+name: Retry 29 rate-limited live PDFs
+on:
+  push:
+    branches: ["verify/live-pdf-retry-29"]
+    paths:
+      - ".github/workflows/retry-live-pdfs.yml"
+      - "scripts/verify_live_pdfs_retry.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-pdf-verification
+  cancel-in-progress: false
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install pymupdf pillow
+      - name: Download and verify the 29 previously blocked PDFs
+        run: python scripts/verify_live_pdfs_retry.py
+      - name: Upload individual rendered views and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-pdf-retry-29
+          path: live-pdf-verification/
+          retention-days: 14
