@@ -58,3 +58,33 @@ class WebsiteCoverTests(SimpleTestCase):
             self.assertTrue(package.cover.endswith("/" + row["file"]), package.cover)
             covers.add(package.cover)
         self.assertEqual(len(covers), 7)
+
+    def test_imported_supplier_default_is_upgraded_but_owner_url_wins(self):
+        routes = _reviewed_routes(str(settings.BASE_DIR))
+        for slug, row in routes.items():
+            if not row.get("legacy_url"):
+                continue
+            with self.subTest(slug=slug):
+                p = Package(title=slug.replace("-", " "), slug=slug,
+                            destination=Destination(name="Catalogue route"),
+                            source_details={"route": [{"city": row["city"]}]},
+                            cover_url=row["legacy_url"], base_price=1)
+                self.assertTrue(p.cover.endswith("/" + row["file"]), p.cover)
+                p.cover_url = "https://example.com/owner-changed.jpg"
+                self.assertEqual(p.cover, p.cover_url)
+
+    def test_live_corporate_destinations_do_not_reuse_catalogue_photos(self):
+        base = str(settings.BASE_DIR)
+        index = _index(base)
+        routes = _reviewed_routes(base)
+        hashes = {index[row["file"]]["sha256"] for row in routes.values()}
+        names = ["Lakshadweep", "Pondicherry", "Mysore & Coorg", "Golden Triangle",
+                 "Meghalaya", "Darjeeling & Gangtok", "Jim Corbett", "Shimla",
+                 "Kashmir", "Jodhpur", "Jaisalmer", "Jaipur", "Goa"]
+        for name in names:
+            filename = DESTINATION_COVERS[name]
+            self.assertTrue(_verified_file(base, filename))
+            digest = index[filename]["sha256"]
+            self.assertNotIn(digest, hashes)
+            hashes.add(digest)
+        self.assertEqual(len(hashes), 118)
