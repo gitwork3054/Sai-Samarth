@@ -27,7 +27,8 @@ DESTINATION_COVERS = {
     "Ranthambore": "scenic-53280faf25280dbf0b24.jpg",
     "Gir & Somnath": "scenic-da40bd0edea3868256fa.jpg",
     "Shimla": "scenic-1692987fd848c6591c35.jpg",
-    "Kashmir": "scenic-76c936539e5f37841729.jpg",
+    "Kashmir": "scenic-445ba318b61b49c9accf.jpg",
+    "Meghalaya": "scenic-aecceac75734d62c3f79.jpg",
     "Udaipur": "scenic-e7f7d83f3d1b77044698.jpg",
     "Varanasi": "scenic-207670c7e6d665efeac7.jpg",
     "Ooty & Coonoor": "scenic-f03fc66a56c8aa64bf8d.jpg",
@@ -76,6 +77,12 @@ def _verified_file(base, filename):
     except OSError:
         pass
     return ""
+
+def is_imported_cover_default(package):
+    """Replace only the exact known imported URL, never arbitrary owner URLs."""
+    route = _reviewed_routes(str(settings.BASE_DIR)).get(package.slug, {})
+    return bool(package.cover_url and package.cover_url == route.get("legacy_url"))
+
 
 def reviewed_website_cover(package):
     """Return a vetted local image, or let the legacy cover logic run."""
