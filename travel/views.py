@@ -50,6 +50,9 @@ def photo_credits(request):
             "author": "Creator listed on the file page", "license": "View license",
             "license_url": source,
         }
+    from .website_cover import website_cover_credits
+    for filename, credit in website_cover_credits():
+        credits["reviewed-card/" + filename] = credit
     return render(request, "travel/photo_credits.html", {"credits": sorted(credits.items())})
 
 
