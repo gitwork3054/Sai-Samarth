@@ -1,0 +1,132 @@
+name: Verify all 120 live package covers
+on:
+  push:
+    branches: [verify/live-package-covers-120]
+    paths: ['.github/workflows/verify-live-package-covers.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow
+      - name: Wait for final release and individually verify catalogue card photos
+        shell: bash
+        run: |
+          python - <<'PY'
+          import ast, hashlib, json, os, re, time
+          from pathlib import Path
+          from urllib.parse import urljoin, urlparse
+          from io import BytesIO
+          import requests
+          from bs4 import BeautifulSoup
+          from PIL import Image, ImageOps, ImageDraw
+          base = "https://sai-samarth-holidays.onrender.com"
+          route = json.loads(Path("travel/data/website_cover_reviewed.json").read_text())
+          manifest = {}
+          for row in json.loads(Path("travel/data/pdf_scenic_generated.json").read_text())["photos"]:
+              manifest[Path(row["file"]).name] = row
+          for row in json.loads(Path("travel/data/pdf_destination_photos.json").read_text())["photos"].values():
+              manifest[Path(row["file"]).name] = row
+          tree = ast.parse(Path("travel/website_cover.py").read_text())
+          defaults = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "DESTINATION_COVERS" for t in n.targets))
+          corporate = {"lakshadweep":"Lakshadweep","pondicherry":"Pondicherry","mysore-coorg":"Mysore & Coorg","golden-triangle":"Golden Triangle","meghalaya":"Meghalaya","darjeeling-gangtok":"Darjeeling & Gangtok","jim-corbett":"Jim Corbett","shimla":"Shimla","kashmir":"Kashmir","jodhpur":"Jodhpur","jaisalmer":"Jaisalmer","jaipur":"Jaipur","goa":"Goa"}
+          expected = {k:v["file"] for k,v in route.items()}
+          expected.update({k+"-corporate-getaway":defaults[v] for k,v in corporate.items()})
+          external = {"hampi-corporate-getaway":"https://upload.wikimedia.org/wikipedia/commons/4/4b/Hampi_virupaksha_temple.jpg","spiti-valley-corporate-getaway":"https://upload.wikimedia.org/wikipedia/commons/5/59/Key_Monastery%2C_Spiti_Valley%2C_Himachal_Pradesh.jpg"}
+          assert len(expected)==118 and len(set(expected.values()))==118
+          sess = requests.Session()
+          sess.headers["User-Agent"] = "SaiSamarthHolidays live catalogue QA/1.0"
+          def get(url):
+              for n in range(5):
+                  try:
+                      resp = sess.get(url, timeout=40)
+                      if resp.ok: return resp
+                      if resp.status_code not in (429,502,503,504): resp.raise_for_status()
+                  except requests.RequestException as exc:
+                      print(type(exc).__name__, url, flush=True)
+                  time.sleep(5*2**n)
+              raise RuntimeError("Unable to read "+url)
+          def cards(url):
+              html = BeautifulSoup(get(url).text, "html.parser")
+              rows = []
+              for art in html.select("article.card"):
+                  save = art.select_one("[data-save]")
+                  heading = art.select_one("h3")
+                  cover = art.select_one(".card-img")
+                  if not save or not heading or not cover: continue
+                  slug = re.search(r"/package/([^/]+)/save/", save["data-save"]).group(1)
+                  match = re.search(r"url\\(['\\\"]?(.*?)['\\\"]?\\)", cover.get("style",""))
+                  if not match: raise RuntimeError("Missing image style "+slug)
+                  rows.append({"slug":slug,"title":heading.get_text(" ",strip=True),"url":urljoin(base,match.group(1))})
+              nextlink = html.find("a", string=lambda s:s and s.strip()=="Next")
+              return rows, urljoin(url,nextlink["href"]) if nextlink else None
+          def matches(row):
+              slug = row["slug"]
+              if slug in expected:
+                  stem = Path(expected[slug]).stem
+                  return urlparse(row["url"]).netloc==urlparse(base).netloc and Path(urlparse(row["url"]).path).name.startswith(stem+".")
+              return row["url"]==external.get(slug)
+          # Page 10 includes group packages whose supplier image URLs were
+          # replaced only in the final release; do not pass an earlier deploy.
+          deadline = time.monotonic()+2400
+          while True:
+              try:
+                  rows,_=cards(base+"/packages/?page=10")
+                  if rows and all(matches(row) for row in rows): break
+                  print("Waiting for final production cover map", flush=True)
+              except Exception as err: print("Waiting:",str(err),flush=True)
+              if time.monotonic()>deadline: raise RuntimeError("Final release not observed before deadline")
+              time.sleep(45)
+          rows=[];url=base+"/packages/";seen_pages=set()
+          while url:
+              assert url not in seen_pages, "Repeated page"
+              seen_pages.add(url)
+              batch,url=cards(url)
+              rows+=batch
+              time.sleep(1)
+          assert len(rows)==120, f"Expected 120, found {len(rows)}"
+          assert len({r["slug"] for r in rows})==120
+          assert set(r["slug"] for r in rows)==set(expected)|set(external)
+          errors=[];hashes={};thumbs=[];out=Path("cover-audit");out.mkdir(exist_ok=True)
+          for i,row in enumerate(rows):
+              try:
+                  assert matches(row), "Wrong deployed source"
+                  raw=get(row["url"]).content
+                  digest=hashlib.sha256(raw).hexdigest()
+                  if row["slug"] in expected:
+                      assert digest==manifest[expected[row["slug"]]]["sha256"], "Live bytes differ from reviewed asset"
+                  assert digest not in hashes, "Duplicate image with "+hashes.get(digest,"")
+                  hashes[digest]=row["slug"]
+                  im=Image.open(BytesIO(raw));im.load()
+                  row.update(sha256=digest,width=im.width,height=im.height,result="pass")
+                  thumbs.append((row,ImageOps.fit(im.convert("RGB"),(296,166))))
+                  print(f'{i+1}/120 PASS {row["title"]}',flush=True)
+              except Exception as exc:
+                  row.update(result="fail",error=str(exc));errors.append(row)
+                  print("FAIL",row["title"],str(exc),flush=True)
+              time.sleep(.2)
+          for page in range((len(thumbs)+23)//24):
+              items=thumbs[page*24:page*24+24]
+              sheet=Image.new("RGB",(1220,200*((len(items)+3)//4)),"white");d=ImageDraw.Draw(sheet)
+              for n,(row,im) in enumerate(items):
+                  x=n%4*305+4;y=n//4*200+4
+                  sheet.paste(im,(x,y))
+                  d.text((x,y+168),row["title"][:48],fill="black")
+              sheet.save(out/f"page-{page+1:02d}.jpg",quality=90)
+          (out/"audit.json").write_text(json.dumps({"count":len(rows),"unique":len(hashes),"failed":len(errors),"packages":rows},indent=2))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write(f"# Live cover validation\n\nPackages: {len(rows)}\n\nUnique photos: {len(hashes)}\n\nFailures: {len(errors)}\n")
+          if errors: raise RuntimeError(f"{len(errors)} package cover checks failed")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-120-package-cover-audit
+          path: cover-audit/
