@@ -254,10 +254,10 @@ class Package(models.Model):
             return self.cover_image.url
         # Keep owner-provided URLs, but upgrade the old automatically generated
         # Wikimedia default (including saved copies of that default).
+        from .website_cover import reviewed_website_cover, is_imported_cover_default
         legacy_url = photo_url(self.destination.name)
-        if self.cover_url and self.cover_url != legacy_url:
+        if self.cover_url and self.cover_url != legacy_url and not is_imported_cover_default(self):
             return self.cover_url
-        from .website_cover import reviewed_website_cover
         reviewed = reviewed_website_cover(self)
         if reviewed:
             return reviewed
