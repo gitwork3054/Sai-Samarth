@@ -58,7 +58,7 @@ def _index(base):
 @lru_cache(maxsize=4)
 def _reviewed_routes(base):
     try:
-        return json.loads((Path(base) / "travel/data/pdf_cover_reviewed.json").read_text())
+        return json.loads((Path(base) / "travel/data/website_cover_reviewed.json").read_text())
     except (OSError, ValueError, TypeError):
         return {}
 
@@ -84,11 +84,16 @@ def reviewed_website_cover(package):
     if route:
         # Route assignments are tied to the exact slug; require the location
         # still appears in the current title, destination or structured stops.
-        from .pdf_scenic_library import place_in_route
+        from .pdf_scenic_library import place_in_route, route_context
         stops = (package.source_details or {}).get("route") or []
         context = " ".join([package.title, package.destination.name] +
                            [str(row.get("city") or "") for row in stops if isinstance(row, dict)]).casefold()
-        if route.get("city") and place_in_route(route["city"], context):
+        city = route.get("city")
+        # Some older imports omit structured stops; use the itinerary only
+        # for an existing package when the quick context cannot locate it.
+        if city and not place_in_route(city, context) and package.pk:
+            context = route_context(package)
+        if city and place_in_route(city, context):
             path = _verified_file(base, route.get("file", ""))
             if path:
                 return static(path)
