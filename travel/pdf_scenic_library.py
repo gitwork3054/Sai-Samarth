@@ -7,6 +7,14 @@ from django.conf import settings
 
 # Exact place aliases, not substitutions for nearby destinations or entire states.
 ALIASES = {
+    "Trimbakeshwar": ("Tryambakeshwar", "Tryambakeshvar", "Trimbak"),
+    "Shirdi": ("Shiradi", "Shiridi"),
+    "Grishneshwar": ("Dhrushmeshwar", "Ghrishneshwar", "Grushneshwar", "Ghushmeshwar"),
+    "Aundha Nagnath": ("Aundhanagnath", "Aundha Nagnath Temple"),
+    "Parli Vaijnath": ("ParliVaijnath", "Parli Vaidyanath"),
+    "Shani Shingnapur": ("Shanisingalapur", "Shani Shinganapur"),
+    "Ellora": ("Ellora Cave", "Ellora Caves"),
+    "Pune": ("Puna",),
     "Cochin": ("Kochi", "Fort Kochi"), "Bangalore": ("Bengaluru",),
     "Mysore": ("Mysuru",), "Alleppey": ("Alappuzha",),
     "Havelock Island": ("Havelock", "Havalock", "Swaraj Dweep", "Radhanagar"),

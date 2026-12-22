@@ -376,6 +376,23 @@ class TourPhotoPicker:
             except (OSError, RuntimeError):
                 continue
 
+    def reserve_cover(self, cover):
+        """Reserve the final cover and all near-identical encodings of it."""
+        self.used.clear()
+        self.repeat_counts.clear()
+        if not cover:
+            return
+        sig = self._fingerprint(cover)
+        visual = self._visual_signature(cover)
+        matching = {sig} if sig else set()
+        for candidate in self.candidates:
+            candidate_visual = self._visual_signature(candidate["path"])
+            if (visual is not None and candidate_visual is not None
+                    and (visual ^ candidate_visual).bit_count() <= 4):
+                matching.add(candidate["sig"])
+        self.used.update(matching)
+        self.repeat_counts.update({value: 1 for value in matching})
+
     @property
     def unused_destination_count(self):
         return sum(c["sig"] not in self.used and c["kind"] != "hotel"
