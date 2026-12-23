@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests beautifulsoup4 pillow
-      - name: Wait for final release and individually verify catalogue card photos
+      - name: Individually verify catalogue card photos
         shell: bash
         run: |
           python - <<'PY'
@@ -62,10 +62,10 @@ jobs:
                   cover = art.select_one(".card-img")
                   if not save or not heading or not cover: continue
                   slug = re.search(r"/package/([^/]+)/save/", save["data-save"]).group(1)
-                  match = re.search(r"url\\(['\\\"]?(.*?)['\\\"]?\\)", cover.get("style",""))
-                  if not match: raise RuntimeError("Missing image style "+slug)
-                  rows.append({"slug":slug,"title":heading.get_text(" ",strip=True),"url":urljoin(base,match.group(1))})
-              nextlink = html.find("a", string=lambda s:s and s.strip()=="Next")
+                  img = cover.select_one("img[src]")
+                  source = img["src"] if img else cover.get("style","").partition("url(")[2].split(")",1)[0].strip().strip("'"+chr(34))
+                  rows.append({"slug":slug,"title":heading.get_text(" ",strip=True),"url":urljoin(base,source) if source else ""})
+              nextlink = next((a for a in html.select("a[href]") if a.get_text(" ",strip=True).startswith("Next")), None)
               return rows, urljoin(url,nextlink["href"]) if nextlink else None
           def matches(row):
               slug = row["slug"]
@@ -73,17 +73,13 @@ jobs:
                   stem = Path(expected[slug]).stem
                   return urlparse(row["url"]).netloc==urlparse(base).netloc and Path(urlparse(row["url"]).path).name.startswith(stem+".")
               return row["url"]==external.get(slug)
-          # Page 10 includes group packages whose supplier image URLs were
-          # replaced only in the final release; do not pass an earlier deploy.
-          deadline = time.monotonic()+2400
+          # Render's deployment is live; allow only a bounded cold-start wait.
+          deadline = time.monotonic()+180
           while True:
-              try:
-                  rows,_=cards(base+"/packages/?page=10")
-                  if rows and all(matches(row) for row in rows): break
-                  print("Waiting for final production cover map", flush=True)
-              except Exception as err: print("Waiting:",str(err),flush=True)
-              if time.monotonic()>deadline: raise RuntimeError("Final release not observed before deadline")
-              time.sleep(45)
+              rows,_ = cards(base+"/packages/")
+              if rows: break
+              if time.monotonic() > deadline: raise RuntimeError("Production catalogue did not become available")
+              time.sleep(10)
           rows=[];url=base+"/packages/";seen_pages=set()
           while url:
               assert url not in seen_pages, "Repeated page"
@@ -97,7 +93,8 @@ jobs:
           errors=[];hashes={};thumbs=[];out=Path("cover-audit");out.mkdir(exist_ok=True)
           for i,row in enumerate(rows):
               try:
-                  assert matches(row), "Wrong deployed source"
+                  assert row["url"], "No image source found on live card"
+                  assert matches(row), "Wrong deployed source: "+row["url"]
                   raw=get(row["url"]).content
                   digest=hashlib.sha256(raw).hexdigest()
                   if row["slug"] in expected:
