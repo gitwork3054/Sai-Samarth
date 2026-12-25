@@ -1,0 +1,22 @@
+/* Cinematic landscape backdrop, adapted from the supplied 3D reference.
+   The canvas is decorative and never receives or blocks user input. */
+body.scenic-bg,body.scenic-bg.home-static-bg{position:relative;isolation:isolate;background:#e9e9df}
+.scenic-backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#20374f url('../img/home-beach.jpg') center/cover no-repeat}
+.scenic-backdrop canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .45s ease}
+.scenic-backdrop canvas.is-ready{opacity:1}
+.scenic-backdrop::after{content:"";position:absolute;inset:0;background:rgba(250,249,244,.76);pointer-events:none}
+body.scenic-bg.home-static-bg .scenic-backdrop::after{background:linear-gradient(90deg,rgba(7,19,31,.40),rgba(7,19,31,.14) 70%),linear-gradient(0deg,rgba(7,19,31,.17),rgba(7,19,31,.13))}
+body.scenic-bg.home-static-bg .hero::before{background:linear-gradient(90deg,rgba(7,19,31,.25),transparent 85%)}
+body.scenic-bg.home-static-bg .hero::after{background:none}
+body.scenic-bg.home-static-bg .home-video-layer{display:none}
+/* Package listing backgrounds are more visible; other content pages use a light
+   scrim for itinerary detail, forms and navigation readability. */
+body.scenic-bg:has(.list-layout) .scenic-backdrop::after{background:linear-gradient(180deg,rgba(11,26,39,.46),rgba(11,26,39,.32))}
+body.scenic-bg:has(.list-layout) .tour-page-head{background:rgba(19,38,51,.28)}
+body.scenic-bg:has(.list-layout) .pager{color:#fff;text-shadow:0 1px 4px #152b3c}
+body.scenic-bg:has(.list-layout) .pager .btn,body.scenic-bg .filter-toggle{background:rgba(255,255,255,.95);color:var(--ink);text-shadow:none}
+/* 7% transparency on the card SURFACE only; photos, labels, and text stay opaque. */
+body.scenic-bg article.card,body.scenic-bg.home-static-bg article.card{background:rgba(255,255,255,.93);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+body.scenic-bg .filters{background:rgba(255,255,255,.97)}
+@media(max-width:650px){.scenic-backdrop{background-image:url('../img/home-beach-mobile.jpg')}}
+@media(prefers-reduced-motion:reduce){.scenic-backdrop canvas{transition:none}}
