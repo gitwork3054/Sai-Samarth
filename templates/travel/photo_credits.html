@@ -3,6 +3,15 @@
 {% block content %}
 <section class="wrap sec">
   <div class="sec-head"><div><h1>Photo credits</h1><p>Photography used across our travel pages.</p></div></div>
+  <h2>Scroll-driven scenic backgrounds</h2>
+  <p>Original photographs displayed with responsive crops and camera-like movement.</p>
+  <p><a href="https://commons.wikimedia.org/wiki/File:Kangchenjunga_at_Sunrise.jpg" target="_blank" rel="noopener noreferrer">Kangchenjunga at Sunrise.jpg</a> · Sivaln · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a></p>
+  <p><a href="https://commons.wikimedia.org/wiki/File:Landscape_on_the_way_from_Yumthang_Valley_to_Yumsedong_Zero_point%2C_North_Sikkim_10.jpg" target="_blank" rel="noopener noreferrer">Landscape on the way from Yumthang Valley to Yumsedong Zero point, North Sikkim 10.jpg</a> · Amitabha Gupta · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+  <p><a href="https://commons.wikimedia.org/wiki/File:Jaisalmer_Sam_Sand_Dunes.jpg" target="_blank" rel="noopener noreferrer">Jaisalmer Sam Sand Dunes.jpg</a> · Vijay.dhankahr28 · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
+  <p><a href="https://commons.wikimedia.org/wiki/File:Sunset_view_over_tea_plantations_and_mountain_ranges_in_Munnar.jpg" target="_blank" rel="noopener noreferrer">Sunset view over tea plantations and mountain ranges in Munnar.jpg</a> · LiteraryDP · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
+  <p><a href="https://commons.wikimedia.org/wiki/File:LakshadweepIsland.jpg" target="_blank" rel="noopener noreferrer">LakshadweepIsland.jpg</a> · Lenish Namath · <a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></p>
+  <p><a href="https://commons.wikimedia.org/wiki/File:Radhanagar_beach_during_sunset.JPG" target="_blank" rel="noopener noreferrer">Radhanagar beach during sunset.JPG</a> · User: (WT-shared) Prabhupj at  wts wikivoyage · Public domain</p>
+  <h2>Package photography</h2>
   {% for path, credit in credits %}
     <p><a href="{{ credit.source }}" target="_blank" rel="noopener noreferrer">{{ credit.title }}</a>
       · {{ credit.author }} · {% if credit.license_url %}<a href="{{ credit.license_url }}" target="_blank" rel="noopener noreferrer">{{ credit.license }}</a>{% else %}{{ credit.license }}{% endif %}</p>
