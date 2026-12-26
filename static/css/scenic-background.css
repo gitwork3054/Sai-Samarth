@@ -15,8 +15,8 @@ body.scenic-bg:has(.list-layout) .scenic-backdrop::after{background:linear-gradi
 body.scenic-bg:has(.list-layout) .tour-page-head{background:rgba(19,38,51,.28)}
 body.scenic-bg:has(.list-layout) .pager{color:#fff;text-shadow:0 1px 4px #152b3c}
 body.scenic-bg:has(.list-layout) .pager .btn,body.scenic-bg .filter-toggle{background:rgba(255,255,255,.95);color:var(--ink);text-shadow:none}
-/* 7% transparency on the card SURFACE only; photos, labels, and text stay opaque. */
-body.scenic-bg article.card,body.scenic-bg.home-static-bg article.card{background:rgba(255,255,255,.93);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+/* 14% transparency on the card SURFACE only; photos, labels, and text stay opaque. */
+body.scenic-bg article.card,body.scenic-bg.home-static-bg article.card{background:rgba(255,255,255,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 body.scenic-bg .filters{background:rgba(255,255,255,.97)}
 @media(max-width:650px){.scenic-backdrop{background-image:url('../img/home-beach-mobile.jpg')}}
 @media(prefers-reduced-motion:reduce){.scenic-backdrop canvas{transition:none}}
