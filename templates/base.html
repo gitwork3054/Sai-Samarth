@@ -14,16 +14,7 @@
 <link rel="stylesheet" href="{% static 'css/scenic-background.css' %}">
 </head>
 <body class="scenic-bg {% block body_class %}{% endblock %}" data-preview-characters="{{ preview_characters }}" data-analytics="{% if site.analytics_enabled %}1{% else %}0{% endif %}" data-auth="{% if user.is_authenticated %}1{% else %}0{% endif %}" data-login="{% url 'login' %}">
-<div class="scenic-backdrop" aria-hidden="true">
-  <div class="scenic-photo-stage" id="scenic-photo-stage">
-    <img class="scenic-photo" src="{% static 'img/pdf_destinations/scenic-61bf626dc22fd0cc9e72.jpg' %}" alt="" decoding="async" fetchpriority="high" style="--photo-focus:48% 45%">
-    <img class="scenic-photo" src="{% static 'img/pdf_destinations/scenic-78abe993d82dd58b6562.jpg' %}" alt="" decoding="async" fetchpriority="low" style="--photo-focus:37% 50%">
-    <img class="scenic-photo" src="{% static 'img/pdf_destinations/scenic-35fee6deedc2de3cd18d.jpg' %}" alt="" decoding="async" fetchpriority="low" style="--photo-focus:40% 53%">
-    <img class="scenic-photo" src="{% static 'img/pdf_destinations/scenic-11a7de42af4f6df26f70.jpg' %}" alt="" decoding="async" fetchpriority="low" style="--photo-focus:50% 53%">
-    <img class="scenic-photo" src="{% static 'img/pdf_destinations/scenic-dfae2baf7621c2affc30.jpg' %}" alt="" decoding="async" fetchpriority="low" style="--photo-focus:50% 53%">
-    <img class="scenic-photo" src="{% static 'img/pdf_destinations/scenic-09e7ce33e16c42704d6c.jpg' %}" alt="" decoding="async" fetchpriority="low" style="--photo-focus:49% 55%">
-  </div>
-</div>
+<div class="scenic-backdrop" aria-hidden="true"><canvas id="scenic-canvas"></canvas></div>
 <header class="top" id="top">
   <div class="wrap top-in">
     <a class="brand" href="{% url 'home' %}" aria-label="{{ site.brand_name }} home">
@@ -121,6 +112,7 @@
 <a class="wa-float" href="https://wa.me/{{ site.whatsapp_number }}?text=Hi%20{{ site.brand_name|urlencode }}%2C%20I%27d%20like%20help%20planning%20a%20trip" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9.500L4 21.500V17a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
 </a>
+<script src="{% static 'js/vendor/three-r128.min.js' %}" defer></script>
 <script src="{% static 'js/scenic-background.js' %}" defer></script>
 <script src="{% static 'js/site.js' %}?v=11" defer></script>
 <script src="{% static 'js/enhancements.js' %}?v=1" defer></script>
