@@ -1,11 +1,10 @@
-/* Real destination photography in a decorative, scroll-driven 2.5D camera stage. */
+/* Cinematic landscape backdrop, adapted from the supplied 3D reference.
+   The canvas is decorative and never receives or blocks user input. */
 body.scenic-bg,body.scenic-bg.home-static-bg{position:relative;isolation:isolate;background:#e9e9df}
 .scenic-backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#20374f url('../img/home-beach.jpg') center/cover no-repeat}
-.scenic-photo-stage{position:absolute;inset:0;overflow:hidden;perspective:1200px;isolation:isolate}
-.scenic-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--photo-focus,50% 50%);display:block;opacity:0;z-index:0;transform:scale(1.10);transform-origin:center;pointer-events:none;backface-visibility:hidden}
-.scenic-photo:first-child{opacity:1;z-index:1}
-.scenic-photo.is-visible{will-change:transform,opacity}
-.scenic-backdrop::after{content:"";position:absolute;inset:0;z-index:3;background:rgba(250,249,244,.76);pointer-events:none}
+.scenic-backdrop canvas{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;transition:opacity .45s ease}
+.scenic-backdrop canvas.is-ready{opacity:1}
+.scenic-backdrop::after{content:"";position:absolute;inset:0;background:rgba(250,249,244,.76);pointer-events:none}
 body.scenic-bg.home-static-bg .scenic-backdrop::after{background:linear-gradient(90deg,rgba(7,19,31,.40),rgba(7,19,31,.14) 70%),linear-gradient(0deg,rgba(7,19,31,.17),rgba(7,19,31,.13))}
 body.scenic-bg.home-static-bg .hero::before{background:linear-gradient(90deg,rgba(7,19,31,.25),transparent 85%)}
 body.scenic-bg.home-static-bg .hero::after{background:none}
@@ -20,4 +19,4 @@ body.scenic-bg:has(.list-layout) .pager .btn,body.scenic-bg .filter-toggle{backg
 body.scenic-bg article.card,body.scenic-bg.home-static-bg article.card{background:rgba(255,255,255,.86);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 body.scenic-bg .filters{background:rgba(255,255,255,.97)}
 @media(max-width:650px){.scenic-backdrop{background-image:url('../img/home-beach-mobile.jpg')}}
-@media(prefers-reduced-motion:reduce){.scenic-photo{transform:none!important;will-change:auto!important}}
+@media(prefers-reduced-motion:reduce){.scenic-backdrop canvas{transition:none}}
